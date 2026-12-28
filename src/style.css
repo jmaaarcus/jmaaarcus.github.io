@@ -287,14 +287,6 @@ h2 {
   line-height: 1.1;
   margin-left: -0.04em;
 }
-h2 sup {
-  font-size: 0.25em;
-  top: -2.25em;
-  letter-spacing: 0;
-  margin-left: 0.44em;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
 .work {
   padding-block: clamp(3.25rem, 6.2vw, 7rem) clamp(4.2rem, 8vw, 9rem);
 }

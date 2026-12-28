@@ -190,9 +190,7 @@ function App() {
         <section id="du-an">
           <div className="portal">
             <div className="wrap work">
-              <h2>
-                Dự án<sup>({projects.length.toString().padStart(2, '0')})</sup>
-              </h2>
+              <h2>Dự án</h2>
               <div className="projects grid grid-cols-1 md:grid-cols-2">
                 {projects.map((p) => (
                   <a
