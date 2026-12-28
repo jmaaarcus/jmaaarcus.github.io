@@ -8,8 +8,11 @@ export default defineConfig({
     target: 'es2022',
     rolldownOptions: {
       output: {
-        assetFileNames: ({ names }) =>
-          names.includes('essay.pdf') ? 'docs/essay.pdf' : 'assets/[name]-[hash][extname]',
+        assetFileNames: ({ names }) => {
+          if (names.some((name) => name.endsWith('.pdf'))) return 'docs/[name][extname]'
+          if (names.includes('pdf.worker.min.mjs')) return 'assets/pdf.worker-[hash].js'
+          return 'assets/[name]-[hash][extname]'
+        },
         codeSplitting: { groups: [{ name: 'engine', test: /node_modules\/three\// }] },
       },
     },

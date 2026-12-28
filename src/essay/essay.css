@@ -1,28 +1,59 @@
-.essay {
+.writing-short {
+  display: none;
+}
+@media (max-width: 539px) {
+  .writing-full {
+    display: none;
+  }
+  .writing-short {
+    display: inline;
+  }
+}
+.writing-list {
   position: relative;
-  background: #badaff;
-  color: var(--ink);
+  padding-bottom: clamp(4.2rem, 8vw, 9rem);
+  scroll-margin-top: 2rem;
+}
+.writing-list h2 {
+  margin-bottom: clamp(2rem, 3.55vw, 4rem);
+  text-wrap: balance;
+}
+@media (prefers-color-scheme: dark) {
+  .writing-list h2 {
+    color: #fcfaef;
+  }
+}
+.essay-layout + .essay-layout {
+  margin-top: var(--gap);
 }
 .essay-layout {
+  position: relative;
+  color: var(--ink);
+  border-radius: clamp(1.4rem, 2.5vw, 2.6rem);
   display: grid;
   grid-template-columns: 1.18fr 1fr;
   gap: var(--gap);
   align-items: center;
-  padding-block: clamp(4rem, 8vw, 9rem);
+  padding: clamp(2.4rem, 4.8vw, 5rem) clamp(2rem, 4.2vw, 4.5rem);
 }
 .essay-meta {
-  margin-top: 1rem;
   font-size: clamp(0.9rem, 1.2vw, 1.12rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-.essay h3 {
-  margin-top: clamp(1.6rem, 2.4vw, 2.6rem);
-  font-size: clamp(1.45rem, 2.3vw, 2.45rem);
+.essay-layout h3 {
+  margin-top: 0.65em;
+  font-size: clamp(1.35rem, 2.15vw, 2.3rem);
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1.29;
   text-wrap: balance;
+}
+.writing-title::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: clamp(1.4rem, 2.5vw, 2.6rem);
 }
 .essay-intro {
   margin-top: 1.1em;
@@ -38,6 +69,9 @@
   align-items: center;
 }
 .essay-actions {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
   margin-top: clamp(1.75rem, 2.8vw, 3rem);
   gap: clamp(1.2rem, 2.5vw, 3rem);
   flex-wrap: wrap;
@@ -106,6 +140,14 @@
   .essay-layout {
     grid-template-columns: 1fr;
     gap: 3.5rem;
+    padding: 2rem clamp(1.25rem, 6vw, 2.5rem) 3.2rem;
+  }
+  .essay-actions {
+    column-gap: 1rem;
+  }
+  .essay-actions .pill {
+    gap: 0.65rem;
+    padding-inline: 1rem;
   }
   .essay-preview {
     width: min(55%, 15rem);

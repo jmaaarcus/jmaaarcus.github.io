@@ -28,6 +28,8 @@ Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp
 
 [Koala](https://jmaaarcus.github.io/#du-an/koala) và [Lilypad](https://jmaaarcus.github.io/#du-an/lilypad) có đường dẫn riêng theo dạng `#du-an/<id>`. Chọn thẻ để phóng vào mô hình, kéo để xoay. Chọn **Tất cả dự án**, nhấn Esc hoặc dùng nút Quay lại của trình duyệt để về danh sách. Đoạn chuyển cảnh và điều hướng nằm trong [src/project.tsx](src/project.tsx).
 
-## Tiểu luận
+## Những gì mình viết
 
-[Mục Tiểu luận](https://jmaaarcus.github.io/#tieu-luan) dùng [bản PDF công khai](https://jmaaarcus.github.io/docs/essay.pdf) cho cả nút đọc và tải về. Vite giữ nguyên địa chỉ `/docs/essay.pdf` khi build. Khi thay bài, cập nhật nội dung trong [Essay.tsx](src/essay/Essay.tsx) và hai ảnh xem trước trong cùng thư mục.
+[Danh sách bài viết](https://jmaaarcus.github.io/#bai-viet) mở [trình đọc](https://jmaaarcus.github.io/#bai-viet/janzen-connell) ngay trong trang. Nhấp vào trang sách, vuốt ngang hoặc dùng phím mũi tên để lật trang. Nhập số trang rồi nhấn Enter để đi thẳng tới trang đó. Có thể chia sẻ đường dẫn của trang đang đọc hoặc tải [PDF gốc](https://jmaaarcus.github.io/docs/essay.pdf).
+
+Để thêm bài, đặt một PDF có tên riêng trong `docs/` và hai ảnh xem trước trong `src/essay/`. Trong [writings.ts](src/essay/writings.ts), nhập các tệp như mẫu hiện có rồi thêm một phần tử vào `writings`. Đặt `slug` riêng cho từng bài bằng chữ thường không dấu, số và dấu gạch ngang. Mỗi bài có một thẻ và một đường dẫn riêng dưới `#bai-viet/`. Số trang trong danh sách lấy từ `pages`, còn trình đọc đọc số trang từ tệp PDF.

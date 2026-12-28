@@ -5,7 +5,8 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import { profile, projects } from './portfolio'
-import { Essay } from './essay/Essay'
+import { WritingList, useReadingRoute } from './essay/Essay'
+import { Reader } from './essay/Reader'
 import { Artwork, ProjectPage, useProjectRoute } from './project'
 import type { Model, mountScene } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
@@ -84,6 +85,8 @@ function Sculpture({
 
 function App() {
   const route = useProjectRoute()
+  const { reading, open, close, changePage } = useReadingRoute()
+  const away = !!route.current || !!reading
   const [motion, setMotion] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -93,13 +96,13 @@ function App() {
     preference.addEventListener('change', change)
     return () => preference.removeEventListener('change', change)
   }, [])
-  const moving = motion && !route.current
+  const moving = motion && !away
   const page = useRef<HTMLElement>(null)
   const pose = useProjectTransition(page, motion)
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
-    if (hash !== '#du-an' && hash !== '#tieu-luan' && hash !== '#ve-minh') return
+    if (!['#du-an', '#bai-viet', '#tieu-luan', '#ve-minh'].includes(hash)) return
     const target = document.getElementById(hash.slice(1))
     const frame = requestAnimationFrame(() => {
       if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
@@ -108,10 +111,10 @@ function App() {
   }, [])
   return (
     <>
-      <a className="skip" hidden={!!route.current} href="#du-an">
+      <a className="skip" hidden={away} href="#du-an">
         Đến các dự án
       </a>
-      <main ref={page} inert={!!route.current}>
+      <main ref={page} inert={away}>
         <div className="opening" id="dau-trang">
           <div className="cover">
             <header className="wrap flex items-center justify-between">
@@ -127,8 +130,9 @@ function App() {
                 <a href="#du-an" className="navlink">
                   Dự án
                 </a>
-                <a href="#tieu-luan" className="navlink">
-                  Tiểu luận
+                <a href="#bai-viet" className="navlink">
+                  <span className="writing-full">Những gì mình viết</span>
+                  <span className="writing-short">Bài viết</span>
                 </a>
                 <a href="#ve-minh" className="navlink">
                   Về mình
@@ -188,7 +192,7 @@ function App() {
                         <Sculpture
                           model={p.artwork}
                           featured={route.current?.id === p.id}
-                          motion={motion && (!route.current || route.current.id === p.id)}
+                          motion={motion && !reading && (!route.current || route.current.id === p.id)}
                           pose={pose}
                         />
                       ) : (
@@ -210,7 +214,7 @@ function App() {
             </div>
           </div>
         </section>
-        <Essay />
+        <WritingList open={open} />
         <section id="ve-minh" className="about">
           <div className="wrap grid md:grid-cols-2">
             <h2 className="profile">Về mình</h2>
@@ -234,6 +238,16 @@ function App() {
           </footer>
         </section>
       </main>
+      {reading && (
+        <Reader
+          key={reading.writing.slug}
+          writing={reading.writing}
+          page={reading.page}
+          changePage={changePage}
+          motion={motion}
+          close={close}
+        />
+      )}
       {route.current && (
         <ProjectPage
           key={route.current.id}
