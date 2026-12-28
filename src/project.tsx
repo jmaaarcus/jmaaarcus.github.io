@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowLeft, ArrowUpRight, HandGrabbing, StarFour } from '@phosphor-icons/react'
+import { ArrowLeft, ArrowUpRight, StarFour } from '@phosphor-icons/react'
 import { gsap } from 'gsap'
 import { projects, type Project } from './portfolio'
 import type { ScrollPose } from './transition'
@@ -119,7 +119,7 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
     const centerY = (h - end.height) / 2 - end.top
     const swell = Math.max(1.4, Math.min(2.7, Math.max((w * 0.78) / end.width, (h * 0.74) / end.height)))
     const copy = page.querySelectorAll('.case-copy > *')
-    const chrome = page.querySelectorAll('.case-nav, .case-decoration, .case-hint')
+    const chrome = page.querySelectorAll('.case-nav, .case-decoration')
     const timeline = gsap.timeline({
       paused: true,
       onUpdate: () => {
@@ -248,12 +248,6 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
               <StarFour weight="fill" className="spark spark-c" />
             </div>
             <div className="case-model" ref={stage} />
-            {project.artwork && (
-              <span className="hint case-hint">
-                <HandGrabbing size={20} weight="bold" />
-                Kéo để xoay
-              </span>
-            )}
           </div>
         </article>
       </div>

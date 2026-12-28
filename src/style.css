@@ -227,21 +227,6 @@ h1 {
   top: 21%;
   font-size: clamp(16px, 2.1vw, 34px);
 }
-.hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: absolute;
-  bottom: -2%;
-  left: 50%;
-  translate: -50%;
-  font-size: 0.89rem;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  pointer-events: none;
-  white-space: nowrap;
-  opacity: 0.8;
-}
 .floor,
 .artwork:before {
   position: absolute;
@@ -402,9 +387,6 @@ footer a:hover {
   box-shadow: 12px 15px #1717144d;
   border-radius: 31%;
 }
-.showcase:has(.fallback) .hint {
-  display: none;
-}
 @media (max-width: 960px) {
   .wrap {
     width: 89%;
@@ -480,10 +462,6 @@ footer a:hover {
   .round-button {
     width: 41px;
     height: 41px;
-  }
-  .hint {
-    bottom: -5%;
-    font-size: 0.84rem;
   }
   .about .grid {
     gap: 2.25rem;
@@ -766,12 +744,6 @@ html:has(.case-page) {
   right: 1%;
   top: 21%;
 }
-.case-hint {
-  bottom: -1.35rem;
-}
-.case-visual:has(.fallback) .hint {
-  display: none;
-}
 .case-page.turning .case-model {
   pointer-events: none;
 }
@@ -802,9 +774,6 @@ html:has(.case-page) {
   }
   .case-copy p:first-of-type {
     font-size: clamp(1.17rem, 2.8vw, 1.55rem);
-  }
-  .case-hint {
-    bottom: -0.95rem;
   }
 }
 

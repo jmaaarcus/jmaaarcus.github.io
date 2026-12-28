@@ -32,7 +32,7 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
     const gallery = find('.work')
     const intro = find('.intro')
     const header = find('header')
-    const decorations = root.querySelectorAll<HTMLElement>('.spark, .floor, .hint')
+    const decorations = root.querySelectorAll<HTMLElement>('.spark, .floor')
     const details = find('.profile')
     const cards = root.querySelectorAll<HTMLElement>('.project')
     root.classList.add('scroll-story')

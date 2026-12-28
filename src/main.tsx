@@ -5,7 +5,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   GithubLogo,
-  HandGrabbing,
   Pause,
   Play,
   StarFour,
@@ -168,10 +167,6 @@ function App() {
                 <div className="lens">
                   <Sculpture model="computer" motion={moving} pose={pose} />
                 </div>
-                <span className="hint">
-                  <HandGrabbing size={20} weight="bold" />
-                  Kéo để xoay
-                </span>
               </div>
             </div>
             <div className="wrap controls">
