@@ -22,7 +22,7 @@ npm run dev
 
 ## Tương tác
 
-Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp, chạm hoặc nhấn Enter để đổi biểu cảm. Nhấn Home khi đang chọn mô hình để đặt lại hướng nhìn. Có thể dừng chuyển động tự động bằng nút tạm dừng. Trang cũng đọc tùy chọn giảm chuyển động của hệ điều hành.
+Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp, chạm hoặc nhấn Enter để đổi biểu cảm. Nhấn Home khi đang chọn mô hình để đặt lại hướng nhìn. Trang tự điều chỉnh theo tùy chọn giảm chuyển động của hệ điều hành.
 
 ## Trang dự án
 

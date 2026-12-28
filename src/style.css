@@ -104,8 +104,7 @@ nav {
     background 0.2s,
     color 0.2s;
 }
-.github:hover,
-.round-button:hover {
+.github:hover {
   background: var(--ink);
   color: var(--yellow);
   border-color: var(--ink);
@@ -240,32 +239,6 @@ h1 {
   transform: rotate(-2deg);
   z-index: -1;
 }
-.controls {
-  position: absolute;
-  pointer-events: none;
-  bottom: clamp(24px, 2.7vw, 42px);
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: flex-end;
-}
-.round-button,
-.open {
-  display: inline-grid;
-  place-content: center;
-  flex: none;
-  border: 1.6px solid;
-  width: 44px;
-  height: 44px;
-  border-radius: 100%;
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    transform 0.35s;
-}
-.round-button {
-  pointer-events: auto;
-}
 h2 {
   font-size: clamp(3.3rem, 6.45vw, 6.7rem);
   letter-spacing: -0.01em;
@@ -321,10 +294,18 @@ h2 {
   margin-top: 0.42em;
 }
 .open {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
   width: clamp(48px, 4.7vw, 72px);
   height: auto;
   aspect-ratio: 1;
-  border-width: 2px;
+  border: 2px solid;
+  border-radius: 100%;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.35s;
 }
 @media (hover: hover) {
   .project:hover {
@@ -456,13 +437,6 @@ footer a:hover {
     align-self: center;
     aspect-ratio: 1.12;
   }
-  .controls {
-    bottom: 1.3rem;
-  }
-  .round-button {
-    width: 41px;
-    height: 41px;
-  }
   .about .grid {
     gap: 2.25rem;
   }
@@ -499,15 +473,12 @@ footer a:hover {
   :root {
     scroll-behavior: auto;
   }
-}
-:root[data-motion='off'] {
-  scroll-behavior: auto;
-}
-:root[data-motion='off'] *,
-:root[data-motion='off'] *::before,
-:root[data-motion='off'] *::after {
-  transition: none;
-  animation: none;
+  :root *,
+  :root *::before,
+  :root *::after {
+    transition: none;
+    animation: none;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root {

@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpRight,
-  GithubLogo,
-  Pause,
-  Play,
-  StarFour,
-} from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
@@ -91,16 +83,15 @@ function Sculpture({
 
 function App() {
   const route = useProjectRoute()
-  const [motion, play] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [motion, setMotion] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const change = () => play(!preference.matches)
+    const change = () => setMotion(!preference.matches)
     preference.addEventListener('change', change)
     return () => preference.removeEventListener('change', change)
   }, [])
-  useEffect(() => {
-    document.documentElement.dataset.motion = motion ? 'on' : 'off'
-  }, [motion])
   const moving = motion && !route.current
   const page = useRef<HTMLElement>(null)
   const pose = useProjectTransition(page, motion)
@@ -168,17 +159,6 @@ function App() {
                   <Sculpture model="computer" motion={moving} pose={pose} />
                 </div>
               </div>
-            </div>
-            <div className="wrap controls">
-              <button
-                type="button"
-                aria-label={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
-                title={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
-                className="round-button"
-                onClick={() => play(!motion)}
-              >
-                {motion ? <Pause size={17} weight="fill" /> : <Play size={17} weight="fill" />}
-              </button>
             </div>
           </div>
         </div>

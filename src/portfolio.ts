@@ -3,8 +3,10 @@ export const profile = {
   name: 'Marcus',
   handle: 'jmaaarcus',
   about: [
-    'Mình có một tật là vừa giải xong một bài toán đã muốn sửa đề. Bỏ bớt một điều kiện thì sao? Nếu làm ngược lại, liệu có ra cách giải nào gọn hơn không?',
-    'Người yêu bảo “ăn gì cũng được”. Mình rủ đi ăn phở. “Trừ phở.” Bún bò thì sao? “Hôm qua ăn rồi.” Cứ đề xuất một nghiệm là mình lại phát hiện thêm một ràng buộc.',
+    'Mình có thể dành cả buổi tối để rút một lời giải từ năm dòng xuống còn ba. Rồi viết thêm hai dòng giải thích vì sao bỏ được hai dòng kia.',
+    'Riêng bài toán “ăn gì cũng được” của người yêu thì mình giải gọn trong một câu. “Đố em biết anh sắp chở em đi ăn gì?” Em đoán món nào, mình chở đi ăn món đó.',
+    '“Omakase hả anh?”',
+    'Mình xin phép bổ sung một ràng buộc về ngân sách.',
   ],
   github: 'https://github.com/jmaaarcus',
 }
