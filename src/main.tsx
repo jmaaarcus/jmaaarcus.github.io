@@ -5,6 +5,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import { profile, projects } from './portfolio'
+import { Essay } from './essay/Essay'
 import { Artwork, ProjectPage, useProjectRoute } from './project'
 import type { Model, mountScene } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
@@ -98,7 +99,7 @@ function App() {
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
-    if (hash !== '#du-an' && hash !== '#ve-minh') return
+    if (hash !== '#du-an' && hash !== '#tieu-luan' && hash !== '#ve-minh') return
     const target = document.getElementById(hash.slice(1))
     const frame = requestAnimationFrame(() => {
       if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
@@ -125,6 +126,9 @@ function App() {
               <nav className="flex items-center" aria-label="Điều hướng">
                 <a href="#du-an" className="navlink">
                   Dự án
+                </a>
+                <a href="#tieu-luan" className="navlink">
+                  Tiểu luận
                 </a>
                 <a href="#ve-minh" className="navlink">
                   Về mình
@@ -206,6 +210,7 @@ function App() {
             </div>
           </div>
         </section>
+        <Essay />
         <section id="ve-minh" className="about">
           <div className="wrap grid md:grid-cols-2">
             <h2 className="profile">Về mình</h2>

@@ -7,7 +7,11 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'engine', test: /node_modules\/three\// }] } },
+      output: {
+        assetFileNames: ({ names }) =>
+          names.includes('essay.pdf') ? 'docs/essay.pdf' : 'assets/[name]-[hash][extname]',
+        codeSplitting: { groups: [{ name: 'engine', test: /node_modules\/three\// }] },
+      },
     },
     chunkSizeWarningLimit: 650,
   },

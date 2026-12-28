@@ -27,3 +27,7 @@ Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp
 ## Trang dự án
 
 [Koala](https://jmaaarcus.github.io/#du-an/koala) và [Lilypad](https://jmaaarcus.github.io/#du-an/lilypad) có đường dẫn riêng theo dạng `#du-an/<id>`. Chọn thẻ để phóng vào mô hình, kéo để xoay. Chọn **Tất cả dự án**, nhấn Esc hoặc dùng nút Quay lại của trình duyệt để về danh sách. Đoạn chuyển cảnh và điều hướng nằm trong [src/project.tsx](src/project.tsx).
+
+## Tiểu luận
+
+[Mục Tiểu luận](https://jmaaarcus.github.io/#tieu-luan) dùng [bản PDF công khai](https://jmaaarcus.github.io/docs/essay.pdf) cho cả nút đọc và tải về. Vite giữ nguyên địa chỉ `/docs/essay.pdf` khi build. Khi thay bài, cập nhật nội dung trong [Essay.tsx](src/essay/Essay.tsx) và hai ảnh xem trước trong cùng thư mục.

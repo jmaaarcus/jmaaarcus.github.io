@@ -1,0 +1,113 @@
+.essay {
+  position: relative;
+  background: #badaff;
+  color: var(--ink);
+}
+.essay-layout {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: var(--gap);
+  align-items: center;
+  padding-block: clamp(4rem, 8vw, 9rem);
+}
+.essay-meta {
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 1.2vw, 1.12rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.essay h3 {
+  margin-top: clamp(1.6rem, 2.4vw, 2.6rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.45rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.29;
+  text-wrap: balance;
+}
+.essay-intro {
+  margin-top: 1.1em;
+  max-width: 32em;
+  font-size: clamp(1rem, 1.32vw, 1.33rem);
+  letter-spacing: -0.025em;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.essay-actions,
+.essay-download {
+  display: flex;
+  align-items: center;
+}
+.essay-actions {
+  margin-top: clamp(1.75rem, 2.8vw, 3rem);
+  gap: clamp(1.2rem, 2.5vw, 3rem);
+  flex-wrap: wrap;
+}
+.essay-download {
+  padding-block: 0.8rem;
+  gap: 0.45em;
+  font-size: clamp(1rem, 1.22vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-underline-offset: 0.28em;
+}
+.essay-download:hover {
+  text-decoration: underline;
+}
+.essay-preview {
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: 62%;
+  aspect-ratio: 778 / 1100;
+  perspective: 1200px;
+}
+.essay-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 0.25rem;
+  background: white;
+  box-shadow:
+    0 2px 3px #18345d1c,
+    0 14px 26px #18345d24;
+  transform: translateX(10%) rotate(10deg);
+  transition: transform 0.55s cubic-bezier(0.22, 0.78, 0.21, 1);
+}
+.essay-preview img:nth-child(2) {
+  transform: translateX(-6%) rotate(-6deg);
+}
+.essay-seal {
+  position: absolute;
+  right: -14%;
+  bottom: 5%;
+  width: 29%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #154c38;
+  background: var(--yellow);
+  box-shadow: 0 4px 0 #19191226;
+  transform: rotate(12deg);
+}
+.essay-seal svg {
+  width: 61%;
+  height: 61%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .essay-preview:hover img:first-child {
+    transform: translateX(15%) rotate(14deg);
+  }
+  .essay-preview:hover img:nth-child(2) {
+    transform: translate3d(-12%, -2%, 32px) rotate(-9deg) rotateY(9deg);
+  }
+}
+@media (max-width: 767px) {
+  .essay-layout {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .essay-preview {
+    width: min(55%, 15rem);
+  }
+}
