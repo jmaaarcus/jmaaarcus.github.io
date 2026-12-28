@@ -3,8 +3,7 @@ export const profile = {
   name: 'Marcus',
   handle: 'jmaaarcus',
   about: [
-    'Mình có thể dành cả buổi tối để rút một lời giải từ năm dòng xuống còn ba. Rồi viết thêm hai dòng giải thích vì sao bỏ được hai dòng kia.',
-    'Riêng bài toán “ăn gì cũng được” của người yêu thì mình giải gọn trong một câu. “Đố em biết anh sắp chở em đi ăn gì?” Em đoán món nào, mình chở đi ăn món đó.',
+    'Bài toán “ăn gì cũng được” của người yêu thì mình giải gọn trong một câu. “Đố em biết anh sắp chở em đi ăn gì?” Em đoán món nào, mình chở đi ăn món đó.',
     '“Haidilao hả anh?”',
     'Mình xin phép bổ sung một ràng buộc về ngân sách.',
   ],
