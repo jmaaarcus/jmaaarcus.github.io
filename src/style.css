@@ -139,14 +139,7 @@ h1 {
   line-height: 0.94;
   margin-left: -0.04em;
 }
-.intro p {
-  font-size: clamp(1.09rem, 1.56vw, 1.56rem);
-  line-height: 1.53;
-  letter-spacing: -0.028em;
-  text-wrap: balance;
-  max-width: 18.5em;
-  margin: clamp(1.55rem, 2.35vw, 2.45rem) 0 clamp(1.75rem, 2.65vw, 2.8rem);
-}
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -172,6 +165,9 @@ h1 {
 }
 .pill:hover svg:last-child {
   transform: translate(2px, -2px);
+}
+.intro .pill {
+  margin-top: clamp(1.85rem, 3.45vw, 3.75rem);
 }
 .intro .pill:hover svg {
   transform: translateY(3px);
@@ -471,9 +467,7 @@ dialog::backdrop {
     min-height: 520px;
     padding-bottom: 4rem;
   }
-  .intro p {
-    font-size: 1.07rem;
-  }
+
   nav {
     gap: 1.8rem;
   }
@@ -523,11 +517,7 @@ dialog::backdrop {
   h1 {
     font-size: clamp(4.6rem, 17vw, 7.2rem);
   }
-  .intro p {
-    font-size: clamp(1rem, 4vw, 1.16rem);
-    margin: 1.28rem 0 1.42rem;
-    max-width: 19em;
-  }
+
   .pill {
     padding: 0.9em 1.35em;
     font-size: 0.98rem;
@@ -613,4 +603,138 @@ dialog::backdrop {
     background: var(--yellow);
     color: var(--ink);
   }
+}
+
+.education {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+  margin-top: clamp(1.45rem, 2.7vw, 3rem);
+  padding-right: 1rem;
+}
+.education svg {
+  color: var(--yellow);
+  width: clamp(2rem, 3.4vw, 3.8rem);
+  height: auto;
+  flex: none;
+  rotate: -9deg;
+}
+.education strong {
+  display: block;
+  font: 700 clamp(1.42rem, 2.22vw, 2.42rem)/1.2 var(--headline);
+}
+.education span {
+  display: block;
+  margin-top: 0.44em;
+  font-size: clamp(0.94rem, 1.25vw, 1.25rem);
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  color: #dddcd2;
+}
+.lens {
+  position: absolute;
+  inset: 0;
+}
+/* Sticky framing keeps native scrolling and #du-an at its final position. */
+.scroll-story {
+  overflow: clip;
+  position: relative;
+}
+.scroll-story .cover {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+}
+.scroll-story .hero {
+  flex-grow: 1;
+}
+.scroll-story .work {
+  position: relative;
+  transform-origin: 50% 0;
+}
+.scroll-story .about {
+  position: relative;
+}
+.scroll-story .opening::after {
+  content: '';
+  display: block;
+  height: clamp(520px, 96svh, 1160px);
+}
+.scroll-story #du-an {
+  margin-top: -100svh;
+  position: relative;
+  pointer-events: none;
+}
+.scroll-story .portal {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  transform-origin: 50% 0;
+}
+.scroll-story[data-stage='intro'] .portal {
+  visibility: hidden;
+}
+.scroll-story[data-stage='projects'] .cover {
+  visibility: hidden;
+}
+.scroll-story[data-stage='projects'] .lens {
+  display: none;
+}
+.scroll-story:not([data-stage='intro']) .portal {
+  pointer-events: auto;
+}
+@media (max-width: 767px) {
+  .scroll-story .hero {
+    justify-content: space-evenly;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 4/5) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .intro {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .intro h1 {
+    font-size: clamp(5rem, 11.6vw, 8rem);
+  }
+  .showcase {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 54% 46%;
+    align-items: center;
+  }
+  .project-view {
+    aspect-ratio: 1;
+  }
+  .details {
+    padding: 1.25rem 2rem 1.25rem 0;
+  }
+}
+.scroll-story[data-stage='inside'] .lens {
+  pointer-events: none;
+}
+.scroll-story[data-stage='inside'] .project {
+  transform: perspective(1000px) rotateY(calc(-27deg * var(--enter, 0)))
+    rotateX(calc(13deg * var(--enter, 0))) scale(calc(1 - 0.12 * var(--enter, 0)));
+  transition: none;
+}
+.scroll-story[data-stage='inside'] .project:nth-child(even) {
+  transform: perspective(1000px) rotateY(calc(27deg * var(--enter, 0)))
+    rotateX(calc(13deg * var(--enter, 0))) scale(calc(1 - 0.12 * var(--enter, 0)));
 }

@@ -2,10 +2,13 @@
 export const profile = {
   name: 'Marcus',
   handle: 'jmaaarcus',
-  intro: 'Mình làm ứng dụng để đọc, ghi chú và chia sẻ tài liệu.',
+  education: {
+    program: 'Sinh viên ngành Tối ưu',
+    school: 'Trường Đại học Khoa học Tự nhiên, TP.HCM',
+  },
   about: [
-    'Mình thích làm phần mềm bắt đầu từ một việc cụ thể. Với Lilypad, đó là viết tay ngay bên lề một trang sách. Với Koala, đó là nhận ra một bản PDF từ một mẩu ảnh.',
-    'Bạn có thể theo dõi những dự án mình đang làm trên GitHub.',
+    'Mình có một tật là vừa giải xong một bài toán đã muốn sửa đề. Bỏ bớt một điều kiện thì sao? Nếu làm ngược lại, liệu có ra cách giải nào gọn hơn không?',
+    'Riêng bài toán “Trưa nay ăn gì?” thì mình vẫn chưa tìm được nghiệm tối ưu.',
   ],
   github: 'https://github.com/jmaaarcus',
 }
@@ -25,13 +28,12 @@ export const projects: Project[] = [
   {
     id: 'koala',
     title: 'Koala',
-    summary: 'Đóng dấu và truy vết PDF',
+    summary: 'Câu số 4 này từ bản PDF nào?',
     artwork: 'koala',
     color: '#c5b1ff',
     description: [
-      'Khi gửi cùng một tài liệu cho nhiều người, làm sao để biết một trang được trích từ bản nào?',
-      'Koala gắn một mã riêng vào mỗi bản PDF. Khi cần đối chiếu, bạn có thể thử đọc lại mã từ tệp PDF hoặc một phần ảnh chụp trang.',
-      'Bản thử nghiệm có thể bỏ sót mã nếu ảnh bị nén mạnh hoặc vùng cắt quá nhỏ.',
+      'Thử tưởng tượng bạn gửi một đề ôn tập cho cả lớp. Vài hôm sau, trong nhóm chat xuất hiện một tấm ảnh cắt sát câu số 4. Bạn có đoán được nó đến từ bản nào không?',
+      'Khi bạn chia đề bằng Koala, mỗi bản PDF mang một mã riêng. Chỉ với mẩu ảnh câu số 4, bạn có thể nhờ Koala lần theo mã ấy để tìm lại đúng bản đã gửi.',
     ],
     link: 'https://koala-docs.24110231-1b5.workers.dev/',
     action: 'Mở Koala',
@@ -39,12 +41,13 @@ export const projects: Project[] = [
   {
     id: 'lilypad',
     title: 'Lilypad',
-    summary: 'Sổ tay số cho Mac và iPad',
+    summary: 'Khi lề sách không đủ chỗ để nháp',
     artwork: 'lilypad',
     color: '#ace7ba',
     description: [
-      'Mình muốn vừa đọc một trang sách, vừa có chỗ để thử một ý tưởng mà không phải chuyển qua lại giữa nhiều ứng dụng.',
-      'Với Lilypad, bạn có thể đọc PDF, viết tay, dựng hình và vẽ đồ thị ngay trong sổ. Chạm vào đường cong để xem tọa độ hoặc mở hai trang cạnh nhau để đối chiếu.',
+      'Cứ đọc đến dòng “dễ thấy rằng…” là mình lại cần thêm nửa trang giấy để xem nó dễ ở đâu.',
+      'Với Lilypad, mình có thể ngồi nháp ngay cạnh dòng ấy. Gặp một hàm số khó hình dung, mình vẽ thử đồ thị vào sổ, chạm vào giao điểm rồi quay lại đọc tiếp.',
+      'Cuốn sổ theo mình từ iPad sang Mac. Cả những dòng gạch xoá cũng đi cùng.',
     ],
     link: 'https://jmaaarcus.github.io/lilypad-website/',
     action: 'Khám phá Lilypad',

@@ -1,9 +1,15 @@
+import type { ScrollPose } from './transition'
 import * as T from 'three'
 import { computer, lilypad, koala } from './models'
 
 export type Model = 'computer' | 'lilypad' | 'koala'
 
-export function mountScene(canvas: HTMLCanvasElement, model: Model, initialMotion: boolean) {
+export function mountScene(
+  canvas: HTMLCanvasElement,
+  model: Model,
+  initialMotion: boolean,
+  pose: ScrollPose,
+) {
   const isHero = model === 'computer'
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -81,7 +87,7 @@ export function mountScene(canvas: HTMLCanvasElement, model: Model, initialMotio
     frame = 0
     if (disposed || !visible || document.hidden) return
     // Coasting needs fewer redraws than active pointer manipulation.
-    if (motion && !dragging && now > holdingUntil && now - lastTime < 31) {
+    if (motion && !dragging && now > holdingUntil && now - lastTime < 31 && now - pose.lastScroll > 90) {
       invalidate()
       return
     }
@@ -105,10 +111,23 @@ export function mountScene(canvas: HTMLCanvasElement, model: Model, initialMotio
     pivot.rotation.x = (isHero ? 0.247 : 0.115) + my * 0.102 + pitch
     pivot.rotation.z = (isHero ? -0.062 : model === 'koala' ? 0.115 : 0.021) + float * 0.018
     pivot.position.y = float * 0.078
-    update?.(motion ? t : 0, heart, mx, my)
     if (isHero) {
       const angle = Math.abs(Math.sin(yaw * 0.5))
-      pivot.scale.setScalar(1 - Math.min(0.22, angle * 0.2 + Math.abs(pitch) * 0.24))
+      // The last pose is square to the viewer, with the CRT centre at the lens.
+      const free = 1 - pose.focus
+      body.rotation.y *= free
+      body.position.set(0.22 * free, 0.31 - 0.83 * pose.focus, 0)
+      pivot.rotation.x *= free
+      pivot.rotation.z *= free
+      pivot.position.y *= free
+      pivot.scale.setScalar(1 - free * Math.min(0.22, angle * 0.2 + Math.abs(pitch) * 0.24))
+      update?.(motion ? t : 0, heart, mx * free, my * free)
+    } else {
+      const turnIn = 1 - pose.arrival
+      body.rotation.y += (model === 'koala' ? -1.18 : 1.46) * turnIn
+      pivot.rotation.z += (model === 'koala' ? -0.23 : 0.28) * turnIn
+      pivot.rotation.x += 0.36 * turnIn
+      pivot.scale.setScalar(1 - 0.29 * turnIn)
     }
     renderer.render(scene, camera)
     if (motion) invalidate()

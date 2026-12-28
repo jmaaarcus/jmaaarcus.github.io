@@ -5,6 +5,7 @@ import {
   ArrowUp,
   ArrowUpRight,
   GithubLogo,
+  GraduationCap,
   HandGrabbing,
   Pause,
   Play,
@@ -16,9 +17,10 @@ import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import { profile, projects, type Project } from './portfolio'
 import type { Model, mountScene } from './scene'
+import { useProjectTransition, type ScrollPose } from './transition'
 import './style.css'
 
-function Sculpture({ model, motion }: { model: Model; motion: boolean }) {
+function Sculpture({ model, motion, pose }: { model: Model; motion: boolean; pose: ScrollPose }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const instance = useRef<ReturnType<typeof mountScene> | null>(null)
   const animated = useRef(motion)
@@ -37,7 +39,7 @@ function Sculpture({ model, motion }: { model: Model; motion: boolean }) {
         import('./scene')
           .then(({ mountScene }) => {
             if (closed) return
-            instance.current = mountScene(el, model, animated.current)
+            instance.current = mountScene(el, model, animated.current, pose)
             el.classList.add('ready')
           })
           .catch(() => {
@@ -53,7 +55,7 @@ function Sculpture({ model, motion }: { model: Model; motion: boolean }) {
       instance.current?.dispose()
       instance.current = null
     }
-  }, [model])
+  }, [model, pose])
   const hero = model === 'computer'
   if (failed)
     return (
@@ -132,111 +134,139 @@ function App() {
     document.documentElement.dataset.motion = motion ? 'on' : 'off'
   }, [motion])
   const moving = motion && !selected
+  const page = useRef<HTMLElement>(null)
+  const pose = useProjectTransition(page, motion)
+  useEffect(() => {
+    // A cold visit can resolve the fragment before React has mounted its target.
+    const hash = location.hash
+    if (hash !== '#du-an' && hash !== '#ve-minh') return
+    const target = document.getElementById(hash.slice(1))
+    const frame = requestAnimationFrame(() => {
+      if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
   return (
     <>
       <a className="skip" href="#du-an">
         Đến các dự án
       </a>
-      <main>
-        <div className="cover" id="dau-trang">
-          <header className="wrap flex items-center justify-between">
-            <a href="#dau-trang" className="brand flex items-center" aria-label="Marcus, đầu trang">
-              <img width={39} height={39} src="/icon.svg" alt="" />
-              {profile.handle}
-            </a>
-            <nav className="flex items-center" aria-label="Điều hướng">
-              <a href="#du-an" className="navlink">
-                Dự án
+      <main ref={page}>
+        <div className="opening" id="dau-trang">
+          <div className="cover">
+            <header className="wrap flex items-center justify-between">
+              <a href="#dau-trang" className="brand flex items-center" aria-label="Marcus, đầu trang">
+                <img width={39} height={39} src="/icon.svg" alt="" />
+                {profile.handle}
               </a>
-              <a href="#ve-minh" className="navlink">
-                Về mình
-              </a>
-              <a
-                className="github inline-flex items-center"
-                target="_blank"
-                rel="noreferrer"
-                href={profile.github}
-                aria-label="GitHub"
+              <nav className="flex items-center" aria-label="Điều hướng">
+                <a href="#du-an" className="navlink">
+                  Dự án
+                </a>
+                <a href="#ve-minh" className="navlink">
+                  Về mình
+                </a>
+                <a
+                  className="github inline-flex items-center"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={profile.github}
+                  aria-label="GitHub"
+                >
+                  <GithubLogo size={21} weight="fill" className="github-logo" />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={19} weight="bold" />
+                </a>
+              </nav>
+            </header>
+            <div className="hero wrap">
+              <div className="intro">
+                <h1>
+                  Mình là
+                  <br />
+                  {profile.name}.
+                </h1>
+                <a href="#du-an" className="pill">
+                  Xem dự án
+                  <ArrowDown weight="bold" size={22} />
+                </a>
+              </div>
+              <div className="showcase">
+                <StarFour className="spark spark-a" weight="fill" />
+                <StarFour className="spark spark-b" weight="fill" />
+                <StarFour className="spark spark-c" weight="fill" />
+                <div className="floor" />
+                <div className="lens">
+                  <Sculpture model="computer" motion={moving} pose={pose} />
+                </div>
+                <span className="hint">
+                  <HandGrabbing size={20} weight="bold" />
+                  Kéo để xoay
+                </span>
+              </div>
+            </div>
+            <div className="wrap controls">
+              <button
+                type="button"
+                aria-label={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
+                title={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
+                className="round-button"
+                onClick={() => play(!motion)}
               >
-                <GithubLogo size={21} weight="fill" className="github-logo" />
-                <span>GitHub</span>
-                <ArrowUpRight size={19} weight="bold" />
-              </a>
-            </nav>
-          </header>
-          <div className="hero wrap">
-            <div className="intro">
-              <h1>
-                Mình là
-                <br />
-                {profile.name}.
-              </h1>
-              <p>{profile.intro}</p>
-              <a href="#du-an" className="pill">
-                Xem dự án
-                <ArrowDown weight="bold" size={22} />
-              </a>
+                {motion ? <Pause size={17} weight="fill" /> : <Play size={17} weight="fill" />}
+              </button>
             </div>
-            <div className="showcase">
-              <StarFour className="spark spark-a" weight="fill" />
-              <StarFour className="spark spark-b" weight="fill" />
-              <StarFour className="spark spark-c" weight="fill" />
-              <div className="floor" />
-              <Sculpture model="computer" motion={moving} />
-              <span className="hint">
-                <HandGrabbing size={20} weight="bold" />
-                Kéo để xoay
-              </span>
-            </div>
-          </div>
-          <div className="wrap controls">
-            <button
-              type="button"
-              aria-label={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
-              title={motion ? 'Tạm dừng chuyển động' : 'Bật chuyển động'}
-              className="round-button"
-              onClick={() => play(!motion)}
-            >
-              {motion ? <Pause size={17} weight="fill" /> : <Play size={17} weight="fill" />}
-            </button>
           </div>
         </div>
-        <section id="du-an" className="wrap work">
-          <h2>
-            Dự án<sup>({projects.length.toString().padStart(2, '0')})</sup>
-          </h2>
-          <div className="projects grid grid-cols-1 md:grid-cols-2">
-            {projects.map((p) => (
-              <button
-                key={p.id}
-                className="project"
-                onClick={() => select(p)}
-                style={{ backgroundColor: p.color }}
-                aria-haspopup="dialog"
-              >
-                <span className="project-view">
-                  {p.artwork ? (
-                    <Sculpture model={p.artwork} motion={moving} />
-                  ) : (
-                    <span className="letter">{p.title[0]}</span>
-                  )}
-                </span>
-                <span className="details flex items-center justify-between">
-                  <span>
-                    <strong>{p.title}</strong>
-                    <span className="summary">{p.summary}</span>
-                  </span>
-                  <span className="open">
-                    <ArrowUpRight weight="bold" size={27} />
-                  </span>
-                </span>
-              </button>
-            ))}
+        <section id="du-an">
+          <div className="portal">
+            <div className="wrap work">
+              <h2>
+                Dự án<sup>({projects.length.toString().padStart(2, '0')})</sup>
+              </h2>
+              <div className="projects grid grid-cols-1 md:grid-cols-2">
+                {projects.map((p) => (
+                  <button
+                    key={p.id}
+                    className="project"
+                    onClick={() => select(p)}
+                    style={{ backgroundColor: p.color }}
+                    aria-haspopup="dialog"
+                  >
+                    <span className="project-view">
+                      {p.artwork ? (
+                        <Sculpture model={p.artwork} motion={moving} pose={pose} />
+                      ) : (
+                        <span className="letter">{p.title[0]}</span>
+                      )}
+                    </span>
+                    <span className="details flex items-center justify-between">
+                      <span>
+                        <strong>{p.title}</strong>
+                        <span className="summary">{p.summary}</span>
+                      </span>
+                      <span className="open">
+                        <ArrowUpRight weight="bold" size={27} />
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
         <section id="ve-minh" className="about">
           <div className="wrap grid md:grid-cols-2">
-            <h2>Về mình</h2>
+            <div className="profile">
+              <h2>Về mình</h2>
+              <div className="education">
+                <GraduationCap weight="fill" aria-hidden="true" />
+                <div>
+                  <strong>{profile.education.program}</strong>
+                  <span>{profile.education.school}</span>
+                </div>
+              </div>
+            </div>
             <div>
               {profile.about.map((line) => (
                 <p key={line}>{line}</p>
@@ -261,4 +291,6 @@ function App() {
     </>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+const app = createRoot(document.getElementById('root')!)
+app.render(<App />)
+if (import.meta.hot) import.meta.hot.dispose(() => app.unmount())
