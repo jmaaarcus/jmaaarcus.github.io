@@ -114,9 +114,13 @@ function App() {
         <div className="opening" id="dau-trang">
           <div className="cover">
             <header className="wrap flex items-center justify-between">
-              <a href="#dau-trang" className="brand flex items-center" aria-label="Marcus, đầu trang">
+              <a
+                href="#dau-trang"
+                className="brand flex items-center"
+                aria-label={profile.name + ', đầu trang'}
+              >
                 <img width={39} height={39} src="/icon.svg" alt="" />
-                {profile.handle}
+                {profile.name}
               </a>
               <nav className="flex items-center" aria-label="Điều hướng">
                 <a href="#du-an" className="navlink">

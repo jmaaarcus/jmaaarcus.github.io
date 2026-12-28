@@ -133,7 +133,7 @@ h2,
   font-weight: 800;
 }
 h1 {
-  font-size: clamp(5rem, 9.52vw, 9.75rem);
+  font-size: min(7.8vw, 8rem);
   letter-spacing: -0.003em;
   line-height: 0.94;
   margin-left: -0.04em;
@@ -424,7 +424,7 @@ footer a:hover {
     padding-bottom: 0;
   }
   h1 {
-    font-size: clamp(4.6rem, 17vw, 7.2rem);
+    font-size: min(17vw, 7.2rem);
   }
 
   .pill {

@@ -1,6 +1,6 @@
 // Edit this file to change the introduction and add more projects.
 export const profile = {
-  name: 'Marcus',
+  name: 'Anh Quốc',
   handle: 'jmaaarcus',
   about: [
     'Bài toán “ăn gì cũng được” của người yêu thì mình giải gọn trong một câu. “Đố em biết anh sắp chở em đi ăn gì?” Em đoán món nào, mình chở đi ăn món đó.',

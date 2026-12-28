@@ -1,4 +1,4 @@
-# Marcus
+# Anh Quốc
 
 [Portfolio trên GitHub Pages](https://jmaaarcus.github.io/) · [Chỉnh nội dung](src/portfolio.ts)
 
