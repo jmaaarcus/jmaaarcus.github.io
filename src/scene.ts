@@ -66,6 +66,7 @@ export function mountScene(
     lastY = 0,
     dragging = false
   let holdingUntil = 0
+  let inDetail = false
   const cycle = Math.PI * 2
   const clamp = T.MathUtils.clamp
   const aspect = isHero ? 1.1 : 1.35
@@ -91,6 +92,13 @@ export function mountScene(
       invalidate()
       return
     }
+    const featured = pose.detail?.canvas === canvas
+    if (inDetail && !featured) {
+      yaw = pitch = spin = elevation = dx = dy = mx = my = 0
+      dragging = false
+      delete canvas.dataset.drag
+    }
+    inDetail = featured
     const dt = Math.min(64, now - lastTime) / 1000
     lastTime = now
     if (motion) t += dt
@@ -123,11 +131,24 @@ export function mountScene(
       pivot.scale.setScalar(1 - free * Math.min(0.22, angle * 0.2 + Math.abs(pitch) * 0.24))
       update?.(motion ? t : 0, heart, mx * free, my * free)
     } else {
-      const turnIn = 1 - pose.arrival
+      const detail = pose.detail?.canvas === canvas ? pose.detail : undefined
+      const progress = detail?.progress ?? 0
+      const zoom = detail?.zoom ?? 0
+      const turnIn = (1 - pose.arrival) * (1 - progress)
       body.rotation.y += (model === 'koala' ? -1.18 : 1.46) * turnIn
       pivot.rotation.z += (model === 'koala' ? -0.23 : 0.28) * turnIn
       pivot.rotation.x += 0.36 * turnIn
       pivot.scale.setScalar(1 - 0.29 * turnIn)
+      // Swing the model towards the viewer as the camera closes in.
+      const direction = model === 'koala' ? -1 : 1
+      body.rotation.y += direction * (0.73 * zoom + (model === 'koala' ? 0.41 : 0.14) * progress)
+      pivot.rotation.z += direction * (0.24 * zoom + 0.114 * progress)
+      pivot.rotation.x -= 0.3 * zoom
+      const magnification = 1 + 0.115 * zoom
+      if (camera.zoom !== magnification) {
+        camera.zoom = magnification
+        camera.updateProjectionMatrix()
+      }
     }
     renderer.render(scene, camera)
     if (motion) invalidate()
@@ -140,7 +161,7 @@ export function mountScene(
       lastY = event.clientY
       invalidate()
     } else if (motion && event.pointerType === 'mouse' && visible) {
-      if (!isHero && !canvas.parentElement?.matches(':hover')) {
+      if (!isHero && pose.detail?.canvas !== canvas && !canvas.parentElement?.matches(':hover')) {
         dx = dy = 0
         return
       }
@@ -151,6 +172,7 @@ export function mountScene(
     }
   }
   function down(e: PointerEvent) {
+    if (!isHero && pose.detail?.canvas !== canvas) return
     if (!e.isPrimary || e.button !== 0) return
     canvas.setPointerCapture(e.pointerId)
     startedX = lastX = e.clientX
@@ -161,14 +183,18 @@ export function mountScene(
   function up(e: PointerEvent) {
     if (!dragging || !e.isPrimary) return
     dragging = false
-    if (e.type === 'pointerup' && Math.hypot(e.clientX - startedX, e.clientY - startedY) < 6)
+    if (isHero && e.type === 'pointerup' && Math.hypot(e.clientX - startedX, e.clientY - startedY) < 6)
       heart = !heart
     delete canvas.dataset.drag
     holdingUntil = performance.now() + 1200
     invalidate()
   }
   function keys(e: KeyboardEvent) {
-    if (!['ArrowRight', 'ArrowLeft', 'Enter', ' ', 'Home'].includes(e.key)) return
+    if (
+      !['ArrowRight', 'ArrowLeft', 'Home'].includes(e.key) &&
+      !(isHero && [' ', 'Enter'].includes(e.key))
+    )
+      return
     e.preventDefault()
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') spin += e.key === 'ArrowRight' ? 0.55 : -0.55
     else if (e.key === 'Home') spin = elevation = 0
@@ -179,13 +205,11 @@ export function mountScene(
   const events = new AbortController()
   const { signal } = events
   window.addEventListener('pointermove', move, { signal, passive: true })
-  if (isHero) {
-    canvas.addEventListener('pointerdown', down, { signal })
-    canvas.addEventListener('pointerup', up, { signal })
-    canvas.addEventListener('pointercancel', up, { signal })
-    canvas.addEventListener('lostpointercapture', up, { signal })
-    canvas.addEventListener('keydown', keys, { signal })
-  }
+  canvas.addEventListener('pointerdown', down, { signal })
+  canvas.addEventListener('pointerup', up, { signal })
+  canvas.addEventListener('pointercancel', up, { signal })
+  canvas.addEventListener('lostpointercapture', up, { signal })
+  canvas.addEventListener('keydown', keys, { signal })
   document.addEventListener('visibilitychange', invalidate, { signal })
   canvas.addEventListener('webglcontextrestored', invalidate, { signal })
   const ro = new ResizeObserver(resize)

@@ -8,7 +8,7 @@ export const profile = {
   },
   about: [
     'Mình có một tật là vừa giải xong một bài toán đã muốn sửa đề. Bỏ bớt một điều kiện thì sao? Nếu làm ngược lại, liệu có ra cách giải nào gọn hơn không?',
-    'Riêng bài toán “Trưa nay ăn gì?” thì mình vẫn chưa tìm được nghiệm tối ưu.',
+    'Người yêu bảo “ăn gì cũng được”. Mình rủ đi ăn phở. “Trừ phở.” Bún bò thì sao? “Hôm qua ăn rồi.” Cứ đề xuất một nghiệm là mình lại phát hiện thêm một ràng buộc.',
   ],
   github: 'https://github.com/jmaaarcus',
 }
@@ -28,12 +28,13 @@ export const projects: Project[] = [
   {
     id: 'koala',
     title: 'Koala',
-    summary: 'Câu số 4 này từ bản PDF nào?',
+    summary: 'Khi người mua trở thành người bán',
     artwork: 'koala',
     color: '#c5b1ff',
     description: [
-      'Thử tưởng tượng bạn gửi một đề ôn tập cho cả lớp. Vài hôm sau, trong nhóm chat xuất hiện một tấm ảnh cắt sát câu số 4. Bạn có đoán được nó đến từ bản nào không?',
-      'Khi bạn chia đề bằng Koala, mỗi bản PDF mang một mã riêng. Chỉ với mẩu ảnh câu số 4, bạn có thể nhờ Koala lần theo mã ấy để tìm lại đúng bản đã gửi.',
+      'Bạn mất cả tháng soạn một bộ tài liệu. Một người mua đúng một bản, rồi tự ý bán lại cho cả trăm người với giá bằng một nửa.',
+      'Bực nhất là lúc thấy bài rao bán. Từng ví dụ, từng lỗi đánh máy đều là của bạn. Chỉ có số tài khoản nhận tiền là của người khác.',
+      'Mình làm Koala để mỗi bản PDF bạn gửi đi mang một mã riêng. Khi bắt gặp tài liệu bị bán lại, bạn có thể đọc mã trên bản đó rồi đối chiếu với đơn hàng gốc.',
     ],
     link: 'https://koala-docs.24110231-1b5.workers.dev/',
     action: 'Mở Koala',

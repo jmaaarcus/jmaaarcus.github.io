@@ -23,3 +23,7 @@ npm run dev
 ## Tương tác
 
 Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp, chạm hoặc nhấn Enter để đổi biểu cảm. Nhấn Home khi đang chọn mô hình để đặt lại hướng nhìn. Có thể dừng chuyển động tự động bằng nút tạm dừng. Trang cũng đọc tùy chọn giảm chuyển động của hệ điều hành.
+
+## Trang dự án
+
+[Koala](https://jmaaarcus.github.io/#du-an/koala) và [Lilypad](https://jmaaarcus.github.io/#du-an/lilypad) có đường dẫn riêng theo dạng `#du-an/<id>`. Chọn thẻ để phóng vào mô hình, kéo để xoay. Chọn **Tất cả dự án**, nhấn Esc hoặc dùng nút Quay lại của trình duyệt để về danh sách. Đoạn chuyển cảnh và điều hướng nằm trong [src/project.tsx](src/project.tsx).

@@ -5,7 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 // The same frame drives all three WebGL scenes and the real project links.
-export type ScrollPose = { focus: number; arrival: number; lastScroll: number }
+export type ScrollPose = {
+  focus: number
+  arrival: number
+  lastScroll: number
+  detail?: { canvas: HTMLCanvasElement | null; progress: number; zoom: number }
+}
 
 function ease(start: number, end: number, value: number) {
   const t = gsap.utils.clamp(0, 1, (value - start) / (end - start))

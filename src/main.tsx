@@ -10,17 +10,27 @@ import {
   Pause,
   Play,
   StarFour,
-  X,
 } from '@phosphor-icons/react'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
-import { profile, projects, type Project } from './portfolio'
+import { profile, projects } from './portfolio'
+import { Artwork, ProjectPage, useProjectRoute } from './project'
 import type { Model, mountScene } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
 import './style.css'
 
-function Sculpture({ model, motion, pose }: { model: Model; motion: boolean; pose: ScrollPose }) {
+function Sculpture({
+  model,
+  motion,
+  pose,
+  featured = false,
+}: {
+  model: Model
+  motion: boolean
+  pose: ScrollPose
+  featured?: boolean
+}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const instance = useRef<ReturnType<typeof mountScene> | null>(null)
   const animated = useRef(motion)
@@ -28,7 +38,7 @@ function Sculpture({ model, motion, pose }: { model: Model; motion: boolean; pos
   useEffect(() => {
     animated.current = motion
     instance.current?.play(motion)
-  }, [motion])
+  }, [motion, featured])
   useEffect(() => {
     const el = canvas.current!
     let closed = false
@@ -67,62 +77,22 @@ function Sculpture({ model, motion, pose }: { model: Model; motion: boolean; pos
     <canvas
       ref={canvas}
       className="sculpture"
-      tabIndex={hero ? 0 : undefined}
-      role={hero ? 'button' : undefined}
-      aria-hidden={!hero}
+      tabIndex={hero || featured ? 0 : undefined}
+      role={hero ? 'button' : featured ? 'img' : undefined}
+      aria-hidden={!hero && !featured}
       aria-label={
         hero
           ? 'Máy tính 3D. Kéo hoặc dùng phím trái và phải để xoay. Nhấn Enter để đổi biểu cảm.'
-          : undefined
+          : featured
+            ? 'Mô hình 3D. Kéo hoặc dùng phím trái, phải để xoay. Nhấn Home để đặt lại.'
+            : undefined
       }
     />
   )
 }
 
-function ProjectInfo({ project, close }: { project: Project; close: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = ref.current!
-    el.showModal()
-    const scroll = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = scroll
-      el.close()
-    }
-  }, [])
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="project-name"
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close()
-      }}
-    >
-      <article>
-        <div className="sheet-top" style={{ backgroundColor: project.color }}>
-          <h2 id="project-name">{project.title}</h2>
-          <button type="button" className="round-button" aria-label="Đóng" onClick={close}>
-            <X weight="bold" size={23} />
-          </button>
-        </div>
-        <div className="sheet-body">
-          {project.description.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <a className="pill" href={project.link} target="_blank" rel="noreferrer">
-            {project.action}
-            <ArrowUpRight weight="bold" size={21} />
-          </a>
-        </div>
-      </article>
-    </dialog>
-  )
-}
-
 function App() {
-  const [selected, select] = useState<Project | null>(null)
+  const route = useProjectRoute()
   const [motion, play] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -133,7 +103,7 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? 'on' : 'off'
   }, [motion])
-  const moving = motion && !selected
+  const moving = motion && !route.current
   const page = useRef<HTMLElement>(null)
   const pose = useProjectTransition(page, motion)
   useEffect(() => {
@@ -148,10 +118,10 @@ function App() {
   }, [])
   return (
     <>
-      <a className="skip" href="#du-an">
+      <a className="skip" hidden={!!route.current} href="#du-an">
         Đến các dự án
       </a>
-      <main ref={page}>
+      <main ref={page} inert={!!route.current}>
         <div className="opening" id="dau-trang">
           <div className="cover">
             <header className="wrap flex items-center justify-between">
@@ -226,20 +196,25 @@ function App() {
               </h2>
               <div className="projects grid grid-cols-1 md:grid-cols-2">
                 {projects.map((p) => (
-                  <button
+                  <a
                     key={p.id}
                     className="project"
-                    onClick={() => select(p)}
+                    href={'#du-an/' + p.id}
+                    onClick={(event) => route.open(event, p)}
                     style={{ backgroundColor: p.color }}
-                    aria-haspopup="dialog"
                   >
-                    <span className="project-view">
+                    <Artwork>
                       {p.artwork ? (
-                        <Sculpture model={p.artwork} motion={moving} pose={pose} />
+                        <Sculpture
+                          model={p.artwork}
+                          featured={route.current?.id === p.id}
+                          motion={motion && (!route.current || route.current.id === p.id)}
+                          pose={pose}
+                        />
                       ) : (
                         <span className="letter">{p.title[0]}</span>
                       )}
-                    </span>
+                    </Artwork>
                     <span className="details flex items-center justify-between">
                       <span>
                         <strong>{p.title}</strong>
@@ -249,7 +224,7 @@ function App() {
                         <ArrowUpRight weight="bold" size={27} />
                       </span>
                     </span>
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -287,7 +262,15 @@ function App() {
           </footer>
         </section>
       </main>
-      {selected && <ProjectInfo project={selected} close={() => select(null)} />}
+      {route.current && (
+        <ProjectPage
+          key={route.current.id}
+          project={route.current}
+          route={route}
+          pose={pose}
+          motion={motion}
+        />
+      )}
     </>
   )
 }
