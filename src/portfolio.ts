@@ -2,10 +2,6 @@
 export const profile = {
   name: 'Marcus',
   handle: 'jmaaarcus',
-  education: {
-    program: 'Sinh viên ngành Tối ưu',
-    school: 'Trường Đại học Khoa học Tự nhiên, TP.HCM',
-  },
   about: [
     'Mình có một tật là vừa giải xong một bài toán đã muốn sửa đề. Bỏ bớt một điều kiện thì sao? Nếu làm ngược lại, liệu có ra cách giải nào gọn hơn không?',
     'Người yêu bảo “ăn gì cũng được”. Mình rủ đi ăn phở. “Trừ phở.” Bún bò thì sao? “Hôm qua ăn rồi.” Cứ đề xuất một nghiệm là mình lại phát hiện thêm một ràng buộc.',
@@ -42,13 +38,13 @@ export const projects: Project[] = [
   {
     id: 'lilypad',
     title: 'Lilypad',
-    summary: 'Khi lề sách không đủ chỗ để nháp',
+    summary: 'Cuốn sổ biết tua lại bài giảng',
     artwork: 'lilypad',
     color: '#ace7ba',
     description: [
-      'Cứ đọc đến dòng “dễ thấy rằng…” là mình lại cần thêm nửa trang giấy để xem nó dễ ở đâu.',
-      'Với Lilypad, mình có thể ngồi nháp ngay cạnh dòng ấy. Gặp một hàm số khó hình dung, mình vẽ thử đồ thị vào sổ, chạm vào giao điểm rồi quay lại đọc tiếp.',
-      'Cuốn sổ theo mình từ iPad sang Mac. Cả những dòng gạch xoá cũng đi cùng.',
+      '“Chỗ này thầy chỉ nói một lần thôi nhé.” Đúng lúc đó, mình đang cố kẻ cho thẳng cái trục tung.',
+      'Tối về, mở vở ra là thấy ngay cái trục tung. Vẫn hơi nghiêng. Còn mười giây thầy giảng nằm ở đâu trong hai tiếng ghi âm thì… chịu.',
+      'Thế là mình làm Lilypad, một cuốn sổ nhớ được thời điểm của từng nét bút khi ghi âm. Giờ mình chỉ cần chạm vào đường kẻ hơi nghiêng ấy là được nghe thầy nói lần thứ hai. Rồi lần thứ ba.',
     ],
     link: 'https://jmaaarcus.github.io/lilypad-website/',
     action: 'Khám phá Lilypad',

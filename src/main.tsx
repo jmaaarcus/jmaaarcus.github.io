@@ -5,7 +5,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   GithubLogo,
-  GraduationCap,
   HandGrabbing,
   Pause,
   Play,
@@ -232,16 +231,7 @@ function App() {
         </section>
         <section id="ve-minh" className="about">
           <div className="wrap grid md:grid-cols-2">
-            <div className="profile">
-              <h2>Về mình</h2>
-              <div className="education">
-                <GraduationCap weight="fill" aria-hidden="true" />
-                <div>
-                  <strong>{profile.education.program}</strong>
-                  <span>{profile.education.school}</span>
-                </div>
-              </div>
-            </div>
+            <h2 className="profile">Về mình</h2>
             <div>
               {profile.about.map((line) => (
                 <p key={line}>{line}</p>

@@ -551,32 +551,6 @@ footer a:hover {
   }
 }
 
-.education {
-  display: flex;
-  align-items: flex-start;
-  gap: 1em;
-  margin-top: clamp(1.45rem, 2.7vw, 3rem);
-  padding-right: 1rem;
-}
-.education svg {
-  color: var(--yellow);
-  width: clamp(2rem, 3.4vw, 3.8rem);
-  height: auto;
-  flex: none;
-  rotate: -9deg;
-}
-.education strong {
-  display: block;
-  font: 700 clamp(1.42rem, 2.22vw, 2.42rem)/1.2 var(--headline);
-}
-.education span {
-  display: block;
-  margin-top: 0.44em;
-  font-size: clamp(0.94rem, 1.25vw, 1.25rem);
-  letter-spacing: -0.03em;
-  text-wrap: pretty;
-  color: #dddcd2;
-}
 .lens {
   position: absolute;
   inset: 0;
