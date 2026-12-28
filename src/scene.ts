@@ -1,0 +1,202 @@
+import * as T from 'three'
+import { computer, lilypad, koala } from './models'
+
+export type Model = 'computer' | 'lilypad' | 'koala'
+
+export function mountScene(canvas: HTMLCanvasElement, model: Model, initialMotion: boolean) {
+  const isHero = model === 'computer'
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: 'low-power',
+  })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isHero ? 2 : 1.7))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.setClearColor(0, 0)
+  const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 50)
+  camera.position.set(0, 0, 12)
+  const scene = new T.Scene()
+  const pivot = new T.Group()
+  const body = new T.Group()
+  scene.add(pivot)
+  pivot.add(body)
+  const update = isHero ? computer(body) : null
+  if (model === 'koala') koala(body)
+  if (model === 'lilypad') lilypad(body)
+
+  const sky = new T.HemisphereLight(0xfffaff, 0xffdfb2, 1.65)
+  const sun = new T.DirectionalLight(0xfff8ed, 2.12)
+  sun.position.set(-4, 7, 4)
+  sun.castShadow = true
+  sun.shadow.mapSize.setScalar(isHero ? 1024 : 512)
+  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.1, far: 24 })
+  sun.shadow.bias = -0.00035
+  sun.shadow.normalBias = 0.016
+  sun.shadow.radius = 3
+  const rim = new T.DirectionalLight(0xffffff, 2.12)
+  rim.position.set(2, 3, -4)
+  scene.add(sky, sun, rim)
+
+  let visible = false,
+    disposed = false,
+    frame = 0,
+    motion = initialMotion,
+    lastTime = 0,
+    t = 0
+  let yaw = 0,
+    pitch = 0,
+    spin = 0,
+    elevation = 0,
+    dx = 0,
+    dy = 0,
+    mx = 0,
+    my = 0
+  let heart = false,
+    startedX = 0,
+    startedY = 0,
+    lastX = 0,
+    lastY = 0,
+    dragging = false
+  let holdingUntil = 0
+  const cycle = Math.PI * 2
+  const clamp = T.MathUtils.clamp
+  const aspect = isHero ? 1.1 : 1.35
+  function resize() {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight
+    if (!w || !h) return
+    const height = (isHero ? 6.25 : model === 'koala' ? 4.94 : 5.28) * Math.max(1, (aspect * h) / w)
+    const width = (height * w) / h
+    Object.assign(camera, { left: -width / 2, right: width / 2, top: height / 2, bottom: -height / 2 })
+    camera.updateProjectionMatrix()
+    renderer.setSize(w, h, false)
+    invalidate()
+  }
+  function invalidate() {
+    if (!frame && !disposed && visible && !document.hidden) frame = requestAnimationFrame(render)
+  }
+  function render(now: number) {
+    frame = 0
+    if (disposed || !visible || document.hidden) return
+    // Coasting needs fewer redraws than active pointer manipulation.
+    if (motion && !dragging && now > holdingUntil && now - lastTime < 31) {
+      invalidate()
+      return
+    }
+    const dt = Math.min(64, now - lastTime) / 1000
+    lastTime = now
+    if (motion) t += dt
+    const k = motion ? 1 - Math.exp(-dt * (dragging ? 25 : 8)) : 1
+    if (!dragging && motion && now > holdingUntil) {
+      spin += (Math.round(spin / cycle) * cycle - spin) * dt * 2.7
+      elevation -= elevation * dt * 3.2
+    }
+    yaw += (spin - yaw) * k
+    pitch += (elevation - pitch) * k
+    mx += ((motion ? dx : 0) - mx) * k
+    my += ((motion ? dy : 0) - my) * k
+    const float = motion ? Math.sin(t * 1.7) : 0
+    const turn = motion ? Math.sin(t * 0.82) : 0
+    const rotation = model === 'koala' ? 0.17 : model === 'lilypad' ? -0.38 : -0.48
+    body.rotation.y = rotation + yaw + mx * (isHero ? 0.14 : 0.31) + turn * 0.043
+    body.position.set(isHero ? 0.22 : 0, isHero ? 0.31 : 0, 0)
+    pivot.rotation.x = (isHero ? 0.247 : 0.115) + my * 0.102 + pitch
+    pivot.rotation.z = (isHero ? -0.062 : model === 'koala' ? 0.115 : 0.021) + float * 0.018
+    pivot.position.y = float * 0.078
+    update?.(motion ? t : 0, heart, mx, my)
+    if (isHero) {
+      const angle = Math.abs(Math.sin(yaw * 0.5))
+      pivot.scale.setScalar(1 - Math.min(0.22, angle * 0.2 + Math.abs(pitch) * 0.24))
+    }
+    renderer.render(scene, camera)
+    if (motion) invalidate()
+  }
+  function move(event: PointerEvent) {
+    if (dragging) {
+      spin += (event.clientX - lastX) * 0.012
+      elevation = clamp(elevation + (event.clientY - lastY) * 0.009, -0.75, 0.8)
+      lastX = event.clientX
+      lastY = event.clientY
+      invalidate()
+    } else if (motion && event.pointerType === 'mouse' && visible) {
+      if (!isHero && !canvas.parentElement?.matches(':hover')) {
+        dx = dy = 0
+        return
+      }
+      holdingUntil = performance.now() + 180
+      const bounds = canvas.getBoundingClientRect()
+      dx = clamp(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -1, 1)
+      dy = clamp(((event.clientY - bounds.top) / bounds.height) * 2 - 1, -1, 1)
+    }
+  }
+  function down(e: PointerEvent) {
+    if (!e.isPrimary || e.button !== 0) return
+    canvas.setPointerCapture(e.pointerId)
+    startedX = lastX = e.clientX
+    startedY = lastY = e.clientY
+    dragging = true
+    canvas.dataset.drag = 'true'
+  }
+  function up(e: PointerEvent) {
+    if (!dragging || !e.isPrimary) return
+    dragging = false
+    if (e.type === 'pointerup' && Math.hypot(e.clientX - startedX, e.clientY - startedY) < 6)
+      heart = !heart
+    delete canvas.dataset.drag
+    holdingUntil = performance.now() + 1200
+    invalidate()
+  }
+  function keys(e: KeyboardEvent) {
+    if (!['ArrowRight', 'ArrowLeft', 'Enter', ' ', 'Home'].includes(e.key)) return
+    e.preventDefault()
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') spin += e.key === 'ArrowRight' ? 0.55 : -0.55
+    else if (e.key === 'Home') spin = elevation = 0
+    else heart = !heart
+    holdingUntil = performance.now() + 2000
+    invalidate()
+  }
+  const events = new AbortController()
+  const { signal } = events
+  window.addEventListener('pointermove', move, { signal, passive: true })
+  if (isHero) {
+    canvas.addEventListener('pointerdown', down, { signal })
+    canvas.addEventListener('pointerup', up, { signal })
+    canvas.addEventListener('pointercancel', up, { signal })
+    canvas.addEventListener('lostpointercapture', up, { signal })
+    canvas.addEventListener('keydown', keys, { signal })
+  }
+  document.addEventListener('visibilitychange', invalidate, { signal })
+  canvas.addEventListener('webglcontextrestored', invalidate, { signal })
+  const ro = new ResizeObserver(resize)
+  ro.observe(canvas)
+  const view = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) invalidate()
+  })
+  view.observe(canvas)
+  resize()
+  return {
+    play(value: boolean) {
+      motion = value
+      invalidate()
+    },
+    dispose() {
+      disposed = true
+      events.abort()
+      view.disconnect()
+      ro.disconnect()
+      cancelAnimationFrame(frame)
+      scene.traverse((obj) => {
+        if (obj instanceof T.Mesh) {
+          obj.geometry.dispose()
+          obj.material.map?.dispose()
+          obj.material.dispose()
+        }
+      })
+      sun.shadow.dispose()
+      renderer.dispose()
+    },
+  }
+}
