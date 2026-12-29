@@ -41,6 +41,6 @@ Changes to `main` trigger GitHub Pages. Only commit material intended for public
 
 ## Add a paper
 
-The [reader](https://jmaaarcus.github.io/#writing/janzen-connell) supports page turns by click, swipe, or arrow key. Enter a page number to jump to a page. Copy the current URL to share that page or download the [original PDF](https://jmaaarcus.github.io/docs/essay.pdf).
+The [reader](https://jmaaarcus.github.io/#writing/janzen-connell) supports page turns by click, swipe, or arrow key. The page counter shows the visible spread on larger screens and a single page on phones. Copy the current URL to share that page or download the [original PDF](https://jmaaarcus.github.io/docs/essay.pdf).
 
 Put a uniquely named PDF in `docs/` and two preview images in `src/essay/`. Import them in [writings.ts](src/essay/writings.ts) and add an entry with a unique lowercase slug, publication date, language code, and page count. The card uses that count, while the reader gets the count from the PDF.

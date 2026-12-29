@@ -60,8 +60,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
       close()
       return
     }
-    if (event.target instanceof HTMLInputElement || event.altKey || event.metaKey || event.ctrlKey)
-      return
+    if (event.altKey || event.metaKey || event.ctrlKey) return
     if (event.key === 'ArrowRight' || event.key === 'PageDown') step(1)
     else if (event.key === 'ArrowLeft' || event.key === 'PageUp') step(-1)
     else if (event.key === 'Home') go(1)
@@ -199,34 +198,9 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
         <button type="button" aria-label="Previous page" disabled={first <= 1} onClick={() => step(-1)}>
           <ArrowLeft weight="bold" size={21} />
         </button>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            const input = e.currentTarget.querySelector('input')!
-            if (input.value) go(input.valueAsNumber)
-            input.value = String(first)
-            root.current?.focus({ preventScroll: true })
-          }}
-        >
-          <span>Page</span>
-          <input
-            key={first}
-            type="number"
-            aria-label="Go to page"
-            min={1}
-            max={count}
-            inputMode="numeric"
-            defaultValue={first}
-            onFocus={(e) => e.currentTarget.select()}
-            onBlur={(e) => {
-              e.currentTarget.value = String(first)
-            }}
-          />
-          <span aria-live="polite" aria-atomic="true">
-            <span className="sr-only">{first}</span>
-            {last !== first && '– ' + last} / {count}
-          </span>
-        </form>
+        <span className="reader-position" role="status" aria-atomic="true">
+          Page {first}{first !== last && '-' + last}/{count}
+        </span>
         <button type="button" aria-label="Next page" disabled={last >= count} onClick={() => step(1)}>
           <ArrowRight weight="bold" size={21} />
         </button>

@@ -31,7 +31,6 @@ html:has(.reader) {
 .reader-top button,
 .reader-tools a,
 .reader-bottom,
-.reader-bottom form,
 .reader-bottom button {
   display: flex;
   align-items: center;
@@ -95,23 +94,12 @@ html:has(.reader) {
   gap: clamp(0.7rem, 2vw, 1.4rem);
   padding: 0.3rem 0 1rem;
 }
-.reader-bottom form {
-  gap: 0.52rem;
-  font-size: 0.97rem;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-}
-.reader-bottom input {
-  background: #ffffff9c;
-  border-radius: 0.65rem;
-  appearance: textfield;
-  width: 3.2rem;
-  height: 2.45rem;
+.reader-position {
+  min-width: 7em;
   text-align: center;
-}
-.reader-bottom input::-webkit-inner-spin-button,
-.reader-bottom input::-webkit-outer-spin-button {
-  appearance: none;
+  white-space: nowrap;
+  font-size: 0.97rem;
+  font-weight: 400;
 }
 .reader-bottom button {
   background: var(--ink);
