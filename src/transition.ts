@@ -27,7 +27,7 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
     const cover = find('.cover')
     const showcase = find('.showcase')
     const lens = find('.lens')
-    const work = find('#du-an')
+    const work = find('#projects')
     const portal = find('.portal')
     const gallery = find('.work')
     const intro = find('.intro')

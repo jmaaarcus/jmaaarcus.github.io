@@ -8,6 +8,7 @@ export type Writing = {
   shortTitle: string
   date: string
   pages: number
+  language: string
   intro: string
   pdf: string
   preview: [string, string]
@@ -18,12 +19,13 @@ export const writings: Writing[] = [
   {
     slug: 'janzen-connell',
     title:
-      'Ứng dụng mô hình hồi quy hỗn hợp tuyến tính có hiệu ứng ngẫu nhiên vào kiểm định giả thuyết Janzen-Connell trên đảo Barro Colorado, Panama',
-    shortTitle: 'Giả thuyết Janzen-Connell',
+      'Testing the Janzen–Connell Hypothesis on Barro Colorado Island, Panama, with a Linear Mixed-Effects Model',
+    shortTitle: 'The Janzen–Connell Hypothesis',
     date: '2026-12-24',
     pages: 42,
+    language: 'vi',
     intro:
-      'Nếu là một cây con, bạn muốn mọc gần họ hàng hay ra riêng? Mình thử tìm câu trả lời trong dữ liệu từ 50 ha rừng nhiệt đới ở Panama.',
+      'If you’re a seedling, is it better to stay close to your folks or get your own place? I dug into data from 50 hectares of rainforest in Panama to find out.',
     pdf: pdf + '?v=' + import.meta.env.VITE_ESSAY_VERSION,
     preview: [front, back],
     color: '#badaff',
@@ -31,11 +33,11 @@ export const writings: Writing[] = [
 ]
 
 export function readingLink(writing: Writing, page = 1) {
-  return '#bai-viet/' + writing.slug + (page > 1 ? '/' + page : '')
+  return '#writing/' + writing.slug + (page > 1 ? '/' + page : '')
 }
 
 export function readWriting(hash: string) {
-  const match = /^#bai-viet\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(hash)
+  const match = /^#writing\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(hash)
   if (!match) return null
   const writing = writings.find((item) => item.slug === match[1])
   return writing ? { writing, page: Math.max(1, Math.min(writing.pages, Number(match[2]) || 1)) } : null

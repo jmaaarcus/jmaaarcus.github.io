@@ -37,7 +37,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
     return () => {
       history.scrollRestoration = previous
       document.title = title
-      if (link && !location.hash.startsWith('#bai-viet/')) {
+      if (link && !location.hash.startsWith('#writing/')) {
         requestAnimationFrame(() => link.focus({ preventScroll: true }))
       }
     }
@@ -116,13 +116,13 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
       className="reader"
       ref={root}
       tabIndex={-1}
-      aria-label={'Đọc ' + writing.title}
+      aria-label={'Read ' + writing.title}
       style={{ backgroundColor: writing.color }}
     >
       <div className="reader-top">
-        <button className="reader-back" type="button" onClick={close} aria-label="Quay lại">
+        <button className="reader-back" type="button" onClick={close} aria-label="Back">
           <ArrowLeft weight="bold" size={21} />
-          <span>Quay lại</span>
+          <span>Back</span>
         </button>
         <strong>{writing.shortTitle}</strong>
         <div className="reader-tools">
@@ -130,7 +130,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             type="button"
             onClick={() => setLevel(level - 1)}
             disabled={!level}
-            aria-label="Thu nhỏ"
+            aria-label="Zoom out"
           >
             <Minus weight="bold" />
           </button>
@@ -138,8 +138,8 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             className="zoom-reset"
             type="button"
             onClick={() => setLevel(0)}
-            title="Vừa trang"
-            aria-label="Vừa trang"
+            title="Fit to page"
+            aria-label="Fit to page"
           >
             {Math.round(zoom * 100)}%
           </button>
@@ -147,15 +147,15 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             type="button"
             onClick={() => setLevel(level + 1)}
             disabled={level === zoomLevels.length - 1}
-            aria-label="Phóng to"
+            aria-label="Zoom in"
           >
             <Plus weight="bold" />
           </button>
           <a
             href={writing.pdf}
             download={'Anh-Quoc-' + writing.slug + '.pdf'}
-            aria-label="Tải PDF"
-            title="Tải PDF"
+            aria-label="Download PDF"
+            title="Download PDF"
           >
             <DownloadSimple weight="bold" size={22} />
           </a>
@@ -164,19 +164,19 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
       <div className="reader-stage" ref={stage} aria-busy={!problem && busy}>
         {problem ? (
           <div role="alert" className="reader-message">
-            <p>Không tải được bài viết.</p>
+            <p>This paper didn’t load.</p>
             <button type="button" onClick={reload}>
-              Thử lại
+              Try again
             </button>
             <a href={writing.pdf} download>
-              Tải PDF
+              Download PDF
             </a>
           </div>
         ) : (
           <>
             {!text && busy && (
               <p className="reader-loading" role="status">
-                Đang mở bài viết…
+                Opening the paper…
               </p>
             )}
             <canvas
@@ -191,12 +191,12 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
               }}
               aria-hidden="true"
             />
-            <div className="sr-only">{text}</div>
+            <div className="sr-only" lang={writing.language}>{text}</div>
           </>
         )}
       </div>
       <div className="reader-bottom">
-        <button type="button" aria-label="Trang trước" disabled={first <= 1} onClick={() => step(-1)}>
+        <button type="button" aria-label="Previous page" disabled={first <= 1} onClick={() => step(-1)}>
           <ArrowLeft weight="bold" size={21} />
         </button>
         <form
@@ -208,11 +208,11 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             root.current?.focus({ preventScroll: true })
           }}
         >
-          <span>Trang</span>
+          <span>Page</span>
           <input
             key={first}
             type="number"
-            aria-label="Đi đến trang"
+            aria-label="Go to page"
             min={1}
             max={count}
             inputMode="numeric"
@@ -227,7 +227,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             {last !== first && '– ' + last} / {count}
           </span>
         </form>
-        <button type="button" aria-label="Trang sau" disabled={last >= count} onClick={() => step(1)}>
+        <button type="button" aria-label="Next page" disabled={last >= count} onClick={() => step(1)}>
           <ArrowRight weight="bold" size={21} />
         </button>
       </div>

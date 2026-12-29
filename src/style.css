@@ -49,9 +49,6 @@ h1 {
   margin-left: -0.04em;
 }
 
-.intro h1::first-letter {
-  letter-spacing: 0.012em;
-}
 .intro .pill {
   margin-top: clamp(1.85rem, 3.45vw, 3.75rem);
 }
@@ -247,6 +244,16 @@ h2 {
   }
 }
 @media (max-width: 375px) {
+  .site-header .site-nav {
+    gap: 0.5rem;
+  }
+  .brand {
+    font-size: 4.5vw;
+  }
+  .github-logo {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
   .hero {
     padding-top: 1rem;
   }
@@ -267,7 +274,7 @@ h2 {
   position: absolute;
   inset: 0;
 }
-/* Sticky framing keeps native scrolling and #du-an at its final position. */
+/* Sticky framing keeps native scrolling and #projects at its final position. */
 .scroll-story {
   overflow: clip;
   position: relative;
@@ -291,7 +298,7 @@ h2 {
   display: block;
   height: clamp(520px, 96svh, 1160px);
 }
-.scroll-story #du-an {
+.scroll-story #projects {
   margin-top: -100svh;
   position: relative;
   pointer-events: none;

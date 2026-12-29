@@ -73,9 +73,9 @@ function Sculpture({
       aria-hidden={!hero && !featured}
       aria-label={
         hero
-          ? 'Máy tính 3D. Kéo hoặc dùng phím trái và phải để xoay. Nhấn Enter để đổi biểu cảm.'
+          ? '3D computer. Drag or use the left and right arrow keys to rotate. Press Enter to change its expression.'
           : featured
-            ? 'Mô hình 3D. Kéo hoặc dùng phím trái, phải để xoay. Nhấn Home để đặt lại.'
+            ? '3D model. Drag or use the left and right arrow keys to rotate. Press Home to reset.'
             : undefined
       }
     />
@@ -101,7 +101,7 @@ function App() {
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
-    if (!['#du-an', '#bai-viet', '#tieu-luan', '#lien-he', '#ve-minh'].includes(hash)) return
+    if (!['#projects', '#writing', '#contact'].includes(hash)) return
     const target = document.getElementById(hash.slice(1))
     const frame = requestAnimationFrame(() => {
       if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
@@ -110,31 +110,30 @@ function App() {
   }, [])
   return (
     <>
-      <a className="skip" hidden={away} href="#du-an">
-        Đến các dự án
+      <a className="skip" hidden={away} href="#projects">
+        Skip to projects
       </a>
       <main ref={page} inert={away}>
-        <div className="opening" id="dau-trang">
+        <div className="opening" id="top">
           <div className="cover">
             <header className="site-header wrap flex items-center justify-between">
               <a
-                href="#dau-trang"
+                href="#top"
                 className="brand flex items-center"
-                aria-label={profile.handle + ', đầu trang'}
+                aria-label={profile.handle + ', back to top'}
               >
                 <img width={39} height={39} src="/icon.svg" alt="" />
                 {profile.handle}
               </a>
-              <nav className="site-nav flex items-center" aria-label="Điều hướng">
-                <a href="#du-an" className="navlink">
-                  Dự án
+              <nav className="site-nav flex items-center" aria-label="Main navigation">
+                <a href="#projects" className="navlink">
+                  Projects
                 </a>
-                <a href="#bai-viet" className="navlink">
-                  <span className="writing-full">Những gì mình viết</span>
-                  <span className="writing-short">Bài viết</span>
+                <a href="#writing" className="navlink">
+                  Writings
                 </a>
-                <a href="#lien-he" className="navlink">
-                  Liên hệ
+                <a href="#contact" className="navlink">
+                  Contact
                 </a>
                 <a
                   className="outline-link github inline-flex items-center"
@@ -152,12 +151,12 @@ function App() {
             <div className="hero wrap">
               <div className="intro">
                 <h1>
-                  Mình là
+                  Yo, I’m
                   <br />
                   {profile.name}.
                 </h1>
-                <a href="#du-an" className="pill">
-                  Xem dự án
+                <a href="#projects" className="pill">
+                  See what I built
                   <ArrowDown weight="bold" size={22} />
                 </a>
               </div>
@@ -173,16 +172,16 @@ function App() {
             </div>
           </div>
         </div>
-        <section id="du-an">
+        <section id="projects">
           <div className="portal">
             <div className="wrap work">
-              <h2>Dự án</h2>
+              <h2>Projects</h2>
               <div className="projects grid grid-cols-1 md:grid-cols-2">
                 {projects.map((p) => (
                   <a
                     key={p.id}
                     className="project"
-                    href={'#du-an/' + p.id}
+                    href={'#projects/' + p.id}
                     onClick={(event) => route.open(event, p)}
                     style={{ backgroundColor: p.color }}
                   >
@@ -238,6 +237,28 @@ function App() {
     </>
   )
 }
+// Keep existing bookmarks, including links to a specific project or PDF page.
+const previousSections = new Map([
+  ['dau-trang', 'top'],
+  ['du-an', 'projects'],
+  ['bai-viet', 'writing'],
+  ['tieu-luan', 'writing'],
+  ['lien-he', 'contact'],
+  ['ve-minh', 'contact'],
+])
+function updateBookmark() {
+  const [old, ...rest] = location.hash.slice(1).split('/')
+  const section = previousSections.get(old)
+  if (!section) return
+  history.replaceState(history.state, '', '#' + [section, ...rest].join('/'))
+  if (!rest.length) document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
+}
+updateBookmark()
+window.addEventListener('hashchange', updateBookmark)
+
 const app = createRoot(document.getElementById('root')!)
 app.render(<App />)
-if (import.meta.hot) import.meta.hot.dispose(() => app.unmount())
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  window.removeEventListener('hashchange', updateBookmark)
+  app.unmount()
+})

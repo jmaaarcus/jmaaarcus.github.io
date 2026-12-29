@@ -1,17 +1,10 @@
 # Anh Quốc
 
-[Portfolio trên GitHub Pages](https://jmaaarcus.github.io/) · [Chỉnh nội dung](src/portfolio.ts)
+[Portfolio](https://jmaaarcus.github.io/) · [Projects](https://jmaaarcus.github.io/#projects) · [Writings](https://jmaaarcus.github.io/#writing)
 
-## Cập nhật portfolio
+## Run locally
 
-- Sửa `profile` trong [src/portfolio.ts](src/portfolio.ts) để thay tên và liên kết GitHub. Hai trang cùng dùng [kiểu chữ và màu sắc](sites/lilypad/src/portfolio.css), [chân trang](sites/lilypad/src/components/SiteFooter.tsx) và [địa chỉ email](sites/lilypad/src/content/site.ts). Tiêu đề và mô tả khi chia sẻ nằm trong [index.html](index.html).
-- Mỗi phần tử của `projects` là một dự án. Sao chép một mục, đổi `id`, tiêu đề, mô tả, màu và liên kết. Nếu bỏ trường `artwork`, trang sẽ dùng chữ đầu của tên dự án.
-- [src/models.ts](src/models.ts) chứa các mô hình Three.js. [src/scene.ts](src/scene.ts) điều khiển ánh sáng và chuyển động. [src/transition.ts](src/transition.ts) đồng bộ góc xoay và khung hình với thao tác cuộn.
-- Đẩy thay đổi lên `main` để GitHub Actions tự build và cập nhật trang. Chỉ đưa thông tin công khai vào repo này.
-
-## Chạy trên máy
-
-Dùng Node.js 24 và npm.
+Use Node.js 24 and npm. Each site has its own lockfile.
 
 ```sh
 npm ci
@@ -19,21 +12,23 @@ npm ci --prefix sites/lilypad
 npm run dev
 ```
 
-`npm run build` kiểm tra TypeScript và tạo trang tĩnh trong `dist/`. Chạy `npm run preview` để xem bản build.
+Both `npm run dev` and `npm run build` build the Lilypad site. Run `npm run build:lilypad` to refresh the local copy after editing Lilypad. To test the full static site, run `npm run build`, then `npm run preview`.
 
-## Tương tác
+## Update the portfolio
 
-Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp, chạm hoặc nhấn Enter để đổi biểu cảm. Nhấn Home khi đang chọn mô hình để đặt lại hướng nhìn. Trang tự điều chỉnh theo tùy chọn giảm chuyển động của hệ điều hành.
+- Edit the profile and projects in [src/portfolio.ts](src/portfolio.ts). Each project has a unique ID, title, summary, description, color, and link. Without an artwork model, its first letter appears on the card.
+- Edit sharing metadata and fallback HTML in [index.html](index.html). Both sites use the same [styles](sites/lilypad/src/portfolio.css), [footer](sites/lilypad/src/components/SiteFooter.tsx), and [email address](sites/lilypad/src/content/site.ts).
+- [models.ts](src/models.ts) builds the objects. [scene.ts](src/scene.ts) handles lighting and motion. [transition.ts](src/transition.ts) ties the camera and rotation to scrolling. [project.tsx](src/project.tsx) handles navigation and zoom transitions.
 
-## Trang dự án
+Drag the computer or use the arrow keys to rotate it. Click, tap, or press Enter to change its expression. Press Home to reset. The site respects the system setting for reduced motion.
 
-[Koala](https://jmaaarcus.github.io/#du-an/koala) và [Lilypad](https://jmaaarcus.github.io/#du-an/lilypad) có đường dẫn riêng theo dạng `#du-an/<id>`. Chọn thẻ để phóng vào mô hình, kéo để xoay. Chọn **Tất cả dự án**, nhấn Esc hoặc dùng nút Quay lại của trình duyệt để về danh sách. Đoạn chuyển cảnh và điều hướng nằm trong [src/project.tsx](src/project.tsx).
+[Koala](https://jmaaarcus.github.io/#projects/koala) and [Lilypad](https://jmaaarcus.github.io/#projects/lilypad) each have a project page. Choose **All projects**, press Escape, or go back in the browser to return to the list. Older Vietnamese links still work.
 
-## Trang Lilypad
+## Publish Lilypad
 
-Nút **Khám phá Lilypad** mở [trang sản phẩm](https://jmaaarcus.github.io/lilypad-website/) trong cùng tab. Giữ nguyên `/lilypad-website/` và các đường dẫn con vì App Store đang dùng những địa chỉ này.
+**Explore Lilypad** opens [the product site](https://jmaaarcus.github.io/lilypad-website/) in the same tab. Keep `/lilypad-website/` and its subpaths intact. App Store links use those URLs.
 
-[sites/lilypad](sites/lilypad) chứa mã nguồn của [repo Lilypad](https://github.com/jmaaarcus/lilypad-website) qua Git subtree. Cả hai bản triển khai đều phục vụ cùng đường dẫn. Khi sửa trang sản phẩm ở đây, commit thay đổi rồi đồng bộ với repo riêng trước khi đẩy portfolio. Nếu repo riêng có cập nhật, kéo các thay đổi đó về trước.
+[sites/lilypad](sites/lilypad) is a Git subtree of the [Lilypad website repo](https://github.com/jmaaarcus/lilypad-website). Both Pages builds serve the same product files. After committing changes, pull any updates from the separate repo, build, and sync both deployments.
 
 ```sh
 git subtree pull --prefix=sites/lilypad https://github.com/jmaaarcus/lilypad-website.git main --squash
@@ -42,10 +37,10 @@ git subtree push --prefix=sites/lilypad https://github.com/jmaaarcus/lilypad-web
 git push origin main
 ```
 
-`npm run dev` và `npm run build` đều dựng trang sản phẩm từ mã nguồn trong repo. Chạy `npm run build:lilypad` để cập nhật bản xem trước sau khi sửa Lilypad.
+Changes to `main` trigger GitHub Pages. Only commit material intended for public release.
 
-## Những gì mình viết
+## Add a paper
 
-[Danh sách bài viết](https://jmaaarcus.github.io/#bai-viet) mở [trình đọc](https://jmaaarcus.github.io/#bai-viet/janzen-connell) ngay trong trang. Nhấp vào trang sách, vuốt ngang hoặc dùng phím mũi tên để lật trang. Nhập số trang rồi nhấn Enter để đi thẳng tới trang đó. Có thể chia sẻ đường dẫn của trang đang đọc hoặc tải [PDF gốc](https://jmaaarcus.github.io/docs/essay.pdf).
+The [reader](https://jmaaarcus.github.io/#writing/janzen-connell) supports page turns by click, swipe, or arrow key. Enter a page number to jump to a page. Copy the current URL to share that page or download the [original PDF](https://jmaaarcus.github.io/docs/essay.pdf).
 
-Để thêm bài, đặt một PDF có tên riêng trong `docs/` và hai ảnh xem trước trong `src/essay/`. Trong [writings.ts](src/essay/writings.ts), nhập các tệp như mẫu hiện có rồi thêm một phần tử vào `writings`. Đặt `slug` riêng cho từng bài bằng chữ thường không dấu, số và dấu gạch ngang. Mỗi bài có một thẻ và một đường dẫn riêng dưới `#bai-viet/`. Số trang trong danh sách lấy từ `pages`, còn trình đọc đọc số trang từ tệp PDF.
+Put a uniquely named PDF in `docs/` and two preview images in `src/essay/`. Import them in [writings.ts](src/essay/writings.ts) and add an entry with a unique lowercase slug, publication date, language code, and page count. The card uses that count, while the reader gets the count from the PDF.

@@ -4,6 +4,8 @@ import { readingLink, readWriting, writings } from './writings'
 import './essay.css'
 
 type LinkClick = MouseEvent<HTMLAnchorElement>
+const publicationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+const languageNames = new Intl.DisplayNames(['en-US'], { type: 'language' })
 const regular = (event: LinkClick) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
@@ -26,10 +28,10 @@ export function useReadingRoute() {
   function close() {
     if (history.state?.fromWritingList) history.back()
     else {
-      history.replaceState(null, '', '#bai-viet')
+      history.replaceState(null, '', '#writing')
       setReading(null)
       requestAnimationFrame(() => {
-        document.getElementById('bai-viet')?.scrollIntoView({ behavior: 'instant' })
+        document.getElementById('writing')?.scrollIntoView({ behavior: 'instant' })
       })
     }
   }
@@ -45,15 +47,15 @@ export function useReadingRoute() {
 
 export function WritingList({ open }: { open: (event: LinkClick) => void }) {
   return (
-    <section id="bai-viet" className="writing-list" aria-labelledby="writing-heading">
-      <div id="tieu-luan" className="wrap">
-        <h2 id="writing-heading">Những gì mình viết</h2>
+    <section id="writing" className="writing-list" aria-labelledby="writing-heading">
+      <div className="wrap">
+        <h2 id="writing-heading">Writings</h2>
         {writings.map((item) => (
           <article key={item.slug} className="essay-layout" style={{ backgroundColor: item.color }}>
             <div className="essay-copy">
               <p className="essay-meta">
-                <time dateTime={item.date}>{item.date.split('-').reverse().join('.')}</time> · PDF ·{' '}
-                {item.pages} trang
+                <time dateTime={item.date}>{publicationDate.format(new Date(item.date))}</time> · PDF ·{' '}
+                {item.pages} pages · {languageNames.of(item.language)}
               </p>
               <h3>
                 <a className="writing-title" href={readingLink(item)} onClick={open}>
@@ -63,14 +65,14 @@ export function WritingList({ open }: { open: (event: LinkClick) => void }) {
               <p className="essay-intro">{item.intro}</p>
               <div className="essay-actions">
                 <a className="pill" href={readingLink(item)} onClick={open}>
-                  <BookOpen weight="bold" size={22} /> Đọc bài
+                  <BookOpen weight="bold" size={22} /> Read paper
                 </a>
                 <a
                   className="essay-download"
                   href={item.pdf}
                   download={'Anh-Quoc-' + item.slug + '.pdf'}
                 >
-                  <DownloadSimple weight="bold" size={21} /> Tải về
+                  <DownloadSimple weight="bold" size={21} /> Download
                 </a>
               </div>
             </div>
@@ -78,7 +80,7 @@ export function WritingList({ open }: { open: (event: LinkClick) => void }) {
               className="essay-preview"
               href={readingLink(item)}
               onClick={open}
-              aria-label={'Đọc ' + item.shortTitle}
+              aria-label={'Read ' + item.shortTitle}
               tabIndex={-1}
             >
               <img src={item.preview[1]} alt="" loading="lazy" width={778} height={1100} />

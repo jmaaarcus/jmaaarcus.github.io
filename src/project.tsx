@@ -24,9 +24,9 @@ export function Artwork({ children }: { children: ReactNode }) {
   )
 }
 
-const readRoute = () => projects.find((project) => location.hash === '#du-an/' + project.id)
+const readRoute = () => projects.find((project) => location.hash === '#projects/' + project.id)
 const cardFor = (project: Project) =>
-  document.querySelector<HTMLAnchorElement>('a.project[href="#du-an/' + CSS.escape(project.id) + '"]')!
+  document.querySelector<HTMLAnchorElement>('a.project[href="#projects/' + CSS.escape(project.id) + '"]')!
 const ordinaryClick = (e: MouseEvent) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
 
@@ -66,7 +66,7 @@ export function useProjectRoute() {
     if (!visit || visit.leaving) return
     if (visit.fromGrid) history.back()
     else {
-      history.replaceState(null, '', '#du-an')
+      history.replaceState(null, '', '#projects')
       setVisit({ ...visit, leaving: true })
     }
   }, [visit])
@@ -99,7 +99,7 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
     const previous = history.scrollRestoration
     history.scrollRestoration = 'manual'
     function showCard() {
-      document.getElementById('du-an')?.scrollIntoView({ behavior: 'instant' })
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
       card.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     }
     if (!fromGrid) showCard()
@@ -216,9 +216,9 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
       style={{ backgroundColor: project.color }}
     >
       <div className="case-layout wrap">
-        <nav className="case-nav" aria-label="Điều hướng dự án">
+        <nav className="case-nav" aria-label="Project navigation">
           <a
-            href="#du-an"
+            href="#projects"
             onClick={(event) => {
               if (ordinaryClick(event)) {
                 event.preventDefault()
@@ -227,7 +227,7 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
             }}
           >
             <ArrowLeft size={22} weight="bold" />
-            Tất cả dự án
+            All projects
           </a>
           <img width={39} height={39} src="/icon.svg" alt="" />
         </nav>
