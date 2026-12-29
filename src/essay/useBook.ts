@@ -45,10 +45,18 @@ export function useBook(item: Writing, page: number, zoom: number, motion: boole
   const count = doc?.count ?? item.pages
   const aspect = doc?.aspect ?? 1 / Math.SQRT2
   const layout = useMemo(
-    () => layoutBook(size.width, size.height, aspect, zoom, globalThis.devicePixelRatio || 1),
+    () =>
+      layoutBook(
+        size.width,
+        size.height,
+        aspect,
+        zoom,
+        window.devicePixelRatio || 1,
+        window.matchMedia('(any-pointer: coarse)').matches,
+      ),
     [size.width, size.height, aspect, zoom],
   )
-  const { first, last } = pageRange(page, count)
+  const { first, last } = pageRange(page, count, layout.columns)
   useLayoutEffect(() => {
     const node = stage.current!
     // On zoom, keep the requested page in view instead of centering the spine.
@@ -96,7 +104,7 @@ export function useBook(item: Writing, page: number, zoom: number, motion: boole
         setBusy(false)
         if (last < count && zoom === 1 && pixels <= 1500) {
           prefetch = window.setTimeout(() => {
-            const range = pageRange(last + 1, count)
+            const range = pageRange(last + 1, count, layout.columns)
             for (let i = range.first; i <= range.last; i++) void source.sheet(i, pixels).catch(() => {})
           }, 250)
         }

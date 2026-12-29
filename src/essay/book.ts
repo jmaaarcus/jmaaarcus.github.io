@@ -1,10 +1,10 @@
 export type Sheet = { image: HTMLCanvasElement; text: string }
 export type Spread = { first: number; left: Sheet; right?: Sheet }
 
-export function pageRange(page: number, count: number) {
+export function pageRange(page: number, count: number, columns: number) {
   const n = Math.max(1, Math.min(count, Math.trunc(page)))
-  const first = n - ((n - 1) % 2)
-  return { first, last: Math.min(first + 1, count) }
+  const first = n - ((n - 1) % columns)
+  return { first, last: Math.min(first + columns - 1, count) }
 }
 
 export function layoutBook(
@@ -13,17 +13,22 @@ export function layoutBook(
   aspect: number,
   zoom: number,
   density: number,
+  touch: boolean,
 ) {
+  // A phone in landscape has a wide but short reading area. Zoom never changes the page grouping.
+  const columns = width < 640 || (touch && height < 460 && width <= 1024) ? 1 : 2
   const margin = width < 560 ? 12 : 24
-  // At the top of a turn the sheet projects up to 12/11 of its flat height.
-  const fit = Math.min(width / 2 - margin, (height / 1.1) * aspect)
+  // Fit phones to the available width and allow vertical scrolling in landscape.
+  // A spread fits both axes, including the extra height of the turning sheet.
+  const available = width - 2 * margin
+  const fit = columns === 1 ? available : Math.min(available / 2, (height / 1.1) * aspect)
   const paper = Math.max(1, Math.floor(fit * zoom))
-  const w = 2 * (paper + margin)
+  const w = columns * paper + 2 * margin
   const h = zoom === 1 ? Math.ceil((paper / aspect) * 1.1) : Math.round(paper / aspect) + 2 * margin
   // Keep both the PDF rasters and the compositing canvas within mobile memory limits.
   const pixelRatio = Math.min(Math.max(1.5, density), 3600 / Math.max(w, h), 2200 / paper)
   const pixels = Math.max(1, Math.floor(paper * pixelRatio))
-  return { paper, width: w, height: h, aspect, pixels, pixelRatio }
+  return { columns, paper, width: w, height: h, aspect, pixels, pixelRatio }
 }
 
 export type Layout = ReturnType<typeof layoutBook>
@@ -53,7 +58,7 @@ function paper(ctx: Context, sheet: Sheet | undefined, x: number, w: number, h: 
 
 // Bend the sheet along its spine. Each strip has a fixed arc length in 3D,
 // with its projected width determining which face of the sheet is visible.
-function turn(ctx: Context, front: Sheet, back: Sheet, w: number, h: number, t: number) {
+function turn(ctx: Context, front: Sheet, back: Sheet | undefined, w: number, h: number, t: number) {
   const steps = Math.min(180, Math.ceil(w / 5))
   const lift = Math.sin(Math.PI * t)
   const bend = 1.62 * lift
@@ -69,11 +74,11 @@ function turn(ctx: Context, front: Sheet, back: Sheet, w: number, h: number, t: 
     const perspective = 1 / (1 - z / 12)
     const edge = x * w * perspective
     const reverse = edge < prev
-    const bitmap = reverse ? back.image : front.image
+    const bitmap = reverse ? back?.image : front.image
     const left = Math.floor(Math.min(prev, edge))
     const width = Math.ceil(Math.max(prev, edge)) - left
     prev = edge
-    if (width <= 0) continue
+    if (!bitmap || width <= 0) continue
     const srcWidth = bitmap.width / steps
     const srcX = (reverse ? steps - i - 1 : i) * srcWidth
     const height = h * perspective
@@ -85,7 +90,7 @@ function turn(ctx: Context, front: Sheet, back: Sheet, w: number, h: number, t: 
 }
 
 function offset(spread: Spread) {
-  // Center the last page of an odd-length document.
+  // Center a single page, including the last page of an odd-length document.
   return spread.right ? 0 : 0.5
 }
 
@@ -106,7 +111,12 @@ export function drawBook(ctx: Context, layout: Layout, before: Spread, after = b
     const still = p < 1 ? a : b
     paper(ctx, still.left, -w, w, h, still.right ? -1 : 0)
     paper(ctx, still.right, 0, w, h, 1)
-  } else if (a.right) {
+  } else if (!a.right) {
+    // On phones the turning page lifts off the next page at the left edge.
+    ctx.translate(-w, 0)
+    paper(ctx, b.left, 0, w, h, 0)
+    turn(ctx, a.left, undefined, w, h, ease * 0.64)
+  } else {
     paper(ctx, a.left, -w, w, h, -1)
     paper(ctx, b.right, 0, w, h, 1)
     const shadow = ctx.createLinearGradient(-w, 0, w, 0)

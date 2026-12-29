@@ -50,7 +50,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
   }
 
   function step(delta: number) {
-    if (delta < 0 && first > 1) go(first - 2)
+    if (delta < 0 && first > 1) go(first - layout.columns)
     if (delta > 0 && last < count) go(last + 1)
   }
 
@@ -106,8 +106,8 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
     if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1)
     else if (Math.hypot(dx, dy) < 8) {
       const rect = event.currentTarget.getBoundingClientRect()
-      const forward = first !== last && event.clientX > rect.left + rect.width / 2
-      step(forward ? 1 : -1)
+      const lastUnpaired = layout.columns === 2 && first === last
+      step(!lastUnpaired && event.clientX > rect.left + rect.width / 2 ? 1 : -1)
     }
   }
 
