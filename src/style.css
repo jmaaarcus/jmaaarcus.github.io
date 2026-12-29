@@ -253,7 +253,8 @@ h2 {
   margin-top: clamp(2rem, 3.55vw, 4rem);
 }
 .project {
-  display: block;
+  display: flex;
+  flex-direction: column;
   border-radius: clamp(1.4rem, 2.5vw, 2.6rem);
   isolation: isolate;
   position: relative;
@@ -278,6 +279,7 @@ h2 {
   pointer-events: none;
 }
 .details {
+  flex-grow: 1;
   padding: 1rem clamp(1.4rem, 2.65vw, 3rem) clamp(1.65rem, 2.6vw, 2.8rem);
   gap: 12px;
 }
@@ -328,30 +330,11 @@ h2 {
   transform: rotate(-12deg);
   text-shadow: 0 0.04em white;
 }
-.about {
-  background: var(--ink);
-  color: var(--paper);
-}
-.about .grid {
-  padding-block: clamp(4.5rem, 8vw, 9rem);
-  gap: var(--gap);
-}
-.about p {
-  font-size: clamp(1.15rem, 1.75vw, 1.75rem);
-  line-height: 1.57;
-  letter-spacing: -0.043em;
-  max-width: 29em;
-  margin-bottom: 1em;
-}
-.about .pill {
-  background: var(--yellow);
-  color: #121210;
-  gap: 0.7em;
-  margin-top: 0.85em;
-}
 footer {
+  position: relative;
+  background: var(--ink);
+  color: #fcfaef;
   padding-block: 2rem;
-  border-top: 1px solid #fff4;
   letter-spacing: -0.035em;
   font-size: 1rem;
 }
@@ -438,8 +421,9 @@ footer a:hover {
     align-self: center;
     aspect-ratio: 1.12;
   }
-  .about .grid {
-    gap: 2.25rem;
+  footer .wrap {
+    flex-direction: column;
+    row-gap: 0.5rem;
   }
 
   .spark-a {
@@ -508,9 +492,6 @@ footer a:hover {
 .scroll-story .work {
   position: relative;
   transform-origin: 50% 0;
-}
-.scroll-story .about {
-  position: relative;
 }
 .scroll-story .opening::after {
   content: '';
@@ -662,6 +643,17 @@ html:has(.case-page) {
 .case-copy h1 {
   margin-bottom: 0.29em;
   font-size: clamp(5.2rem, 9.6vw, 10rem);
+}
+/* Share one auto-sized row so the links stay level as the paragraphs reflow. */
+.case-descriptions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.case-descriptions > div {
+  grid-area: 1 / 1;
+}
+.case-descriptions > [inert] {
+  visibility: hidden;
 }
 .case-copy p {
   max-width: 32em;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUp, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
@@ -102,7 +102,7 @@ function App() {
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
-    if (!['#du-an', '#bai-viet', '#tieu-luan', '#ve-minh'].includes(hash)) return
+    if (!['#du-an', '#bai-viet', '#tieu-luan', '#lien-he', '#ve-minh'].includes(hash)) return
     const target = document.getElementById(hash.slice(1))
     const frame = requestAnimationFrame(() => {
       if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
@@ -134,8 +134,8 @@ function App() {
                   <span className="writing-full">Những gì mình viết</span>
                   <span className="writing-short">Bài viết</span>
                 </a>
-                <a href="#ve-minh" className="navlink">
-                  Về mình
+                <a href="#lien-he" className="navlink">
+                  Liên hệ
                 </a>
                 <a
                   className="github inline-flex items-center"
@@ -215,28 +215,12 @@ function App() {
           </div>
         </section>
         <WritingList open={open} />
-        <section id="ve-minh" className="about">
-          <div className="wrap grid md:grid-cols-2">
-            <h2 className="profile">Về mình</h2>
-            <div>
-              {profile.about.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              <a className="pill" target="_blank" rel="noreferrer" href={profile.github}>
-                <GithubLogo weight="fill" size={22} />@{profile.handle}
-                <ArrowUpRight weight="bold" size={19} />
-              </a>
-            </div>
+        <footer id="lien-he">
+          <div id="ve-minh" className="wrap flex flex-wrap items-center justify-between gap-3">
+            <a href={'mailto:' + profile.email}>{profile.email}</a>
+            <span>{profile.signature}</span>
           </div>
-          <footer className="wrap flex items-center justify-between">
-            <span>
-              © {new Date().getFullYear()} {profile.name}
-            </span>
-            <a href="#dau-trang" className="flex items-center gap-2">
-              Đầu trang <ArrowUp size={18} weight="bold" />
-            </a>
-          </footer>
-        </section>
+        </footer>
       </main>
       {reading && (
         <Reader

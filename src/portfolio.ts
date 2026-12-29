@@ -2,11 +2,8 @@
 export const profile = {
   name: 'Anh Quốc',
   handle: 'jmaaarcus',
-  about: [
-    'Bài toán “ăn gì cũng được” của người yêu thì mình giải gọn trong một câu. “Đố em biết anh sắp chở em đi ăn gì?” Em đoán món nào, mình chở đi ăn món đó.',
-    '“Haidilao hả anh?”',
-    'Mình xin phép bổ sung một ràng buộc về ngân sách.',
-  ],
+  email: 'quocvo1707@gmail.com',
+  signature: 'Anh Quốc Võ 2026',
   github: 'https://github.com/jmaaarcus',
 }
 
@@ -29,7 +26,7 @@ export const projects: Project[] = [
     artwork: 'koala',
     color: '#c5b1ff',
     description: [
-      'Bạn mất cả tháng soạn một bộ tài liệu. Một người mua đúng một bản, rồi tự ý bán lại cho cả trăm người với giá bằng một nửa.',
+      'Bạn mất cả tháng soạn tài liệu. Có người mua một bản rồi bán lại cho cả trăm người với nửa giá.',
       'Bực nhất là lúc thấy bài rao bán. Từng ví dụ, từng lỗi đánh máy đều là của bạn. Chỉ có số tài khoản nhận tiền là của người khác.',
       'Mình làm Koala để mỗi bản PDF bạn gửi đi mang một mã riêng. Khi bắt gặp tài liệu bị bán lại, bạn có thể đọc mã trên bản đó rồi đối chiếu với đơn hàng gốc.',
     ],

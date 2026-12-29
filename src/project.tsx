@@ -118,7 +118,7 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
     const centerX = (w - end.width) / 2 - end.left
     const centerY = (h - end.height) / 2 - end.top
     const swell = Math.max(1.4, Math.min(2.7, Math.max((w * 0.78) / end.width, (h * 0.74) / end.height)))
-    const copy = page.querySelectorAll('.case-copy > *')
+    const copy = page.querySelectorAll('.case-copy h1, .case-descriptions > :not([inert]) p, .case-copy .pill')
     const chrome = page.querySelectorAll('.case-nav, .case-decoration')
     const timeline = gsap.timeline({
       paused: true,
@@ -233,9 +233,15 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
         <article className="case-content">
           <div className="case-copy">
             <h1 id="case-title">{project.title}</h1>
-            {project.description.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
+            <div className="case-descriptions">
+              {projects.map((item) => (
+                <div key={item.id} inert={item.id !== project.id}>
+                  {item.description.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
             <a className="pill" href={project.link} target="_blank" rel="noreferrer">
               {project.action}
               <ArrowUpRight weight="bold" size={21} />

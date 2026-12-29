@@ -1,6 +1,6 @@
 import pdf from '../../docs/essay.pdf?url'
 import front from './page-7.jpg'
-import back from './page-26.jpg'
+import back from './page-32.jpg'
 
 export type Writing = {
   slug: string
@@ -21,10 +21,10 @@ export const writings: Writing[] = [
       'Ứng dụng mô hình hồi quy hỗn hợp tuyến tính có hiệu ứng ngẫu nhiên vào kiểm định giả thuyết Janzen-Connell trên đảo Barro Colorado, Panama',
     shortTitle: 'Giả thuyết Janzen-Connell',
     date: '2026-12-24',
-    pages: 36,
+    pages: 42,
     intro:
       'Nếu là một cây con, bạn muốn mọc gần họ hàng hay ra riêng? Mình thử tìm câu trả lời trong dữ liệu từ 50 ha rừng nhiệt đới ở Panama.',
-    pdf,
+    pdf: pdf + '?v=69b2c9c0',
     preview: [front, back],
     color: '#badaff',
   },

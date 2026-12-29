@@ -33,7 +33,6 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
     const intro = find('.intro')
     const header = find('header')
     const decorations = root.querySelectorAll<HTMLElement>('.spark, .floor')
-    const details = find('.profile')
     const cards = root.querySelectorAll<HTMLElement>('.project')
     root.classList.add('scroll-story')
     let travel = 0,
@@ -129,20 +128,9 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       onRefresh: (self) => draw(self.progress),
       onUpdate: (self) => draw(self.progress),
     })
-    const bio = gsap.fromTo(
-      details,
-      { rotationX: 17, y: 42, transformPerspective: 900, transformOrigin: '50% 0%' },
-      {
-        rotationX: 0,
-        y: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'clamp(top 65%)', scrub: true },
-      },
-    )
     const observe = new ResizeObserver(() => {
       measure()
       scene.refresh()
-      bio.scrollTrigger?.refresh()
     })
     observe.observe(cover)
     observe.observe(showcase)
@@ -150,8 +138,6 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
     return () => {
       observe.disconnect()
       scene.kill()
-      bio.scrollTrigger?.kill()
-      bio.revert()
       draw(0)
       pose.arrival = 1
       delete root.dataset.stage
