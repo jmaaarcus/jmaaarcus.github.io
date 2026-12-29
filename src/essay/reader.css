@@ -24,7 +24,7 @@ html:has(.reader) {
   align-items: center;
 }
 .reader-top strong {
-  font: 750 clamp(1.18rem, 1.8vw, 1.8rem)/1.2 var(--headline);
+  font: var(--headline-weight) clamp(1.18rem, 1.8vw, 1.8rem)/1.2 var(--headline);
   text-align: center;
 }
 .reader-tools,

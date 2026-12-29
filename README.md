@@ -4,7 +4,7 @@
 
 ## Cập nhật portfolio
 
-- Sửa `profile` trong [src/portfolio.ts](src/portfolio.ts) để thay tên, email, chữ ký và liên kết GitHub. Tiêu đề và mô tả khi chia sẻ nằm trong [index.html](index.html).
+- Sửa `profile` trong [src/portfolio.ts](src/portfolio.ts) để thay tên và liên kết GitHub. Hai trang cùng dùng [kiểu chữ và màu sắc](sites/lilypad/src/portfolio.css), [chân trang](sites/lilypad/src/components/SiteFooter.tsx) và [địa chỉ email](sites/lilypad/src/content/site.ts). Tiêu đề và mô tả khi chia sẻ nằm trong [index.html](index.html).
 - Mỗi phần tử của `projects` là một dự án. Sao chép một mục, đổi `id`, tiêu đề, mô tả, màu và liên kết. Nếu bỏ trường `artwork`, trang sẽ dùng chữ đầu của tên dự án.
 - [src/models.ts](src/models.ts) chứa các mô hình Three.js. [src/scene.ts](src/scene.ts) điều khiển ánh sáng và chuyển động. [src/transition.ts](src/transition.ts) đồng bộ góc xoay và khung hình với thao tác cuộn.
 - Đẩy thay đổi lên `main` để GitHub Actions tự build và cập nhật trang. Chỉ đưa thông tin công khai vào repo này.

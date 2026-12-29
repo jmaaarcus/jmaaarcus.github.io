@@ -4,8 +4,6 @@ import { BASE_PATH as lilypadPath } from '../sites/lilypad/site.config'
 export const profile = {
   name: 'Anh Quốc',
   handle: 'jmaaarcus',
-  email: 'quocvo1707@gmail.com',
-  signature: 'Anh Quốc Võ 2026',
   github: 'https://github.com/jmaaarcus',
 }
 
@@ -26,7 +24,7 @@ export const projects: Project[] = [
     title: 'Koala',
     summary: 'Khi người mua trở thành người bán',
     artwork: 'koala',
-    color: '#c5b1ff',
+    color: 'var(--lilac)',
     description: [
       'Bạn mất cả tháng soạn tài liệu. Có người mua một bản rồi bán lại cho cả trăm người với nửa giá.',
       'Bực nhất là lúc thấy bài rao bán. Từng ví dụ, từng lỗi đánh máy đều là của bạn. Chỉ có số tài khoản nhận tiền là của người khác.',
@@ -40,7 +38,7 @@ export const projects: Project[] = [
     title: 'Lilypad',
     summary: 'Cuốn sổ biết tua lại bài giảng',
     artwork: 'lilypad',
-    color: '#ace7ba',
+    color: 'var(--mint)',
     description: [
       '“Chỗ này thầy chỉ nói một lần thôi nhé.” Đúng lúc đó, mình đang cố kẻ cho thẳng cái trục tung.',
       'Tối về, mở vở ra là thấy ngay cái trục tung. Vẫn hơi nghiêng. Còn mười giây thầy giảng nằm ở đâu trong hai tiếng ghi âm thì… chịu.',

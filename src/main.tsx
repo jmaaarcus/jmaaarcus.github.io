@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource/be-vietnam-pro/400.css'
-import '@fontsource/be-vietnam-pro/500.css'
+import '@fontsource-variable/inter-tight'
 import { profile, projects } from './portfolio'
 import { WritingList, useReadingRoute } from './essay/Essay'
 import { Reader } from './essay/Reader'
 import { Artwork, ProjectPage, useProjectRoute } from './project'
 import type { Model, mountScene } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
+import { SiteFooter } from '../sites/lilypad/src/components/SiteFooter'
 import './style.css'
 
 function Sculpture({
@@ -117,7 +116,7 @@ function App() {
       <main ref={page} inert={away}>
         <div className="opening" id="dau-trang">
           <div className="cover">
-            <header className="wrap flex items-center justify-between">
+            <header className="site-header wrap flex items-center justify-between">
               <a
                 href="#dau-trang"
                 className="brand flex items-center"
@@ -126,7 +125,7 @@ function App() {
                 <img width={39} height={39} src="/icon.svg" alt="" />
                 {profile.handle}
               </a>
-              <nav className="flex items-center" aria-label="Điều hướng">
+              <nav className="site-nav flex items-center" aria-label="Điều hướng">
                 <a href="#du-an" className="navlink">
                   Dự án
                 </a>
@@ -138,7 +137,7 @@ function App() {
                   Liên hệ
                 </a>
                 <a
-                  className="github inline-flex items-center"
+                  className="outline-link github inline-flex items-center"
                   target="_blank"
                   rel="noreferrer"
                   href={profile.github}
@@ -215,12 +214,7 @@ function App() {
           </div>
         </section>
         <WritingList open={open} />
-        <footer id="lien-he">
-          <div id="ve-minh" className="wrap flex flex-wrap items-center justify-between gap-3">
-            <a href={'mailto:' + profile.email}>{profile.email}</a>
-            <span>{profile.signature}</span>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
       {reading && (
         <Reader
