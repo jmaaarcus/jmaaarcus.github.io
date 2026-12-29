@@ -22,7 +22,7 @@ export const writings: Writing[] = [
       'Testing the Janzen–Connell Hypothesis on Barro Colorado Island, Panama, with a Linear Mixed-Effects Model',
     shortTitle: 'The Janzen–Connell Hypothesis',
     date: '2026-12-24',
-    pages: 42,
+    pages: 44,
     language: 'vi',
     intro:
       'If you’re a seedling, is it better to stay close to your folks or get your own place? I dug into data from 50 hectares of rainforest in Panama to find out.',
