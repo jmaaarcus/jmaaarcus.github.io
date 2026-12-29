@@ -243,17 +243,19 @@ h2 {
     aspect-ratio: 1.12;
   }
 }
-@media (max-width: 375px) {
+@media (max-width: 460px) {
   .site-header .site-nav {
-    gap: 0.5rem;
+    gap: clamp(0.5rem, 2.6vw, 0.75rem);
   }
   .brand {
     font-size: 4.5vw;
   }
   .github-logo {
-    width: 1.45rem;
-    height: 1.45rem;
+    width: clamp(1.4rem, 6vw, 1.7rem);
+    height: auto;
   }
+}
+@media (max-width: 375px) {
   .hero {
     padding-top: 1rem;
   }
