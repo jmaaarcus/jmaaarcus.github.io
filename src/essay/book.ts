@@ -1,11 +1,10 @@
 export type Sheet = { image: HTMLCanvasElement; text: string }
-export type Spread = { first: number; left?: Sheet; right?: Sheet }
+export type Spread = { first: number; left: Sheet; right?: Sheet }
 
-export function pageRange(page: number, count: number, paired: boolean) {
+export function pageRange(page: number, count: number) {
   const n = Math.max(1, Math.min(count, Math.trunc(page)))
-  const first = paired && n > 1 ? n - (n % 2) : n
-  const last = paired && first !== 1 ? Math.min(first + 1, count) : first
-  return { first, last }
+  const first = n - ((n - 1) % 2)
+  return { first, last: Math.min(first + 1, count) }
 }
 
 export function layoutBook(
@@ -15,17 +14,16 @@ export function layoutBook(
   zoom: number,
   density: number,
 ) {
-  const paired = zoom === 1 && width >= 820 && width / height > 1.14
   const margin = width < 560 ? 12 : 24
   // At the top of a turn the sheet projects up to 12/11 of its flat height.
-  const fit = Math.min((width - 2 * margin) / (paired ? 2 : 1), (height / 1.1) * aspect)
+  const fit = Math.min(width / 2 - margin, (height / 1.1) * aspect)
   const paper = Math.max(1, Math.floor(fit * zoom))
-  const w = paper * (paired ? 2 : 1) + 2 * margin
+  const w = 2 * (paper + margin)
   const h = zoom === 1 ? Math.ceil((paper / aspect) * 1.1) : Math.round(paper / aspect) + 2 * margin
   // Keep both the PDF rasters and the compositing canvas within mobile memory limits.
   const pixelRatio = Math.min(Math.max(1.5, density), 3600 / Math.max(w, h), 2200 / paper)
   const pixels = Math.max(1, Math.floor(paper * pixelRatio))
-  return { paired, width: w, height: h, aspect, pixels, pixelRatio }
+  return { paper, width: w, height: h, aspect, pixels, pixelRatio }
 }
 
 export type Layout = ReturnType<typeof layoutBook>
@@ -55,7 +53,7 @@ function paper(ctx: Context, sheet: Sheet | undefined, x: number, w: number, h: 
 
 // Bend the sheet along its spine. Each strip has a fixed arc length in 3D,
 // with its projected width determining which face of the sheet is visible.
-function turn(ctx: Context, front: Sheet, back: Sheet | undefined, w: number, h: number, t: number) {
+function turn(ctx: Context, front: Sheet, back: Sheet, w: number, h: number, t: number) {
   const steps = Math.min(180, Math.ceil(w / 5))
   const lift = Math.sin(Math.PI * t)
   const bend = 1.62 * lift
@@ -71,11 +69,11 @@ function turn(ctx: Context, front: Sheet, back: Sheet | undefined, w: number, h:
     const perspective = 1 / (1 - z / 12)
     const edge = x * w * perspective
     const reverse = edge < prev
-    const bitmap = reverse ? back?.image : front.image
+    const bitmap = reverse ? back.image : front.image
     const left = Math.floor(Math.min(prev, edge))
     const width = Math.ceil(Math.max(prev, edge)) - left
     prev = edge
-    if (!bitmap || width <= 0) continue
+    if (width <= 0) continue
     const srcWidth = bitmap.width / steps
     const srcX = (reverse ? steps - i - 1 : i) * srcWidth
     const height = h * perspective
@@ -87,7 +85,8 @@ function turn(ctx: Context, front: Sheet, back: Sheet | undefined, w: number, h:
 }
 
 function offset(spread: Spread) {
-  return spread.left ? (spread.right ? 0 : 0.5) : -0.5
+  // Center the last page of an odd-length document.
+  return spread.right ? 0 : 0.5
 }
 
 export function drawBook(ctx: Context, layout: Layout, before: Spread, after = before, progress = 1) {
@@ -106,19 +105,18 @@ export function drawBook(ctx: Context, layout: Layout, before: Spread, after = b
   if (p <= 0 || p >= 1 || a.first === b.first) {
     const still = p < 1 ? a : b
     paper(ctx, still.left, -w, w, h, still.right ? -1 : 0)
-    paper(ctx, still.right, 0, w, h, still.left ? 1 : 0)
+    paper(ctx, still.right, 0, w, h, 1)
   } else if (a.right) {
     paper(ctx, a.left, -w, w, h, -1)
-    paper(ctx, b.right, 0, w, h, layout.paired ? 1 : 0)
-    const t = layout.paired ? ease : ease * 0.64
+    paper(ctx, b.right, 0, w, h, 1)
     const shadow = ctx.createLinearGradient(-w, 0, w, 0)
     shadow.addColorStop(0, 'transparent')
     shadow.addColorStop(0.5, 'rgba(16,15,24,' + 0.24 * Math.sin(ease * Math.PI) + ')')
     shadow.addColorStop(1, 'transparent')
     ctx.fillStyle = shadow
-    if (a.left) ctx.fillRect(-w, -h / 2, w, h)
+    ctx.fillRect(-w, -h / 2, w, h)
     if (b.right) ctx.fillRect(0, -h / 2, w, h)
-    turn(ctx, a.right, b.left, w, h, t)
+    turn(ctx, a.right, b.left, w, h, ease)
   }
   ctx.restore()
 }

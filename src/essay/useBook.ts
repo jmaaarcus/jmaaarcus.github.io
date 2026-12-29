@@ -48,12 +48,15 @@ export function useBook(item: Writing, page: number, zoom: number, motion: boole
     () => layoutBook(size.width, size.height, aspect, zoom, globalThis.devicePixelRatio || 1),
     [size.width, size.height, aspect, zoom],
   )
-  const { first, last } = pageRange(page, count, layout.paired)
+  const { first, last } = pageRange(page, count)
   useLayoutEffect(() => {
     const node = stage.current!
-    node.scrollLeft = Math.max(0, (layout.width - node.clientWidth) / 2)
+    // On zoom, keep the requested page in view instead of centering the spine.
+    const overflow = Math.max(0, layout.width - node.clientWidth)
+    const side = first === last ? 0 : page === last ? 1 : -1
+    node.scrollLeft = Math.max(0, Math.min(overflow, (overflow + side * layout.paper) / 2))
     node.scrollTop = 0
-  }, [layout, first])
+  }, [layout, first, last, page])
 
   useEffect(() => {
     if (!doc || !size.width || !size.height || problem) return
@@ -68,8 +71,7 @@ export function useBook(item: Writing, page: number, zoom: number, motion: boole
         last !== first ? source.sheet(last, pixels) : undefined,
       ])
       if (!active) return
-      const next: Spread =
-        layout.paired && first > 1 ? { first, left: start, right: end } : { first, right: start }
+      const next: Spread = { first, left: start, right: end }
       const node = canvas.current!
       const ctx = node.getContext('2d')
       if (!ctx) throw new Error('Canvas unavailable')
@@ -94,7 +96,7 @@ export function useBook(item: Writing, page: number, zoom: number, motion: boole
         setBusy(false)
         if (last < count && zoom === 1 && pixels <= 1500) {
           prefetch = window.setTimeout(() => {
-            const range = pageRange(last + 1, count, layout.paired)
+            const range = pageRange(last + 1, count)
             for (let i = range.first; i <= range.last; i++) void source.sheet(i, pixels).catch(() => {})
           }, 250)
         }
