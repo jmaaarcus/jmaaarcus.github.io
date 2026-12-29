@@ -30,8 +30,8 @@ export const projects: Project[] = [
       'The wildest part? Their ad says, “Please respect my work. No sharing.” I’m sorry, whose fucking work?',
       'That’s why I built Koala. Each copy you sell gets its own code. Run the bootleg PDF through Koala and match that code to the original order. Now you’ve got receipts.',
     ],
-    link: 'https://koala-docs.24110231-1b5.workers.dev/',
-    action: 'Open Koala',
+    link: '/koala/',
+    action: 'Explore Koala',
   },
   {
     id: 'lilypad',

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g transform="rotate(-7 200 200)" fill="#b1afc6" stroke="#282431" stroke-width="5">
+    <circle cx="98" cy="115" r="58"/><circle cx="302" cy="115" r="58"/>
+    <g fill="#f9d0d2" stroke="none">
+      <circle cx="98" cy="115" r="39"/><circle cx="302" cy="115" r="39"/>
+    </g>
+    <path d="M183 62q-18-34 12-14 20-28 19 14C334 71 359 268 200 268S66 71 183 62Z"/>
+    <g stroke="none">
+      <ellipse cx="200" cy="193" rx="64" ry="42" fill="#fff5e2"/>
+      <g fill="#282431">
+        <ellipse cx="147" cy="148" rx="10" ry="13"/><ellipse cx="253" cy="148" rx="10" ry="13"/>
+        <ellipse cx="200" cy="170" rx="29" ry="33"/>
+      </g>
+      <ellipse cx="133" cy="172" rx="15" ry="7" fill="#ff958e"/>
+      <ellipse cx="267" cy="172" rx="15" ry="7" fill="#ff958e"/>
+    </g>
+    <path d="M184 210q16 14 32 0" fill="none" stroke-linecap="round"/>
+    <rect x="76" y="232" width="248" height="112" rx="12" fill="#ed9e20"/>
+    <rect x="91" y="232" width="218" height="70" rx="6" fill="#fff" transform="rotate(-5 200 230)"/>
+    <rect x="70" y="261" width="260" height="87" rx="12" fill="#ffca36"/>
+    <rect x="132" y="283" width="136" height="44" rx="6" fill="#fff1d5" stroke="none"/>
+    <text x="200" y="317" font-size="33" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#282431" stroke="none">PDF</text>
+    <ellipse cx="95" cy="265" rx="27" ry="26"/><ellipse cx="305" cy="265" rx="27" ry="26"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@ import type { ScrollPose } from './transition'
 import * as T from 'three'
 import { computer, lilypad, koala } from './models'
 
-export type Model = 'computer' | 'lilypad' | 'koala'
+export type Model = 'computer' | 'lilypad' | 'koala' | 'koala-folder'
 
 export function mountScene(
   canvas: HTMLCanvasElement,
@@ -11,6 +11,8 @@ export function mountScene(
   pose: ScrollPose,
 ) {
   const isHero = model === 'computer'
+  const withFolder = model === 'koala-folder'
+  const isKoala = model === 'koala' || withFolder
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -29,7 +31,7 @@ export function mountScene(
   scene.add(pivot)
   pivot.add(body)
   const update = isHero ? computer(body) : null
-  if (model === 'koala') koala(body)
+  if (isKoala) koala(body, withFolder)
   if (model === 'lilypad') lilypad(body)
 
   const sky = new T.HemisphereLight(0xfffaff, 0xffdfb2, 1.65)
@@ -69,12 +71,13 @@ export function mountScene(
   let inDetail = false
   const cycle = Math.PI * 2
   const clamp = T.MathUtils.clamp
-  const aspect = isHero ? 1.1 : 1.35
+  const aspect = isHero ? 1.1 : withFolder ? 1 : 1.35
+  const viewHeight = isHero ? 6.25 : withFolder ? 6.18 : isKoala ? 4.94 : 5.28
   function resize() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight
     if (!w || !h) return
-    const height = (isHero ? 6.25 : model === 'koala' ? 4.94 : 5.28) * Math.max(1, (aspect * h) / w)
+    const height = viewHeight * Math.max(1, (aspect * h) / w)
     const width = (height * w) / h
     Object.assign(camera, { left: -width / 2, right: width / 2, top: height / 2, bottom: -height / 2 })
     camera.updateProjectionMatrix()
@@ -113,11 +116,11 @@ export function mountScene(
     my += ((motion ? dy : 0) - my) * k
     const float = motion ? Math.sin(t * 1.7) : 0
     const turn = motion ? Math.sin(t * 0.82) : 0
-    const rotation = model === 'koala' ? 0.17 : model === 'lilypad' ? -0.38 : -0.48
+    const rotation = isKoala ? 0.17 : model === 'lilypad' ? -0.38 : -0.48
     body.rotation.y = rotation + yaw + mx * (isHero ? 0.14 : 0.31) + turn * 0.043
     body.position.set(isHero ? 0.22 : 0, isHero ? 0.31 : 0, 0)
     pivot.rotation.x = (isHero ? 0.247 : 0.115) + my * 0.102 + pitch
-    pivot.rotation.z = (isHero ? -0.062 : model === 'koala' ? 0.115 : 0.021) + float * 0.018
+    pivot.rotation.z = (isHero ? -0.062 : isKoala ? 0.115 : 0.021) + float * 0.018
     pivot.position.y = float * 0.078
     if (isHero) {
       const angle = Math.abs(Math.sin(yaw * 0.5))
@@ -135,13 +138,13 @@ export function mountScene(
       const progress = detail?.progress ?? 0
       const zoom = detail?.zoom ?? 0
       const turnIn = (1 - pose.arrival) * (1 - progress)
-      body.rotation.y += (model === 'koala' ? -1.18 : 1.46) * turnIn
-      pivot.rotation.z += (model === 'koala' ? -0.23 : 0.28) * turnIn
+      body.rotation.y += (isKoala ? -1.18 : 1.46) * turnIn
+      pivot.rotation.z += (isKoala ? -0.23 : 0.28) * turnIn
       pivot.rotation.x += 0.36 * turnIn
       pivot.scale.setScalar(1 - 0.29 * turnIn)
       // Swing the model towards the viewer as the camera closes in.
-      const direction = model === 'koala' ? -1 : 1
-      body.rotation.y += direction * (0.73 * zoom + (model === 'koala' ? 0.41 : 0.14) * progress)
+      const direction = isKoala ? -1 : 1
+      body.rotation.y += direction * (0.73 * zoom + (isKoala ? 0.41 : 0.14) * progress)
       pivot.rotation.z += direction * (0.24 * zoom + 0.114 * progress)
       pivot.rotation.x -= 0.3 * zoom
       const magnification = 1 + 0.115 * zoom

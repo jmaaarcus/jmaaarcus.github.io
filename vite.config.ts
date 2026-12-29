@@ -5,14 +5,17 @@ import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { BASE_PATH, ROUTES } from './sites/lilypad/site.config'
 
-const lilypadPages = new Set(ROUTES.map(({ path }) => BASE_PATH.slice(0, -1) + (path === '/' ? '' : path)))
+const productPages = new Set([
+  '/koala',
+  ...ROUTES.map(({ path }) => BASE_PATH.slice(0, -1) + (path === '/' ? '' : path)),
+])
 const essayVersion = createHash('sha256').update(readFileSync('docs/essay.pdf')).digest('hex').slice(0, 12)
 
 // Serve the same directory indexes as GitHub Pages, including deep links without a trailing slash.
-function lilypadRoutes(server: ViteDevServer | PreviewServer) {
+function productRoutes(server: ViteDevServer | PreviewServer) {
   server.middlewares.use((req, _res, next) => {
     const path = req.url?.split('?')[0].replace(/\/$/, '')
-    if (path && lilypadPages.has(path)) req.url = path + '/index.html'
+    if (path && productPages.has(path)) req.url = path + '/index.html'
     next()
   })
 }
@@ -23,14 +26,15 @@ export default defineConfig({
     react(),
     tailwind(),
     {
-      name: 'lilypad-pages',
-      configureServer: lilypadRoutes,
-      configurePreviewServer: lilypadRoutes,
+      name: 'product-pages',
+      configureServer: productRoutes,
+      configurePreviewServer: productRoutes,
     },
   ],
   build: {
     target: 'es2022',
     rolldownOptions: {
+      input: ['index.html', 'koala/index.html'],
       output: {
         assetFileNames: ({ names }) => {
           if (names.some((name) => name.endsWith('.pdf'))) return 'docs/[name][extname]'

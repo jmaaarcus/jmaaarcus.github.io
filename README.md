@@ -17,12 +17,16 @@ Both `npm run dev` and `npm run build` build the Lilypad site. Run `npm run buil
 ## Update the portfolio
 
 - Edit the profile and projects in [src/portfolio.ts](src/portfolio.ts). Each project has a unique ID, title, summary, description, color, and link. Without an artwork model, its first letter appears on the card.
-- Edit sharing metadata and fallback HTML in [index.html](index.html). Both sites use the same [styles](sites/lilypad/src/portfolio.css), [footer](sites/lilypad/src/components/SiteFooter.tsx), and [email address](sites/lilypad/src/content/site.ts).
+- Edit sharing metadata and fallback HTML in [index.html](index.html). The portfolio, Koala, and Lilypad share [styles](sites/lilypad/src/portfolio.css), a [footer](sites/lilypad/src/components/SiteFooter.tsx), and an [email address](sites/lilypad/src/content/site.ts).
 - [models.ts](src/models.ts) builds the objects. [scene.ts](src/scene.ts) handles lighting and motion. [transition.ts](src/transition.ts) ties the camera and rotation to scrolling. [project.tsx](src/project.tsx) handles navigation and zoom transitions.
 
 Drag the computer or use the arrow keys to rotate it. Click, tap, or press Enter to change its expression. Press Home to reset. The site respects the system setting for reduced motion.
 
 [Koala](https://jmaaarcus.github.io/#projects/koala) and [Lilypad](https://jmaaarcus.github.io/#projects/lilypad) each have a project page. Choose **All projects**, press Escape, or go back in the browser to return to the list. Older Vietnamese links still work.
+
+## Update Koala
+
+**Explore Koala** opens [the product page](https://jmaaarcus.github.io/koala/) in the same tab. The portfolio build includes [koala/index.html](koala/index.html) as a second entry. Edit the [Koala components](src/koala) to change the copy, illustration, or sample orders. The demo runs entirely in the page. **Open Koala** links to the separately hosted app.
 
 ## Publish Lilypad
 

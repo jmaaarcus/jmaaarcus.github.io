@@ -1,0 +1,227 @@
+@import 'tailwindcss' source('./');
+@import '../../sites/lilypad/src/portfolio.css';
+
+.koala-cover {
+  background: var(--lilac);
+  overflow: clip;
+}
+.koala-hero {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: clamp(490px, 69svh, 830px);
+  padding-block: 1rem clamp(3rem, 4.5vw, 5rem);
+}
+h1, h2 {
+  font-weight: var(--headline-weight);
+  letter-spacing: var(--headline-tracking);
+  margin-left: -0.04em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 { font-size: min(9.6vw, 10rem); }
+h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
+.tagline {
+  font-size: clamp(1.27rem, 1.85vw, 1.85rem);
+  letter-spacing: -0.02em;
+  margin-block: 1.65rem 0.75rem;
+  text-wrap: balance;
+}
+.lede {
+  font-size: clamp(1rem, 1.32vw, 1.33rem);
+  line-height: 1.61;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.hero-copy .lede { max-width: 40ch; }
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem clamp(1rem, 2vw, 2.4rem);
+  flex-wrap: wrap;
+  margin-top: clamp(1.75rem, 2.7vw, 3rem);
+  font-weight: 500;
+}
+.mascot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.13;
+  isolation: isolate;
+}
+.mascot::before {
+  content: '';
+  position: absolute;
+  inset: 83% 13% 0;
+  background: radial-gradient(ellipse closest-side, #57418e57, transparent);
+  rotate: -3deg;
+  z-index: -1;
+}
+.mascot img, .mascot canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+}
+.mascot canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: var(--card-radius);
+  outline-offset: -0.6rem;
+}
+.mascot canvas[data-drag] { cursor: grabbing; }
+.mascot .spark-a { left: 9%; top: 14%; }
+.mascot .spark-b { right: 10%; top: 5%; }
+.mascot .spark-c { right: 7%; top: 17%; }
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: min(7.5vw, 8rem);
+  align-items: center;
+  padding-block: clamp(3.5rem, 7vw, 7.5rem);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+.trace-demo .lede { margin-top: 1.25rem; }
+.paper-stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  aspect-ratio: 1 / 1.12;
+  background: var(--sky);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  perspective: 1000px;
+}
+.sample-paper {
+  width: 58%;
+  aspect-ratio: 0.75;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding: 4.5cqw;
+  font-size: 3cqw;
+  background: var(--paper);
+  border-radius: 0.65cqw;
+  box-shadow: 0.7cqw 0.8cqw #edeadf, 1.5cqw 1.6cqw #fffdf6, 3cqw 5cqw 6cqw #27396842;
+  transform: rotateX(8deg) rotateY(14deg) rotateZ(-8deg);
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.paper-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.1cqw;
+  font-weight: 500;
+  padding-block: 1.4cqw;
+  border-block: 1px solid;
+}
+[data-traced="true"] .sample-paper svg + .paper-heading { background: var(--mint); }
+.sample-paper strong {
+  font-size: 9.2cqw;
+  font-weight: 450;
+  letter-spacing: -0.045em;
+  margin-top: 2.2cqw;
+  line-height: 1.12;
+}
+.sample-paper svg { width: 100%; margin-block: 2cqw; }
+.sticker {
+  position: absolute;
+  right: -14cqw;
+  top: 8cqw;
+  rotate: 18deg;
+  background: var(--yellow);
+  font-weight: 500;
+  font-size: 9cqw;
+  letter-spacing: -0.05em;
+  display: grid;
+  place-items: center;
+  width: 24cqw;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  box-shadow: 0.5cqw 1cqw 1cqw #463a1524;
+}
+.scan-line {
+  width: 78%;
+  position: absolute;
+  height: 3px;
+  background: #216045;
+  box-shadow: 0 -0.6rem 1.5rem #49ea8e;
+  opacity: 0;
+}
+[data-traced="true"] .sample-paper { transform: rotateX(0) rotateY(0) rotateZ(0); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-traced="true"] .scan-line { animation: scan 0.8s ease-in-out both; }
+  @keyframes scan {
+    from { transform: translateY(-40cqw); }
+    25%, 75% { opacity: 1; }
+    to { transform: translateY(40cqw); }
+  }
+}
+.orders {
+  width: 100%;
+  margin-block: 1.5rem;
+  text-align: left;
+  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+  font-variant-numeric: tabular-nums;
+}
+.orders tr { border-bottom: 1px solid #19191240; }
+.orders th, .orders td { padding: 0.55rem 0.8rem; font-weight: 400; }
+.orders thead th { font-weight: 500; }
+.orders td:last-child { width: 3rem; }
+.orders code { font-size: 0.92em; }
+.matched { background: var(--mint); }
+.result {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  line-height: 1.55;
+  color: #4e4c41;
+  max-width: 52ch;
+  min-height: 4.65em;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+.sharing { border-top: 1px solid #19191240; }
+.sharing .pill { margin-top: 1.65rem; }
+.sharing em {
+  font-style: normal;
+  background: linear-gradient(transparent 66%, var(--lilac) 66% 94%, transparent 94%);
+}
+@media (max-width: 960px) {
+  .story { gap: 5vw; }
+  .hero-actions, .hero-actions .pill { font-size: 0.92rem; }
+  .hero-actions .pill { gap: 0.8rem; padding: 0.95em 1.3em; }
+  .paper-stage { aspect-ratio: 0.78; }
+}
+@media (max-width: 767px) {
+  .koala-hero { display: block; padding-block: 1.5rem; min-height: auto; }
+  .tagline { margin-top: 1.25rem; }
+  h1 { font-size: min(19vw, 7.4rem); }
+  .mascot { width: min(100%, 465px); margin: 1rem auto 0; }
+  .story { grid-template-columns: 1fr; gap: 1.75rem; }
+  .trace-demo { gap: 0; }
+  .trace-demo .story-copy { display: contents; }
+  .trace-demo button { justify-self: start; }
+  .paper-stage {
+    grid-row: 4;
+    aspect-ratio: 1.12;
+    margin: 1.5rem auto 0;
+    max-width: 415px;
+  }
+  .sample-paper { width: 52%; padding: 3.25cqw; }
+  .sample-paper strong { font-size: 8.5cqw; }
+  .orders th, .orders td { padding-inline: 0.5rem; }
+  .sharing { gap: 1.25rem; }
+}
+@media (max-width: 370px) {
+  .site-header .site-nav { gap: 0.6rem; }
+  .hero-actions { gap: 0.8rem; font-size: 0.85rem; }
+}

@@ -264,12 +264,13 @@ export function computer(g: Group) {
   return animate
 }
 
-export function koala(g: Group) {
+export function koala(root: Group, withFolder = false) {
+  const g = withFolder ? group(root, 0, 0.52, -0.6) : root
   const fur = 0xb1afc6
   for (const s of [-1, 1]) {
     oval(g, fur, 1.78, 1.86, 1.08, 1.58 * s, 0.81, -0.15)
     oval(g, 0xf9d0d2, 1.23, 1.26, 0.77, 1.63 * s, 0.82, 0.17)
-    oval(g, fur, 1.07, 0.81, 1.34, s * 1.07, -1.43, 0.31)
+    if (!withFolder) oval(g, fur, 1.07, 0.81, 1.34, s * 1.07, -1.43, 0.31)
   }
   oval(g, fur, 3.55, 3.05, 2.61, 0, 0.05, 0)
   oval(g, 0xfff5e2, 1.84, 1.29, 0.6, 0, -0.56, 1)
@@ -295,6 +296,38 @@ export function koala(g: Group) {
     [0, -0.835, 1.27],
     [0.225, -0.722, 1.29],
   ])
+  if (!withFolder) return
+
+  // An open manila folder with two loose sheets tucked behind the front flap.
+  const folder = group(g, 0, -1.85, 1)
+  panel(folder, 0xe69713, 3.9, 1.64, 0.12, 0.16, 0, -0.02, 0)
+  panel(folder, 0xe69713, 1.15, 0.49, 0.11, 0.12, -1.37, 0.8, 0)
+  panel(folder, 0xfff9e9, 3.52, 1.43, 0.044, 0.08, 0, 0.01, 0.14, 0.009).rotation.z = 0.121
+  panel(folder, 0xfffefa, 3.49, 1.38, 0.044, 0.08, 0, 0, 0.25, 0.009).rotation.z = -0.091
+  panel(folder, 0xffc426, 3.98, 1.34, 0.14, 0.18, 0, -0.2, 0.45, 0.042)
+  for (const side of [-1, 1]) {
+    oval(folder, fur, 0.88, 0.76, 0.93, side * 1.64, 0.42, 0.38).rotation.z = side * 0.48
+  }
+
+  // A small, raised PDF label and a decorative barcode.
+  panel(folder, ivory, 2.25, 0.69, 0.036, 0.09, 0, -0.2, 0.55, 0.008)
+  const label = document.createElement('canvas')
+  label.width = 640
+  label.height = 164
+  const ctx = label.getContext('2d')!
+  ctx.fillStyle = '#252527'
+  ctx.font = 'bold 128px Arial, sans-serif'
+  ctx.fillText('PDF', 10, 128)
+  let x = 334
+  for (const w of [7, 15, 4, 6, 15, 4, 9, 9, 5, 14, 6, 4, 9, 5, 15, 4, 7, 7, 12]) {
+    ctx.fillRect(x, 31, w, 103)
+    x += w + 7
+  }
+  const map = new T.CanvasTexture(label)
+  map.colorSpace = T.SRGBColorSpace
+  map.anisotropy = 4
+  const ink = part(folder, new T.PlaneGeometry(2.04, 0.52), new T.MeshBasicMaterial({ map, alphaTest: 0.5 }), 0, -0.2, 0.58)
+  ink.castShadow = false
 }
 
 export function lilypad(root: Group) {
