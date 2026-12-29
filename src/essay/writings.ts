@@ -24,7 +24,7 @@ export const writings: Writing[] = [
     pages: 42,
     intro:
       'Nếu là một cây con, bạn muốn mọc gần họ hàng hay ra riêng? Mình thử tìm câu trả lời trong dữ liệu từ 50 ha rừng nhiệt đới ở Panama.',
-    pdf: pdf + '?v=69b2c9c0',
+    pdf: pdf + '?v=' + import.meta.env.VITE_ESSAY_VERSION,
     preview: [front, back],
     color: '#badaff',
   },

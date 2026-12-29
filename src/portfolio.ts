@@ -1,3 +1,5 @@
+import { BASE_PATH as lilypadPath } from '../sites/lilypad/site.config'
+
 // Edit this file to change the introduction and add more projects.
 export const profile = {
   name: 'Anh Quốc',
@@ -44,7 +46,7 @@ export const projects: Project[] = [
       'Tối về, mở vở ra là thấy ngay cái trục tung. Vẫn hơi nghiêng. Còn mười giây thầy giảng nằm ở đâu trong hai tiếng ghi âm thì… chịu.',
       'Thế là mình làm Lilypad, một cuốn sổ nhớ được thời điểm của từng nét bút khi ghi âm. Giờ mình chỉ cần chạm vào đường kẻ hơi nghiêng ấy là được nghe thầy nói lần thứ hai. Rồi lần thứ ba.',
     ],
-    link: 'https://jmaaarcus.github.io/lilypad-website/',
+    link: lilypadPath,
     action: 'Khám phá Lilypad',
   },
 ]

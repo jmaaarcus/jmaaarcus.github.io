@@ -4,7 +4,7 @@
 
 ## Cập nhật portfolio
 
-- Sửa `profile` trong [src/portfolio.ts](src/portfolio.ts) để thay tên, lời giới thiệu và liên kết GitHub. Tiêu đề và mô tả khi chia sẻ nằm trong [index.html](index.html).
+- Sửa `profile` trong [src/portfolio.ts](src/portfolio.ts) để thay tên, email, chữ ký và liên kết GitHub. Tiêu đề và mô tả khi chia sẻ nằm trong [index.html](index.html).
 - Mỗi phần tử của `projects` là một dự án. Sao chép một mục, đổi `id`, tiêu đề, mô tả, màu và liên kết. Nếu bỏ trường `artwork`, trang sẽ dùng chữ đầu của tên dự án.
 - [src/models.ts](src/models.ts) chứa các mô hình Three.js. [src/scene.ts](src/scene.ts) điều khiển ánh sáng và chuyển động. [src/transition.ts](src/transition.ts) đồng bộ góc xoay và khung hình với thao tác cuộn.
 - Đẩy thay đổi lên `main` để GitHub Actions tự build và cập nhật trang. Chỉ đưa thông tin công khai vào repo này.
@@ -15,6 +15,7 @@ Dùng Node.js 24 và npm.
 
 ```sh
 npm ci
+npm ci --prefix sites/lilypad
 npm run dev
 ```
 
@@ -27,6 +28,21 @@ Kéo máy tính hoặc dùng phím mũi tên trái và phải để xoay. Nhấp
 ## Trang dự án
 
 [Koala](https://jmaaarcus.github.io/#du-an/koala) và [Lilypad](https://jmaaarcus.github.io/#du-an/lilypad) có đường dẫn riêng theo dạng `#du-an/<id>`. Chọn thẻ để phóng vào mô hình, kéo để xoay. Chọn **Tất cả dự án**, nhấn Esc hoặc dùng nút Quay lại của trình duyệt để về danh sách. Đoạn chuyển cảnh và điều hướng nằm trong [src/project.tsx](src/project.tsx).
+
+## Trang Lilypad
+
+Nút **Khám phá Lilypad** mở [trang sản phẩm](https://jmaaarcus.github.io/lilypad-website/) trong cùng tab. Giữ nguyên `/lilypad-website/` và các đường dẫn con vì App Store đang dùng những địa chỉ này.
+
+[sites/lilypad](sites/lilypad) chứa mã nguồn của [repo Lilypad](https://github.com/jmaaarcus/lilypad-website) qua Git subtree. Cả hai bản triển khai đều phục vụ cùng đường dẫn. Khi sửa trang sản phẩm ở đây, commit thay đổi rồi đồng bộ với repo riêng trước khi đẩy portfolio. Nếu repo riêng có cập nhật, kéo các thay đổi đó về trước.
+
+```sh
+git subtree pull --prefix=sites/lilypad https://github.com/jmaaarcus/lilypad-website.git main --squash
+npm run build
+git subtree push --prefix=sites/lilypad https://github.com/jmaaarcus/lilypad-website.git main
+git push origin main
+```
+
+`npm run dev` và `npm run build` đều dựng trang sản phẩm từ mã nguồn trong repo. Chạy `npm run build:lilypad` để cập nhật bản xem trước sau khi sửa Lilypad.
 
 ## Những gì mình viết
 

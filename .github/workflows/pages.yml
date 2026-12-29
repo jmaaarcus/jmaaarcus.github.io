@@ -22,7 +22,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            sites/lilypad/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix sites/lilypad
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

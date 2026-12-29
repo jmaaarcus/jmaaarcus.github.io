@@ -86,6 +86,7 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
   const animation = useRef<gsap.core.Timeline | null>(null)
   const canReverse = useRef(false)
   const { leaving, fromGrid, close, finish } = route
+  const external = /^https?:\/\//.test(project.link)
 
   useLayoutEffect(() => {
     const page = root.current!
@@ -242,7 +243,12 @@ export function ProjectPage({ project, route, pose, motion }: PageProps) {
                 </div>
               ))}
             </div>
-            <a className="pill" href={project.link} target="_blank" rel="noreferrer">
+            <a
+              className="pill"
+              href={project.link}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+            >
               {project.action}
               <ArrowUpRight weight="bold" size={21} />
             </a>
