@@ -5,29 +5,28 @@
 .edition { margin-block-end:1.3rem; font-size:.94rem; font-weight:500; }
 .introduction { display: grid; grid-template-columns: 43% 57%; flex:1; align-items: center; padding-block: 2.5rem 4.5rem; }
 .example { width: min(84%, 26.5rem); margin-inline: auto; }
-.leaves-paper {
+.essay-paper {
   position: relative; isolation: isolate; padding: 7% 10% 8%;
   font: clamp(1rem, 1.32vw, 1.18rem)/1.45 Georgia, serif;
   color: #25281e; background: #fffef7; border-radius: 4px;
   box-shadow: 0 12px 30px #2e46612b, 0 2px 4px #28394624;
 }
-.leaves-paper::before,.leaves-paper::after {
+.essay-paper::before,.essay-paper::after {
   content:''; position:absolute; inset:0; z-index:-2; border-radius:inherit;
   transform:rotate(-6deg); background:#ede8d9; box-shadow:0 4px 17px #2c3d5624;
 }
-.leaves-paper::after { transform:none; background:#fffef7; z-index:-1; }
+.essay-paper::after { transform:none; background:#fffef7; z-index:-1; }
 .clip { position:absolute; top:-16px; right:17%; color:#3466bb; transform:rotate(-37deg); }
 .folio { display:flex; justify-content:space-between; font-size:0.72em; font-style:italic; border-bottom:1px solid #a1a494; padding-bottom:.32em; }
-.leaves-paper h2 { text-align:center; font-size:1.6em; letter-spacing:-.034em; margin-top:.55em; }
-.leaves { width:85%; margin:.45em auto .8em; }
-.leaves-paper h3 { font-size:1em; font-weight:bold; margin-block:1em .2em; }
-.leaves-paper mark { background:#ffdd5f; padding-inline:.1em; white-space:nowrap; }
-.book { font-size:.84em; min-height:4.4em; padding-left:1em; text-indent:-1em; }
+.essay-paper h2 { text-align:center; font-size:1.6em; letter-spacing:-.034em; margin-top:.55em; }
+.curve { width:85%; margin:.45em auto .8em; }
+.essay-paper h3 { font-size:1em; font-weight:bold; margin-block:1em .2em; }
+.essay-paper mark { background:#ffdd5f; padding-inline:.1em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.book { font-size:.84em; min-height:5.8em; padding-left:1em; text-indent:-1em; }
 .choose-style { display:flex; justify-content:center; gap:.25rem; margin:2.2rem auto .5rem; }
 .choose-style button { display:inline-flex; align-items:center; justify-content:center; gap:.27em; border-radius:3rem; padding:.65em .95em; font-size:.875rem; font-weight:500; }
 .choose-style button:hover { background:#fff7; }
 .choose-style button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
-.example-label { text-align:center; font-size:.83rem; }
 .chapter { padding-block:var(--section-space); border-bottom:1px solid #19191240; scroll-margin:0; }
 .chapter { display:grid; grid-template-columns: 42fr 54fr; gap:var(--section-gap); align-items:center; }
 .reverse { grid-template-columns: 54fr 42fr; }
@@ -42,19 +41,25 @@
 .passages button[aria-pressed=true] span { background: var(--yellow); }
 .passages button svg { transition:transform .2s; }
 .passages button:hover svg { transform:translateX(4px); }
-.study { display:grid; align-content:center; justify-items:center; padding:clamp(1.4rem,4vw,4rem) 7% 1.4rem; border-radius:var(--card-radius); }
+.study { display:grid; align-content:center; justify-items:center; padding:clamp(1.4rem,4vw,4rem) 7%; grid-template-columns:minmax(0,1fr); border-radius:var(--card-radius); }
 .mint { background:var(--mint); }
+/* Both examples size one grid track. Keep the invisible example out of focus and hit testing. */
+.mint .slip { grid-area:1 / 1; display:flex; flex-direction:column; }
+.mint .slip[aria-hidden=true] { visibility:hidden; pointer-events:none; }
+.mint .source-note { flex:1; grid-template-rows:auto auto 1fr auto; }
+.mint .black-button { align-self:end; }
 .lilac { background:var(--lilac); }
 .slip { width:min(100%,24rem); background:#fffef8; padding:clamp(1.25rem,2.5vw,2rem); border-radius:1.15rem; box-shadow:0 9px 30px #2733381f; line-height:1.5; }
 .kicker { color:#5a5a56; font:500 .86rem var(--body); }
 .slip h3 { margin:.65em 0 .34em; line-height:1.1; font-size:1.55rem; font-weight:500; letter-spacing:-.03em; }
 .slip p { font-size:.97rem; }
 .source-note { border-top:1px solid #19191240; padding-top:1.1rem; margin-top:1.2rem; display:grid; justify-items:start; }
+.source-note a { text-decoration:underline; text-decoration-color:#19191256; text-underline-offset:.2em; }
+.source-note a:hover { text-decoration-color:currentColor; }
 .source-note span { font-size:.87rem; color:#58584d; }
 .slip blockquote { margin:1em 0; padding-left:.85rem; border-left:3px solid var(--yellow); font:1.02rem/1.42 Georgia,serif; }
 .black-button { border-radius:2em; background:var(--ink); color:var(--paper); padding:.7em 1.15em; display:flex; gap:.5em; align-items:center; font-size:.9rem; }
 .black-button:hover { background:#404033; }
-.study small { margin-top:1.5rem; font-size:.8rem; }
 .sample-chat { min-height:22rem; display:flex; flex-direction:column; align-items:flex-start; }
 .prompt { margin:1.25rem 0 1rem 10%; padding:.75rem 1rem; background:#ebe5fd; border-radius:1rem 1rem .15rem 1rem; align-self:flex-end; }
 .sample-chat blockquote { margin-top:0; font-size:.95rem; }
@@ -78,5 +83,5 @@
   .introduction .product-copy { max-width:28rem; }
   .example { width:min(96%,25rem); }
   .choose-style button { font-size:clamp(.72rem,3.4vw,.86rem); padding:.72em .65em; }
-  .leaves-paper { padding-inline:8%; }
+  .essay-paper { padding-inline:8%; }
 }

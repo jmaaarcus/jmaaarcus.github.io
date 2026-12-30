@@ -26,35 +26,45 @@ function Download() {
     <a className="pill" href="#research">Explore Élan <ArrowDown weight="bold" size={18}/></a>
 }
 
-// A tiny botanical plate drawn as paths, so its linework scales with the paper.
-function Leaves() {
-  return <svg viewBox="0 0 310 100" className="leaves" fill="none" stroke="currentColor" aria-hidden>
-    {[-1,0,1].map((n,i) => <g key={n} transform={'translate('+(155+n*90)+' 89) rotate('+(n*17)+') scale('+(i===1?1:.8)+')'}>
-      <path fill={['#d9e5b7','#acd19d','#d9e5b7'][i]} d="M0 -12Q-43 -29 0 -84Q42 -30 0 -12Z" />
-      <path d="M0 6V-79" />
-      {[0,1,2,3,4,5].map(j=><path key={j} transform={'translate(0 '+(-17-8*j)+')'} d={'M0 0q-10 -5 -'+(j>3?10:15)+' -15M0 -2q8 -4 '+(j>3?9:15)+' -14'}/>)}
-    </g>)}
+// A chord and a strictly convex curve, with the midpoint shown on both.
+function ConvexCurve() {
+  return <svg viewBox="0 0 310 120" className="curve" role="img" aria-label="The midpoint of a chord lies above the graph of a strictly convex function.">
+    <path d="M34 30 Q155 180 276 30 Z" fill="#dce9fb"/>
+    <g fill="none" strokeWidth="2.5" strokeLinecap="round">
+      <path d="M34 30H276" stroke="#c28a1a"/>
+      <path d="M155 30V105" stroke="#77859b" strokeDasharray="3 5" strokeWidth="1.4"/>
+      <path d="M23 15.74 Q155 194.26 287 15.74" stroke="#3466bb"/>
+    </g>
+    <g fill="#24395e">
+      <circle cx="34" cy="30" r="4"/><circle cx="276" cy="30" r="4"/>
+      <circle cx="155" cy="105" r="4"/><circle cx="155" cy="30" r="4" fill="#c28a1a"/>
+    </g>
+    <g fontSize="18" fontStyle="italic" fill="#293647">
+      <text x="9" y="46">x</text><text x="293" y="46">y</text>
+      <text x="155" y="19" textAnchor="middle">chord</text>
+      <text x="233" y="98">f</text>
+    </g>
   </svg>
 }
 
 const citations = {
-  'APA 7': ['(Park, 2025)', <>Park, M. (2025). <i>Notes from the canopy.</i> Fern Press.</>],
-  'APA 6': ['(Park, 2025)', <>Park, M. (2025). <i>Notes from the canopy.</i> Portland, OR: Fern Press.</>],
-  'MLA 9': ['(Park 42)', <>Park, Mina. <i>Notes from the Canopy.</i> Fern Press, 2025.</>],
-  IEEE: ['[1]', <>[1] M. Park, <i>Notes from the Canopy</i>. Portland, OR, USA: Fern Press, 2025.</>],
+  'APA 7': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge University Press.</>],
+  'APA 6': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge, England: Cambridge University Press.</>],
+  'MLA 9': ['(Boyd and Vandenberghe 67)', <>Boyd, Stephen, and Lieven Vandenberghe. <i>Convex Optimization.</i> Cambridge UP, 2004.</>],
+  IEEE: ['[1]', <>[1] S. Boyd and L. Vandenberghe, <i>Convex Optimization</i>. Cambridge, UK: Cambridge University Press, 2004.</>],
 }
 type Style = keyof typeof citations
 function Sample() {
   const [style, choose] = useState<Style>('APA 7')
   const [cite, ref] = citations[style]
   return <div className="example">
-    <div className="leaves-paper">
+    <div className="essay-paper">
       <Paperclip size={47} className="clip" weight="regular" aria-hidden/>
-      <div className="folio"><span>Field notes</span><span>07</span></div>
-      <h2>Under the canopy</h2>
-      <Leaves/>
+      <div className="folio"><span>Convex analysis</span><span>07</span></div>
+      <h2>A unique minimum?</h2>
+      <ConvexCurve/>
       <div aria-live="polite" aria-atomic>
-        <p>In the second plot, patches of light moved across the forest floor as the wind picked up <mark>{cite}</mark>.</p>
+        <p>For a strictly convex function, the graph lies below the chord between any two distinct points, except at the endpoints <mark>{cite}</mark>.</p>
         <h3>{style === 'MLA 9' ? 'Works Cited' : 'References'}</h3>
         <div className="book">{ref}</div>
       </div>
@@ -63,7 +73,6 @@ function Sample() {
       {(Object.keys(citations) as Style[]).map(s => <button key={s} aria-pressed={style===s} onClick={()=>choose(s)}>
         {style===s && <Check size={14} weight="bold" aria-hidden/>}{s}</button>)}
     </div>
-    <p className="example-label">Try a style on this fictional source.</p>
   </div>
 }
 

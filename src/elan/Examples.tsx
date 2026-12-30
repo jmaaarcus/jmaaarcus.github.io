@@ -2,34 +2,46 @@ import { useState } from 'react'
 import { ArrowRight, Check, MagnifyingGlass, Paperclip, Quotes, Sparkle } from '@phosphor-icons/react'
 
 const examples = [
-  { select: 'Canopy gaps', intent: 'Concept', title: 'What counts as a canopy gap?', detail: 'Look for definitions, review papers and different ways to measure a break in the canopy.', source: 'Notes from the Canopy', author: 'M. Park · 2025', page: '14', quote: 'We marked an opening only where the crowns of adjacent trees no longer overlapped.' },
-  { select: 'Light varies across a single plot', intent: 'Claim', title: 'Where’s the evidence?', detail: 'Look for field measurements in forest ecology. Start with the methods and check how many plots were sampled.', source: 'Sunlight at Ground Level', author: 'R. Soto · 2024', page: '28', quote: 'Readings from the eastern edge of plot two were consistently higher than those from the centre.' },
+  {
+    select: 'Strict convexity', intent: 'Concept', title: 'What does “strict” add?',
+    detail: 'Compare the definitions of convexity and strict convexity. Look for the case where equality is allowed.',
+    page: 67, passage: 'For distinct x and y in a convex domain and 0 < t < 1, strict convexity requires f(tx + (1 − t)y) < t f(x) + (1 − t) f(y).',
+  },
+  {
+    select: 'The minimizer is unique', intent: 'Claim', title: 'When is the minimizer unique?',
+    detail: 'Check the assumptions on the objective and the feasible set. Does the result also guarantee a solution exists?',
+    page: 137, passage: '“If the objective is strictly convex, then the optimal set contains at most one point.”',
+  },
 ]
 
 export function Research() {
   const [index, pick] = useState(0)
   const [saved, pin] = useState([false, false])
-  const ex = examples[index]
   return <section id="research" className="wrap chapter">
     <div className="desc">
       <div className="small-heading"><MagnifyingGlass/> Research</div>
       <h2>One term or a whole argument?</h2>
       <p className="lede">A definition and a piece of evidence answer different questions. Choose a passage to see how the search changes.</p>
-      <div className="passages" role="group" aria-label="Sample passages">
+      <div className="passages" role="group" aria-label="Passages">
         {examples.map((item, i) => <button key={i} onClick={() => pick(i)} aria-pressed={i===index}><span>{item.select}</span><ArrowRight/></button>)}
       </div>
     </div>
-    <div className="study mint">
-      <div className="slip" aria-live="polite">
-        <div className="kicker">{ex.intent} · Forest ecology</div>
-        <h3>{ex.title}</h3>
-        <p>{ex.detail}</p>
-        <div className="source-note"><strong>{ex.source}</strong><span>{ex.author} · p. {ex.page}</span>
-          <blockquote>“{ex.quote}”</blockquote>
-          <button className="black-button" aria-pressed={saved[index]} onClick={()=>pin(saved.map((v,i)=>i===index?!v:v))}>{saved[index]?<Check/>:<Quotes/>}{saved[index]?'Passage pinned':'Pin passage'}</button>
+    <div className="study mint" aria-live="polite">
+      {examples.map((ex, i) => (
+        <div className="slip" key={ex.intent} aria-hidden={i!==index} inert={i!==index}>
+          <div className="kicker">{ex.intent} · Convex analysis</div>
+          <h3>{ex.title}</h3>
+          <p>{ex.detail}</p>
+          <div className="source-note">
+            <strong><a href={'https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=' + (ex.page + 14)} target="_blank" rel="noreferrer">Convex Optimization</a></strong>
+            <span>Boyd &amp; Vandenberghe · 2004 · p. {ex.page}</span>
+            <blockquote>{ex.passage}</blockquote>
+            <button className="black-button" aria-pressed={saved[i]} onClick={()=>pin(prev=>prev.map((v,j)=>j===i?!v:v))}>
+              {saved[i]?<Check/>:<Quotes/>}{saved[i]?'Passage pinned':'Pin passage'}
+            </button>
+          </div>
         </div>
-      </div>
-      <small>Illustration with fictional sources</small>
+      ))}
     </div>
   </section>
 }
@@ -40,18 +52,17 @@ export function AssistantExample() {
     <div className="desc">
       <div className="small-heading"><Sparkle/> Assistant</div>
       <h2>Give it the passage you read.</h2>
-      <p className="lede">A specific question is easier to answer with the evidence in view. Add a quote to this example and compare the feedback.</p>
+      <p className="lede">A specific question is easier to answer with the evidence in view. Add the passage from the proof and compare the feedback.</p>
       <p className="lede">In Élan, you choose the context, model and reasoning effort. Review the text and the maximum credit cost before sending.</p>
     </div>
     <div className="study lilac">
       <div className="slip sample-chat">
         <strong className="kicker">Assistant</strong>
-        <div className="prompt">Can I say the whole forest got more light?</div>
-        {context && <blockquote>“{examples[1].quote}” <br/>Soto, p. 28</blockquote>}
-        <p aria-live="polite">{context?'The passage compares the edge and centre of one plot. It says nothing about the forest as a whole or a change over time. Try “In plot two, the eastern edge received more light than the centre.”':'What did the study measure? Check whether the authors compared light levels across the forest or just within a few plots.'}</p>
-        <button className="black-button" aria-pressed={context} onClick={()=>attach(!context)}><Paperclip/>{context?'Remove quote':'Add context'}</button>
+        <div className="prompt">Can I conclude that there is exactly one minimizer?</div>
+        {context && <blockquote>{examples[1].passage} <br/>Boyd &amp; Vandenberghe, p. 137</blockquote>}
+        <p aria-live="polite">{context?'“At most one” leaves room for zero. For example, exp(x) is strictly convex on ℝ and never reaches its infimum of zero. Write “If a minimizer exists, it is unique.”':'What assumptions do you have about the function and its domain? Look for a result that addresses both existence and uniqueness.'}</p>
+        <button className="black-button" aria-pressed={context} onClick={()=>attach(!context)}><Paperclip/>{context?'Remove context':'Add context'}</button>
       </div>
-      <small>Sample replies · No AI request</small>
     </div>
   </section>
 }
