@@ -16,7 +16,7 @@ Both `npm run dev` and `npm run build` build the Lilypad site. Run `npm run buil
 
 ## Update the portfolio
 
-- Edit the profile and projects in [src/portfolio.ts](src/portfolio.ts). Each project has a unique ID, title, summary, description, color, and link. Without an artwork model, its first letter appears on the card.
+- Edit the profile and projects in [src/portfolio.ts](src/portfolio.ts). Each project has a unique ID, title, summary, color, and link. Without an artwork model, its first letter appears on the card.
 - Edit sharing metadata and fallback HTML in [index.html](index.html). The portfolio, Koala, and Lilypad share [styles](sites/lilypad/src/portfolio.css), a [footer](sites/lilypad/src/components/SiteFooter.tsx), and an [email address](sites/lilypad/src/content/site.ts).
 - [models.ts](src/models.ts) builds the objects. [scene.ts](src/scene.ts) handles lighting and motion. [transition.ts](src/transition.ts) ties the camera and rotation to scrolling. [project.tsx](src/project.tsx) handles navigation and zoom transitions.
 
@@ -24,15 +24,15 @@ Drag the computer or use the arrow keys to rotate it. Click, tap, or press Enter
 
 On desktop, a small scroll zooms through the monitor to Projects and Writings. Scroll up to return. The transition follows normal scrolling on phones and whenever the content needs more than one screen.
 
-[Koala](https://jmaaarcus.github.io/#projects/koala) and [Lilypad](https://jmaaarcus.github.io/#projects/lilypad) each have a project page. Choose **All projects**, press Escape, or go back in the browser to return to the list. Older Vietnamese links still work.
+[Koala](https://jmaaarcus.github.io/koala/) and [Lilypad](https://jmaaarcus.github.io/lilypad-website/) open directly from the cards. **Back to homepage** returns to the project list. Previously shared project fragments and older Vietnamese links still work.
 
 ## Update Koala
 
-**Explore Koala** opens [the product page](https://jmaaarcus.github.io/koala/) in the same tab. The portfolio build includes [koala/index.html](koala/index.html) as a second entry. Edit the [Koala components](src/koala) to change the copy, illustration, or sample orders. The demo runs entirely in the page. **Open Koala** links to the separately hosted app.
+The Koala card opens [the product page](https://jmaaarcus.github.io/koala/) in the same tab. The portfolio build includes [koala/index.html](koala/index.html) as a second entry. Edit the [Koala components](src/koala) to change the copy, illustration, or sample orders. The demo runs entirely in the page. **Open Koala** links to the separately hosted app.
 
 ## Publish Lilypad
 
-**Explore Lilypad** opens [the product site](https://jmaaarcus.github.io/lilypad-website/) in the same tab. Keep `/lilypad-website/` and its subpaths intact. App Store links use those URLs.
+The Lilypad card opens [the product site](https://jmaaarcus.github.io/lilypad-website/) in the same tab. Keep `/lilypad-website/` and its subpaths intact. App Store links use those URLs.
 
 [sites/lilypad](sites/lilypad) is a Git subtree of the [Lilypad website repo](https://github.com/jmaaarcus/lilypad-website). Both Pages builds serve the same product files. After committing changes, pull any updates from the separate repo, build, and sync both deployments.
 

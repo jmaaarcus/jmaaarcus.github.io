@@ -21,6 +21,8 @@ function productRoutes(server: ViteDevServer | PreviewServer) {
 }
 
 export default defineConfig({
+  // Shared components live in the Lilypad subtree, which has its own dependencies.
+  resolve: { dedupe: ['react', 'react-dom', '@phosphor-icons/react'] },
   define: { 'import.meta.env.VITE_ESSAY_VERSION': JSON.stringify(essayVersion) },
   plugins: [
     react(),

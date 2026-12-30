@@ -12,35 +12,13 @@
   min-height: clamp(490px, 69svh, 830px);
   padding-block: 1rem clamp(3rem, 4.5vw, 5rem);
 }
-h1, h2 {
+h2 {
+  font-size: var(--section-size);
   font-weight: var(--headline-weight);
-  letter-spacing: var(--headline-tracking);
+  letter-spacing: -0.036em;
   margin-left: -0.04em;
-  line-height: 1.06;
+  line-height: 1.08;
   text-wrap: balance;
-}
-h1 { font-size: min(9.6vw, 10rem); }
-h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
-.tagline {
-  font-size: clamp(1.27rem, 1.85vw, 1.85rem);
-  letter-spacing: -0.02em;
-  margin-block: 1.65rem 0.75rem;
-  text-wrap: balance;
-}
-.lede {
-  font-size: clamp(1rem, 1.32vw, 1.33rem);
-  line-height: 1.61;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
-}
-.hero-copy .lede { max-width: 40ch; }
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem clamp(1rem, 2vw, 2.4rem);
-  flex-wrap: wrap;
-  margin-top: clamp(1.75rem, 2.7vw, 3rem);
-  font-weight: 500;
 }
 .mascot {
   position: relative;
@@ -80,48 +58,31 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
     display: flex;
     flex-direction: column;
   }
-  .koala-cover .site-header { padding-block: min(2.6vw, 3.5dvh); }
   .koala-hero {
     flex-grow: 1;
     min-height: 0;
     padding-block: min(1rem, 2dvh) min(4.5vw, 6dvh);
   }
   .mascot { width: min(96%, 76dvh); justify-self: center; }
-  .hero-copy h1 { font-size: min(7vw, 11.4dvh, 5.5rem); }
-  .tagline {
-    margin-block: min(1.65rem, 2.6dvh) min(0.75rem, 1.35dvh);
-    font-size: clamp(1.2rem, min(1.85vw, 3.6dvh), 1.85rem);
-  }
-  .hero-copy .lede { font-size: clamp(1rem, min(1.32vw, 2.75dvh), 1.33rem); }
-  .hero-actions { margin-top: min(2.7vw, 4dvh, 3rem); }
 }
 
 .story {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: min(7.5vw, 8rem);
+  gap: var(--section-gap);
   align-items: center;
-  padding-block: clamp(3.5rem, 7vw, 7.5rem);
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: clamp(1rem, 1.25vw, 1.3rem);
-  font-weight: 500;
-  margin-bottom: 1.25rem;
+  padding-block: var(--section-space);
 }
 .story + .story { border-top: 1px solid #19191240; }
 .story > * { min-width: 0; }
 .story .lede { margin-top: 1.25rem; }
-.supporting, .report-note p {
+.report-note p {
   font-size: clamp(1rem, 1.14vw, 1.15rem);
   line-height: 1.6;
   color: #474638;
   text-wrap: pretty;
 }
-.supporting { margin-top: 1rem; }
-.story .navlink { margin-top: 1rem; font-weight: 500; }
+.story .navlink { margin-top: 1rem; font-weight: 500; font-size: 0.95rem; }
 .story h3 {
   font-size: clamp(1.6rem, 2.5vw, 2.8rem);
   letter-spacing: var(--headline-tracking);
@@ -150,7 +111,7 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
 .switches button:focus-visible { outline-offset: 2px; }
 
 .dispatch, .link-demo, .calculator {
-  padding: clamp(1.3rem, 3.7vw, 4rem);
+  padding: clamp(1.25rem, 2.4vw, 2.25rem);
   border-radius: var(--card-radius);
 }
 .dispatch { background: var(--lilac); overflow: hidden; }
@@ -442,14 +403,11 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
   .link-actions button { padding-inline: 0.95rem; font-size: 0.9rem; }
   .calculator, .link-demo, .dispatch { padding: 1.3rem; }
   .story { column-gap: 5vw; }
-  .hero-actions, .hero-actions .pill { font-size: 0.92rem; }
-  .hero-actions .pill { gap: 0.8rem; padding: 0.95em 1.3em; }
+  .koala-hero { grid-template-columns: 48% 52%; }
   .paper-stage { aspect-ratio: 0.78; }
 }
 @media (max-width: 767px) {
   .koala-hero { display: block; padding-block: 1.5rem; min-height: auto; }
-  .tagline { margin-top: 1.25rem; }
-  h1 { font-size: min(19vw, 7.4rem); }
   .mascot { width: min(100%, 465px); margin: 1rem auto 0; }
   .story { grid-template-columns: 1fr; gap: 1.75rem; }
   .trace-demo { gap: 0; }
@@ -457,7 +415,6 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
   .paper-stage { aspect-ratio: 1.12; margin-inline: auto; max-width: 415px; }
   .report-note { grid-template-columns: 1fr; }
   .ticket-stack { max-width: 390px; margin-inline: auto; }
-  .site-header .site-nav { gap: clamp(0.5rem, 2.6vw, 1rem); }
   .sample-paper { width: 52%; padding: 3.25cqw; }
   .sample-paper strong { font-size: 8.5cqw; }
   .orders th, .orders td { padding-inline: 0.5rem; }
@@ -468,8 +425,6 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
   .calculator, .link-demo, .dispatch { padding: 1rem; }
   .calculator { font-size: 0.84rem; }
   .switches { font-size: 0.76rem; }
-  .site-header .site-nav { gap: 0.45rem; font-size: 0.72rem; }
-  .hero-actions { gap: 0.8rem; font-size: 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ticket, .sample-paper, .link-actions button, .switches button { transition: none; }

@@ -5,7 +5,7 @@ import '@fontsource-variable/inter-tight'
 import { profile, projects } from './portfolio'
 import { WritingList, useReadingRoute } from './essay/Essay'
 import { Reader } from './essay/Reader'
-import { Artwork, ProjectPage, useProjectRoute } from './project'
+import { Artwork, useProjectZoom } from './project'
 import type { Model, mountScene } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
 import { SiteFooter } from '../sites/lilypad/src/components/SiteFooter'
@@ -15,12 +15,10 @@ function Sculpture({
   model,
   motion,
   pose,
-  featured = false,
 }: {
   model: Model
   motion: boolean
   pose: ScrollPose
-  featured?: boolean
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const instance = useRef<ReturnType<typeof mountScene> | null>(null)
@@ -29,7 +27,7 @@ function Sculpture({
   useEffect(() => {
     animated.current = motion
     instance.current?.play(motion)
-  }, [motion, featured])
+  }, [motion])
   useEffect(() => {
     const el = canvas.current!
     let closed = false
@@ -68,24 +66,21 @@ function Sculpture({
     <canvas
       ref={canvas}
       className="sculpture"
-      tabIndex={hero || featured ? 0 : undefined}
-      role={hero ? 'button' : featured ? 'img' : undefined}
-      aria-hidden={!hero && !featured}
+      tabIndex={hero ? 0 : undefined}
+      role={hero ? 'button' : undefined}
+      aria-hidden={!hero}
       aria-label={
         hero
           ? '3D computer. Drag or use the left and right arrow keys to rotate. Press Enter to change its expression.'
-          : featured
-            ? '3D model. Drag or use the left and right arrow keys to rotate. Press Home to reset.'
-            : undefined
+          : undefined
       }
     />
   )
 }
 
 function App() {
-  const route = useProjectRoute()
   const { reading, open, close, changePage } = useReadingRoute()
-  const away = !!route.current || !!reading
+  const away = !!reading
   const [motion, setMotion] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -98,6 +93,7 @@ function App() {
   const moving = motion && !away
   const page = useRef<HTMLElement>(null)
   const pose = useProjectTransition(page, motion)
+  const zoom = useProjectZoom(pose, motion)
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
@@ -190,16 +186,15 @@ function App() {
                     <a
                       key={p.id}
                       className="project"
-                      href={'#projects/' + p.id}
-                      onClick={(event) => route.open(event, p)}
+                      href={p.link}
+                      onClick={zoom}
                       style={{ backgroundColor: p.color }}
                     >
                       <Artwork>
                         {p.artwork ? (
                           <Sculpture
                             model={p.artwork}
-                            featured={route.current?.id === p.id}
-                            motion={motion && !reading && (!route.current || route.current.id === p.id)}
+                            motion={moving}
                             pose={pose}
                           />
                         ) : (
@@ -235,15 +230,6 @@ function App() {
           close={close}
         />
       )}
-      {route.current && (
-        <ProjectPage
-          key={route.current.id}
-          project={route.current}
-          route={route}
-          pose={pose}
-          motion={motion}
-        />
-      )}
     </>
   )
 }
@@ -259,6 +245,10 @@ const previousSections = new Map([
 function updateBookmark() {
   const [old, ...rest] = location.hash.slice(1).split('/')
   const section = previousSections.get(old)
+  if ((section ?? old) === 'projects' && rest.length === 1) {
+    const project = projects.find((item) => item.id === rest[0])
+    if (project) return location.replace(project.link)
+  }
   if (!section) return
   history.replaceState(history.state, '', '#' + [section, ...rest].join('/'))
   if (!rest.length) document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })

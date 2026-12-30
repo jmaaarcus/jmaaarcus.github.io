@@ -4,7 +4,7 @@ import { Copies, Sharing } from './Delivery'
 import { TraceDemo } from './TraceDemo'
 import { Credits } from './Credits'
 import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
-import { profile } from '../portfolio'
+import { BackHome } from '../../sites/lilypad/src/components/BackHome'
 import { Mascot } from './Mascot'
 
 const appURL = 'https://koala-docs.24110231-1b5.workers.dev/'
@@ -21,22 +21,18 @@ function Cover() {
   return (
     <div className="koala-cover">
       <header className="site-header wrap flex items-center justify-between">
-        <a className="brand flex items-center" href="/#projects/koala" aria-label="jmaaarcus, back to the Koala project">
-          <img src="/icon.svg" width={39} height={39} alt="" />
-          {profile.handle}
-        </a>
+        <BackHome />
         <nav className="site-nav flex items-center" aria-label="Main">
           <a className="navlink" href="#copies">Copies</a>
           <a className="navlink" href="#trace">Tracing</a>
           <a className="navlink" href="#sharing">Links</a>
           <a className="navlink" href="#pricing">Pricing</a>
-          <a className="navlink hidden md:inline" href="/#projects">Projects</a>
         </nav>
       </header>
       <section className="wrap koala-hero" aria-labelledby="koala-title">
-        <div className="hero-copy">
+        <div className="product-copy">
           <h1 id="koala-title">Koala.</h1>
-          <p className="tagline">A discount on my own damn PDF?</p>
+          <p className="product-tagline">A discount on my own damn PDF?</p>
           <p className="lede">
             Some asshole bought your study guide, put it back up for sale, and
             had the nerve to send you a promo code. Koala gives every copy a
