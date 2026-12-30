@@ -7,7 +7,6 @@ export type Writing = {
   title: string
   shortTitle: string
   date: string
-  updatedAt?: string
   pages: number
   language: string
   intro: string
@@ -23,7 +22,6 @@ export const writings: Writing[] = [
       'Testing the Janzen–Connell Hypothesis on Barro Colorado Island, Panama, with a Linear Mixed-Effects Model',
     shortTitle: 'The Janzen–Connell Hypothesis',
     date: '2026-12-24',
-    updatedAt: import.meta.env.VITE_ESSAY_UPDATED_AT,
     pages: 45,
     language: 'vi',
     intro:

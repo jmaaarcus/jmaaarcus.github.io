@@ -4,18 +4,7 @@ import { readingLink, readWriting, writings } from './writings'
 import './essay.css'
 
 type LinkClick = MouseEvent<HTMLAnchorElement>
-const paperTimeZone = 'Asia/Ho_Chi_Minh'
-const paperDate = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeZone: paperTimeZone,
-})
-const paperTime = new Intl.DateTimeFormat('en-US', {
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-  timeZone: paperTimeZone,
-  timeZoneName: 'shortOffset',
-})
+const publicationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const languageNames = new Intl.DisplayNames(['en-US'], { type: 'language' })
 const regular = (event: LinkClick) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
@@ -65,13 +54,7 @@ export function WritingList({ open }: { open: (event: LinkClick) => void }) {
           <article key={item.slug} className="essay-layout" style={{ backgroundColor: item.color }}>
             <div className="essay-copy">
               <p className="essay-meta">
-                <time dateTime={item.date}>Published {paperDate.format(new Date(item.date))}</time>
-                {item.updatedAt && (
-                  <time dateTime={item.updatedAt}>
-                    <span>Updated {paperDate.format(new Date(item.updatedAt))}</span>{' '}
-                    <span>at {paperTime.format(new Date(item.updatedAt))}</span>
-                  </time>
-                )}
+                <time dateTime={item.date}>Published {publicationDate.format(new Date(item.date))}</time>
                 <span>PDF · {item.pages} pages · {languageNames.of(item.language)}</span>
               </p>
               <h3>

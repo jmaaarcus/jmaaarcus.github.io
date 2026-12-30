@@ -1,4 +1,3 @@
-import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite'
@@ -12,13 +11,6 @@ const productPages = new Set([
 ])
 const essayPath = 'docs/essay.pdf'
 const essayVersion = createHash('sha256').update(readFileSync(essayPath)).digest('hex').slice(0, 12)
-// Checkout resets file timestamps. Use the commit that actually changed the paper.
-const essayUpdatedAt = spawnSync('git', ['log', '-1', '--format=%cI', '--', essayPath], {
-  encoding: 'utf8',
-}).stdout?.trim()
-if (process.env.GITHUB_ACTIONS && !essayUpdatedAt) {
-  throw new Error('Missing Git history for ' + essayPath)
-}
 
 // Serve the same directory indexes as GitHub Pages, including deep links without a trailing slash.
 function productRoutes(server: ViteDevServer | PreviewServer) {
@@ -32,10 +24,7 @@ function productRoutes(server: ViteDevServer | PreviewServer) {
 export default defineConfig({
   // Shared components live in the Lilypad subtree, which has its own dependencies.
   resolve: { dedupe: ['react', 'react-dom', '@phosphor-icons/react'] },
-  define: {
-    'import.meta.env.VITE_ESSAY_VERSION': JSON.stringify(essayVersion),
-    'import.meta.env.VITE_ESSAY_UPDATED_AT': JSON.stringify(essayUpdatedAt || ''),
-  },
+  define: { 'import.meta.env.VITE_ESSAY_VERSION': JSON.stringify(essayVersion) },
   plugins: [
     react(),
     tailwind(),
