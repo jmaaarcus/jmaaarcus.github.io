@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Check, Paperclip } from '@phosphor-icons/react
 import '@fontsource-variable/inter-tight'
 import { BackHome } from '../../sites/lilypad/src/components/BackHome'
 import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
+import { Research, AssistantExample, Sync } from './Examples'
 import './elan.css'
 
 const feed = 'https://raw.githubusercontent.com/jmaaarcus/elan-releases/main/latest.json'
@@ -22,7 +23,7 @@ function Download() {
     return () => abort.abort()
   }, [])
   return link ? <a className="pill" href={link}>Download for Mac <ArrowDown weight="bold" size={18}/></a> :
-    <a className="pill" href="#writing">Explore Élan <ArrowDown weight="bold" size={18}/></a>
+    <a className="pill" href="#research">Explore Élan <ArrowDown weight="bold" size={18}/></a>
 }
 
 // A tiny botanical plate drawn as paths, so its linework scales with the paper.
@@ -70,9 +71,10 @@ function Elan() {
   return <>
     <main>
       <div className="sky">
-        <header className="site-header wrap flex items-center justify-between"><BackHome/><span>Élan for Mac</span></header>
+        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#research">Research</a><a className="navlink" href="#assistant">Assistant</a><a className="navlink" href="#draft">Draft &amp; PDF</a></nav></header>
         <section className="wrap introduction">
           <div className="product-copy">
+            <div className="edition">Essay writing for Mac</div>
             <h1>Élan.</h1>
             <p className="product-tagline">Wait, which paper said that?</p>
             <p className="lede">Select a sentence in your essay, look for the research behind it, and cite the paper while the thought is still fresh.</p>
@@ -81,13 +83,12 @@ function Elan() {
           <Sample/>
         </section>
       </div>
-      <section className="wrap process" id="writing">
-        <h2>From a hunch to a footnote.</h2>
-        <div className="steps">
-          <article><span>01</span><h3>Find the paper.</h3><p>Highlight a term to explore a concept, or a claim to look for evidence. Research uses the subject of your draft to rank the results.</p></article>
-          <article><span>02</span><h3>Check your sources.</h3><p>Read the original, save a passage with its page number, then preview a new citation style across your bibliography before applying it.</p></article>
-          <article><span>03</span><h3>Read it on paper.</h3><p>Compile when you’re ready. Click a line in the PDF to open the right chapter in your LaTeX draft, or click the draft to find the printed line.</p></article>
-        </div>
+      <Research/>
+      <AssistantExample/>
+      <Sync/>
+      <section className="wrap closing">
+        <h2>Back where you left off.</h2>
+        <p className="lede">Keep each essay in its own folder. Reopen your draft at the same line, with your tools and PDF in place. Compile on your own schedule with ⌘ Enter.</p>
         <a className="navlink inline-flex items-center gap-2" href="https://github.com/jmaaarcus/elan-releases/releases">Mac releases <ArrowUpRight size={17} weight="bold"/></a>
       </section>
     </main>
