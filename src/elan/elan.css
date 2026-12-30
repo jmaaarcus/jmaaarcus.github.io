@@ -28,14 +28,14 @@
 .choose-style button:hover { background:#fff7; }
 .choose-style button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
 .example-label { text-align:center; font-size:.83rem; }
-.chapter,.sync,.closing { padding-block:var(--section-space); border-bottom:1px solid #19191240; scroll-margin:0; }
+.chapter { padding-block:var(--section-space); border-bottom:1px solid #19191240; scroll-margin:0; }
 .chapter { display:grid; grid-template-columns: 42fr 54fr; gap:var(--section-gap); align-items:center; }
 .reverse { grid-template-columns: 54fr 42fr; }
 .reverse .study { order:-1; }
 .small-heading { display:flex; align-items:center; gap:.55em; font-size:1.02rem; font-weight:500; margin-bottom:1.45rem; }
 .small-heading svg { width:1.32em; height:1.32em; }
-.chapter h2,.sync h2,.closing h2 { font-size:var(--section-size); letter-spacing:-.04em; font-weight:var(--headline-weight); line-height:1.07; text-wrap:balance; }
-.chapter .lede,.sync .lede,.closing .lede { margin-top:1.15rem; max-width:59ch; }
+.chapter h2 { font-size:var(--section-size); letter-spacing:-.04em; font-weight:var(--headline-weight); line-height:1.07; text-wrap:balance; }
+.chapter .lede { margin-top:1.15rem; max-width:59ch; }
 .passages { margin-top:2rem; border-top:1px solid #19191240; }
 .passages button { display:flex; width:100%; align-items:center; justify-content:space-between; text-align:left; gap:1rem; padding:1em 0; border-bottom:1px solid #19191240; }
 .passages span { font:1.12em Georgia,serif; }
@@ -59,27 +59,10 @@
 .prompt { margin:1.25rem 0 1rem 10%; padding:.75rem 1rem; background:#ebe5fd; border-radius:1rem 1rem .15rem 1rem; align-self:flex-end; }
 .sample-chat blockquote { margin-top:0; font-size:.95rem; }
 .sample-chat p { flex:1; margin-bottom:1.3rem; }
-.draft-example { display:grid; grid-template-columns:1fr 1fr; margin:2.5rem 0 1rem; background:var(--sky); border-radius:var(--card-radius); padding:clamp(.75rem,3.4vw,3.5rem); }
-.draft-example > div { padding:clamp(1rem,2.6vw,2rem); box-shadow:0 4px 14px #3454741e; }
-.source-page { background:#f5f6f5; border-radius:1rem 0 0 1rem; }
-.print-page { background:white; border-radius:0 1rem 1rem 0; }
-.draft-example .kicker { padding-bottom:.85rem; border-bottom:1px solid #19191230; margin-bottom:1.1rem; overflow-wrap:anywhere; }
-.draft-example button { display:block; width:100%; padding:.5em 0; text-align:left; font:1.16rem/1.5 Georgia,serif; }
-.source-page button { display:flex; gap:1em; font: .94rem/1.55 monospace; }
-.source-page code { white-space:normal; overflow-wrap:anywhere; }
-.source-page span { opacity:.54; }
-.source-page button:first-of-type { border-bottom:1px dashed #19191235; margin-bottom:.7rem; padding-bottom:1.2rem; }
-.print-page button:first-of-type { text-align:center; font-size:1.65rem; }
-.print-page button:nth-of-type(2) { font-weight:bold; }
-.draft-example button:hover { text-decoration:underline; text-underline-offset:.17em; }
-.print-page button[aria-pressed=true] span,.source-page button[aria-pressed=true] code { background:#ffe685; }
-.closing { border-bottom:0; }
-.closing a { margin-top:1.6rem; }
+.chapter:last-child { border-bottom:0; }
 @media(max-width:850px) {
-  .chapter,.draft-example {grid-template-columns:1fr;}
+  .chapter {grid-template-columns:1fr;}
   .reverse .study { order:0; }
-  .source-page {border-radius:.75rem .75rem 0 0;}
-  .print-page {border-radius:0 0 .75rem .75rem;}
   .sky .site-nav {gap:.85rem; font-size:.82rem;}
   .sky .site-header {gap:1rem;}
   .introduction {justify-items:center;}
@@ -89,7 +72,6 @@
   .sky .site-nav {gap:.62rem; font-size:.75rem;}
   .sky .site-header .back-home {font-size:.77rem;}
   .chapter h2 {font-size:2.25rem;}
-  .source-page button {font-size:.84rem;}
 }
 @media(max-width:850px) {
   .introduction { grid-template-columns:1fr; gap:3.4rem; padding-block:2rem 3rem; }

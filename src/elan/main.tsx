@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, Check, Paperclip } from '@phosphor-icons/react'
+import { ArrowDown, Check, Paperclip } from '@phosphor-icons/react'
 import '@fontsource-variable/inter-tight'
 import { BackHome } from '../../sites/lilypad/src/components/BackHome'
 import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
-import { Research, AssistantExample, Sync } from './Examples'
+import { Research, AssistantExample } from './Examples'
 import './elan.css'
 
 const feed = 'https://raw.githubusercontent.com/jmaaarcus/elan-releases/main/latest.json'
@@ -71,7 +71,7 @@ function Elan() {
   return <>
     <main>
       <div className="sky">
-        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#research">Research</a><a className="navlink" href="#assistant">Assistant</a><a className="navlink" href="#draft">Draft &amp; PDF</a></nav></header>
+        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#research">Research</a><a className="navlink" href="#assistant">Assistant</a></nav></header>
         <section className="wrap introduction">
           <div className="product-copy">
             <div className="edition">Essay writing for Mac</div>
@@ -85,12 +85,6 @@ function Elan() {
       </div>
       <Research/>
       <AssistantExample/>
-      <Sync/>
-      <section className="wrap closing">
-        <h2>Back where you left off.</h2>
-        <p className="lede">Keep each essay in its own folder. Reopen your draft at the same line, with your tools and PDF in place. Compile on your own schedule with ⌘ Enter.</p>
-        <a className="navlink inline-flex items-center gap-2" href="https://github.com/jmaaarcus/elan-releases/releases">Mac releases <ArrowUpRight size={17} weight="bold"/></a>
-      </section>
     </main>
     <SiteFooter/>
   </>

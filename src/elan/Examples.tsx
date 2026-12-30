@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Check, FileText, MagnifyingGlass, Paperclip, Quotes, Sparkle } from '@phosphor-icons/react'
+import { ArrowRight, Check, MagnifyingGlass, Paperclip, Quotes, Sparkle } from '@phosphor-icons/react'
 
 const examples = [
   { select: 'Canopy gaps', intent: 'Concept', title: 'What counts as a canopy gap?', detail: 'Look for definitions, review papers and different ways to measure a break in the canopy.', source: 'Notes from the Canopy', author: 'M. Park · 2025', page: '14', quote: 'We marked an opening only where the crowns of adjacent trees no longer overlapped.' },
@@ -53,32 +53,5 @@ export function AssistantExample() {
       </div>
       <small>Sample replies · No AI request</small>
     </div>
-  </section>
-}
-
-const sections = [
-  { title: 'Under the canopy', file: 'essay.tex', line: 7, tex: '\\maketitle' },
-  { title: 'Field observations', file: 'chapters/results.tex', line: 1, tex: '\\section{Field observations}' },
-  { title: 'In the second plot, patches of light moved across the forest floor.', file: 'chapters/results.tex', line: 3, tex: 'In the second plot, patches of light moved across the forest floor.' },
-  { title: 'We repeated the walk at noon.', file: 'chapters/results.tex', line: 5, tex: 'We repeated the walk at noon.' },
-]
-export function Sync() {
-  const [index, jump] = useState(2)
-  const row=sections[index]
-  return <section className="wrap sync" id="draft">
-    <div className="small-heading"><FileText/> Draft & PDF</div>
-    <h2>Find that line again.</h2>
-    <p className="lede">Click the title, a heading or a sentence on either side. Élan follows the passage into the file where you wrote it.</p>
-    <div className="draft-example">
-      <div className="source-page">
-        <div className="kicker" aria-live="polite">{row.file} · Line {row.line}</div>
-        {sections.map((item,i)=><button key={i} aria-pressed={i===index} onClick={()=>jump(i)}><span>{item.line}</span><code>{item.tex}</code></button>)}
-      </div>
-      <div className="print-page">
-        <div className="kicker">essay.pdf</div>
-        {sections.map((item,i)=><button key={i} aria-pressed={i===index} onClick={()=>jump(i)}><span>{item.title}</span></button>)}
-      </div>
-    </div>
-    <p className="example-label">Interactive example · Two source files, one PDF</p>
   </section>
 }
