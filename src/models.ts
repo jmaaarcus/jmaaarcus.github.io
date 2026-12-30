@@ -367,3 +367,31 @@ export function lilypad(root: Group) {
   cylinder(0xfce4bc, 0.146, 0.04, 0.38, -1.61)
   cylinder(black, 0.046, 0, 0.145, -1.858)
 }
+
+export function elan(root: Group) {
+  const sheets = group(root, -0.12, 0, 0)
+  sheets.rotation.z = 0.15
+  const blue = 0x3054bb
+  for (let i = 0; i < 4; i++) {
+    const leaf = group(sheets, 0, 0, 0.09 * (i - 2))
+    leaf.rotation.z = 0.102 * (i - 3)
+    panel(leaf, [blue, 0xb1c7e1, 0xe2e4e0, 0xfff9e9][i], 2.72, 3.55, 0.09, 0.135, 0, 0, 0)
+  }
+  panel(sheets, blue, 1.56, 0.23, 0.05, 0.065, -0.19, 1.06, 0.16)
+  for (const [index, width] of [2.02, 1.86, 1.15, 2.03, 1.88, 1.57].entries()) {
+    const y = 0.55 - index * 0.285 - (index >= 3 ? 0.15 : 0)
+    if (index === 1 || index === 4) {
+      panel(sheets, 0xffda36, 1.25, 0.23, 0.035, 0.05, index === 1 ? -0.4 : 0.3, y, 0.161)
+    }
+    box(sheets, 0x39445e, width, 0.076, 0.052, 0.025, -1.01 + width / 2, y, 0.201)
+  }
+  for (const x of [-0.95, -0.72]) box(sheets, orange, 0.084, 0.67, 0.1, 0.04, x, 1.58, 0.22)
+  box(sheets, orange, 0.315, 0.086, 0.1, 0.04, -0.835, 1.9, 0.22)
+  const pencil = group(root, 1.05, -0.19, 0.55)
+  pencil.rotation.z = -0.62
+  box(pencil, 0xffb620, 0.36, 2.27, 0.36, 0.085, 0, 0, 0)
+  box(pencil, 0xfd7972, 0.36, 0.36, 0.36, 0.09, 0, 1.35, 0)
+  box(pencil, 0x8494aa, 0.4, 0.24, 0.4, 0.07, 0, 1.15, 0)
+  part(pencil, new T.CylinderGeometry(0.181, 0.055, 0.4, 8), 0xf6c491, 0, -1.33, 0)
+  part(pencil, new T.CylinderGeometry(0.065, 0.012, 0.16, 8), black, 0, -1.6, 0)
+}

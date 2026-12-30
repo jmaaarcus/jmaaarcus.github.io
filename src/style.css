@@ -159,7 +159,7 @@ h1 {
   display: grid;
   grid-template-columns: 38% minmax(0, 1fr);
   align-items: center;
-  min-height: calc((var(--card-height) - var(--row-gap)) / 2);
+  min-height: calc((var(--card-height) - 2 * var(--row-gap)) / 3);
   border-radius: var(--card-radius);
   isolation: isolate;
   position: relative;
@@ -171,7 +171,7 @@ h1 {
   display: block;
   position: relative;
   justify-self: center;
-  width: min(96%, 34dvh);
+  width: min(96%, 23dvh);
   aspect-ratio: 1.35;
   transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }

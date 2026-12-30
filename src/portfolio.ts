@@ -11,12 +11,20 @@ export type Project = {
   id: string
   title: string
   summary: string
-  artwork?: 'koala' | 'lilypad'
+  artwork?: 'koala' | 'lilypad' | 'elan'
   color: string
   link: string
 }
 
 export const projects: Project[] = [
+  {
+    id: 'elan',
+    title: 'Élan',
+    summary: 'Wait, which paper said that?',
+    artwork: 'elan',
+    color: 'var(--sky)',
+    link: '/elan/',
+  },
   {
     id: 'koala',
     title: 'Koala',

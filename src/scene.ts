@@ -1,8 +1,8 @@
 import type { ScrollPose } from './transition'
 import * as T from 'three'
-import { computer, lilypad, koala } from './models'
+import { computer, lilypad, koala, elan } from './models'
 
-export type Model = 'computer' | 'lilypad' | 'koala' | 'koala-folder'
+export type Model = 'elan' | 'computer' | 'lilypad' | 'koala' | 'koala-folder'
 
 export function mountScene(
   canvas: HTMLCanvasElement,
@@ -33,6 +33,7 @@ export function mountScene(
   const update = isHero ? computer(body) : null
   if (isKoala) koala(body, withFolder)
   if (model === 'lilypad') lilypad(body)
+  if (model === 'elan') elan(body)
 
   const sky = new T.HemisphereLight(0xfffaff, 0xffdfb2, 1.65)
   const sun = new T.DirectionalLight(0xfff8ed, 2.12)
