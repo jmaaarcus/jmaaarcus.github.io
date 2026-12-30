@@ -3,9 +3,9 @@ import { ArrowRight, Check, MagnifyingGlass, Paperclip, Quotes, Sparkle } from '
 
 const examples = [
   {
-    select: 'Strict convexity', intent: 'Concept', title: 'What does “strict” add?',
-    detail: 'Compare the definitions of convexity and strict convexity. Look for the case where equality is allowed.',
-    page: 67, passage: 'For distinct x and y in a convex domain and 0 < t < 1, strict convexity requires f(tx + (1 − t)y) < t f(x) + (1 − t) f(y).',
+    select: 'Convex sets', intent: 'Concept', title: 'What makes a set of points convex?',
+    detail: 'Look for a geometric definition. Try joining two points in a disk, then two points on a circle. Where does the segment go?',
+    page: 23, passage: 'Pick any two points in the set. If every point on the segment joining them also belongs to the set, for every such pair, the set is convex.',
   },
   {
     select: 'The minimizer is unique', intent: 'Claim', title: 'When is the minimizer unique?',
@@ -29,7 +29,7 @@ export function Research() {
     <div className="study mint" aria-live="polite">
       {examples.map((ex, i) => (
         <div className="slip" key={ex.intent} aria-hidden={i!==index} inert={i!==index}>
-          <div className="kicker">{ex.intent} · Convex analysis</div>
+          <div className="kicker">{ex.intent}</div>
           <h3>{ex.title}</h3>
           <p>{ex.detail}</p>
           <div className="source-note">

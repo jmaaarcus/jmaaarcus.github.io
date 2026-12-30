@@ -51,7 +51,7 @@
 .lilac { background:var(--lilac); }
 .slip { width:min(100%,24rem); background:#fffef8; padding:clamp(1.25rem,2.5vw,2rem); border-radius:1.15rem; box-shadow:0 9px 30px #2733381f; line-height:1.5; }
 .kicker { color:#5a5a56; font:500 .86rem var(--body); }
-.slip h3 { margin:.65em 0 .34em; line-height:1.1; font-size:1.55rem; font-weight:500; letter-spacing:-.03em; }
+.slip h3 { text-wrap:balance; max-inline-size:19ch; margin:.65em 0 .34em; line-height:1.1; font-size:1.55rem; font-weight:500; letter-spacing:-.03em; }
 .slip p { font-size:.97rem; }
 .source-note { border-top:1px solid #19191240; padding-top:1.1rem; margin-top:1.2rem; display:grid; justify-items:start; }
 .source-note a { text-decoration:underline; text-decoration-color:#19191256; text-underline-offset:.2em; }

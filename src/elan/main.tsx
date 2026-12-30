@@ -48,8 +48,8 @@ function ConvexCurve() {
 }
 
 const citations = {
-  'APA 7': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge University Press.</>],
   'APA 6': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge, England: Cambridge University Press.</>],
+  'APA 7': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge University Press.</>],
   'MLA 9': ['(Boyd and Vandenberghe 67)', <>Boyd, Stephen, and Lieven Vandenberghe. <i>Convex Optimization.</i> Cambridge UP, 2004.</>],
   IEEE: ['[1]', <>[1] S. Boyd and L. Vandenberghe, <i>Convex Optimization</i>. Cambridge, UK: Cambridge University Press, 2004.</>],
 }
