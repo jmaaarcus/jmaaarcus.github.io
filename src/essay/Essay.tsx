@@ -4,9 +4,17 @@ import { readingLink, readWriting, writings } from './writings'
 import './essay.css'
 
 type LinkClick = MouseEvent<HTMLAnchorElement>
+const paperTimeZone = 'Asia/Ho_Chi_Minh'
 const paperDate = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
-  timeZone: 'Asia/Ho_Chi_Minh',
+  timeZone: paperTimeZone,
+})
+const paperTime = new Intl.DateTimeFormat('en-US', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: paperTimeZone,
+  timeZoneName: 'shortOffset',
 })
 const languageNames = new Intl.DisplayNames(['en-US'], { type: 'language' })
 const regular = (event: LinkClick) =>
@@ -59,7 +67,10 @@ export function WritingList({ open }: { open: (event: LinkClick) => void }) {
               <p className="essay-meta">
                 <time dateTime={item.date}>Published {paperDate.format(new Date(item.date))}</time>
                 {item.updatedAt && (
-                  <time dateTime={item.updatedAt}>Updated {paperDate.format(new Date(item.updatedAt))}</time>
+                  <time dateTime={item.updatedAt}>
+                    <span>Updated {paperDate.format(new Date(item.updatedAt))}</span>{' '}
+                    <span>at {paperTime.format(new Date(item.updatedAt))}</span>
+                  </time>
                 )}
                 <span>PDF · {item.pages} pages · {languageNames.of(item.language)}</span>
               </p>
