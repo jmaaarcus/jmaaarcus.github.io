@@ -1,8 +1,5 @@
 import { useLayoutEffect, useMemo, type RefObject } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 // The same frame drives all three WebGL scenes and the real project links.
 export type ScrollPose = {
@@ -35,6 +32,10 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
     const decorations = root.querySelectorAll<HTMLElement>('.spark, .floor')
     const cards = root.querySelectorAll<HTMLElement>('.project')
     root.classList.add('scroll-story')
+    const camera = { progress: 0 }
+    let flight: gsap.core.Tween | undefined
+    let destination = 0
+    let singleStep = false
     let travel = 0,
       width = 0,
       height = 0,
@@ -48,12 +49,15 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
 
     function measure() {
       width = root.clientWidth
-      // Match CSS svh without chasing the browser toolbar on every mobile scroll.
+      // Use the same visible frame as CSS, including the sticky overlap.
       height = opening.offsetHeight - work.offsetTop
       travel = opening.offsetHeight - cover.offsetHeight
       start = Math.max(0, work.offsetTop - travel)
       pageHeight = portal.offsetHeight
-      centerInset = (pageHeight - gallery.offsetHeight) / 2
+      const desktop = getComputedStyle(work).getPropertyValue('--single-step').trim() === '1'
+      singleStep = desktop && start === 0 && pageHeight <= height + 1
+      root.classList.toggle('single-step', singleStep)
+      centerInset = gallery.offsetTop
       firstRow = cards[0] ? cards[0].offsetTop + cards[0].offsetHeight + 8 : 0
       cover.style.top = -start + 'px'
       const box = showcase.getBoundingClientRect()
@@ -64,8 +68,6 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       unit = box.height / 6.25
     }
     function draw(p: number) {
-      // Anchor navigation rounds fractional pixels differently across browsers.
-      if ((1 - p) * travel < 1) p = 1
       const focus = ease(0, 0.42, p)
       const arrival = ease(0.44, 1, p)
       const fade = ease(0, 0.3, p)
@@ -107,7 +109,8 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       const frameHeight = Math.min(screenH / fit, pageHeight)
       const cropTop = Math.min(centerInset, (pageHeight - frameHeight) / 2)
       const cropBottom = pageHeight - frameHeight - cropTop
-      const y = Math.max(0, (height - frameHeight * fit) / 2) - travel * (1 - p) - cropTop * fit
+      // On desktop the scroll position can reach the next frame before the camera does.
+      const y = Math.max(0, (height - frameHeight * fit) / 2) - (start + travel - window.scrollY) - cropTop * fit
       const radius = (1 - ease(0.71, 0.97, p)) * width * 0.06
       const previewScale = Math.min(1, frameHeight / Math.max(1, firstRow))
       gallery.style.transform = `scale(${previewScale + (1 - previewScale) * ease(0.72, 0.97, p)})`
@@ -119,29 +122,83 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       )
     }
 
-    measure()
-    const scene = ScrollTrigger.create({
-      trigger: opening,
-      start: () => start,
-      end: () => start + travel,
-      onRefreshInit: measure,
-      onRefresh: (self) => draw(self.progress),
-      onUpdate: (self) => draw(self.progress),
-    })
-    const observe = new ResizeObserver(() => {
+    function scrollProgress() {
+      const distance = window.scrollY - start
+      // Anchor navigation can round fractional pixels in either direction.
+      return travel - distance < 1 ? 1 : Math.max(0, distance / travel)
+    }
+
+    function sync(progress: number) {
+      flight?.kill()
+      flight = undefined
+      destination = camera.progress = progress
+      draw(progress)
+    }
+
+    function align(next: number) {
+      window.scrollTo({ top: start + next * travel, behavior: 'instant' })
+    }
+
+    function refresh() {
+      const wasStep = singleStep
+      const first = !height
       measure()
-      scene.refresh()
-    })
+      if (!singleStep) {
+        if (wasStep && destination === 1) align(1)
+        sync(scrollProgress())
+        return
+      }
+      // Preserve the selected frame when a resize changes the scroll range.
+      const linked = first && ['#projects', '#writing', '#contact'].includes(location.hash)
+      const position = wasStep ? destination : scrollProgress()
+      const next = linked || position >= 0.5 ? 1 : 0
+      align(next)
+      if (wasStep && flight?.isActive()) draw(camera.progress)
+      else sync(next)
+    }
+
+    function advance() {
+      if (width !== root.clientWidth || height !== opening.offsetHeight - work.offsetTop) {
+        refresh()
+        return
+      }
+      const progress = scrollProgress()
+      if (!singleStep || root.inert) {
+        if (progress !== camera.progress || flight?.isActive()) sync(progress)
+        return
+      }
+      if (progress === destination) return
+      // Native scrolling chooses a direction. The camera completes the trip
+      // without intercepting the wheel, keyboard or touch events.
+      destination = progress > destination ? 1 : 0
+      align(destination)
+      flight?.kill()
+      draw(camera.progress)
+      flight = gsap.to(camera, {
+        progress: destination,
+        duration: (destination ? 1.1 : 0.9) * Math.abs(destination - camera.progress),
+        ease: 'power1.inOut',
+        onUpdate: () => draw(camera.progress),
+      })
+    }
+
+    refresh()
+    window.addEventListener('scroll', advance, { passive: true })
+    window.addEventListener('resize', refresh)
+    const observe = new ResizeObserver(refresh)
     observe.observe(cover)
     observe.observe(showcase)
     observe.observe(gallery)
+    observe.observe(portal)
     return () => {
       observe.disconnect()
-      scene.kill()
+      flight?.kill()
+      window.removeEventListener('scroll', advance)
+      window.removeEventListener('resize', refresh)
       draw(0)
       pose.arrival = 1
       delete root.dataset.stage
-      root.classList.remove('scroll-story')
+      root.classList.remove('scroll-story', 'single-step')
       cover.style.removeProperty('top')
       ;[header, intro, ...decorations].forEach((el) => el.style.removeProperty('opacity'))
     }

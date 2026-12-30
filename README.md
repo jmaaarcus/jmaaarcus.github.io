@@ -22,6 +22,8 @@ Both `npm run dev` and `npm run build` build the Lilypad site. Run `npm run buil
 
 Drag the computer or use the arrow keys to rotate it. Click, tap, or press Enter to change its expression. Press Home to reset. The site respects the system setting for reduced motion.
 
+On desktop, a small scroll zooms through the monitor to Projects and Writings. Scroll up to return. The transition follows normal scrolling on phones and whenever the content needs more than one screen.
+
 [Koala](https://jmaaarcus.github.io/#projects/koala) and [Lilypad](https://jmaaarcus.github.io/#projects/lilypad) each have a project page. Choose **All projects**, press Escape, or go back in the browser to return to the list. Older Vietnamese links still work.
 
 ## Update Koala

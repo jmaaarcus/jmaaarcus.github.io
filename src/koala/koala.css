@@ -74,6 +74,28 @@ h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); }
 .mascot .spark-b { right: 10%; top: 5%; }
 .mascot .spark-c { right: 7%; top: 17%; }
 
+@media (min-width: 768px) and (min-height: 500px) and (aspect-ratio > 4/5) {
+  .koala-cover {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .koala-cover .site-header { padding-block: min(2.6vw, 3.5dvh); }
+  .koala-hero {
+    flex-grow: 1;
+    min-height: 0;
+    padding-block: min(1rem, 2dvh) min(4.5vw, 6dvh);
+  }
+  .mascot { width: min(96%, 76dvh); justify-self: center; }
+  .hero-copy h1 { font-size: min(7vw, 11.4dvh, 5.5rem); }
+  .tagline {
+    margin-block: min(1.65rem, 2.6dvh) min(0.75rem, 1.35dvh);
+    font-size: clamp(1.2rem, min(1.85vw, 3.6dvh), 1.85rem);
+  }
+  .hero-copy .lede { font-size: clamp(1rem, min(1.32vw, 2.75dvh), 1.33rem); }
+  .hero-actions { margin-top: min(2.7vw, 4dvh, 3rem); }
+}
+
 .story {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);

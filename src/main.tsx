@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
 import '@fontsource-variable/inter-tight'
 import { profile, projects } from './portfolio'
 import { WritingList, useReadingRoute } from './essay/Essay'
@@ -151,13 +151,12 @@ function App() {
             <div className="hero wrap">
               <div className="intro">
                 <h1>
-                  Yo, I’m
-                  <br />
+                  <span className="greeting">Yo, I’m </span>
                   {profile.name}.
                 </h1>
                 <a href="#projects" className="pill">
                   See what I built
-                  <ArrowDown weight="bold" size={22} />
+                  <ArrowDown weight="bold" size={18} />
                 </a>
               </div>
               <div className="showcase">
@@ -172,48 +171,59 @@ function App() {
             </div>
           </div>
         </div>
-        <section id="projects">
+        <div id="projects">
           <div className="portal">
-            <div className="wrap work">
-              <h2>Projects</h2>
-              <div className="projects grid grid-cols-1 md:grid-cols-2">
-                {projects.map((p) => (
-                  <a
-                    key={p.id}
-                    className="project"
-                    href={'#projects/' + p.id}
-                    onClick={(event) => route.open(event, p)}
-                    style={{ backgroundColor: p.color }}
-                  >
-                    <Artwork>
-                      {p.artwork ? (
-                        <Sculpture
-                          model={p.artwork}
-                          featured={route.current?.id === p.id}
-                          motion={motion && !reading && (!route.current || route.current.id === p.id)}
-                          pose={pose}
-                        />
-                      ) : (
-                        <span className="letter">{p.title[0]}</span>
-                      )}
-                    </Artwork>
-                    <span className="details flex items-center justify-between">
-                      <span>
-                        <strong>{p.title}</strong>
-                        <span className="summary">{p.summary}</span>
-                      </span>
-                      <span className="open">
-                        <ArrowUpRight weight="bold" size={27} />
-                      </span>
-                    </span>
-                  </a>
-                ))}
-              </div>
+            <div className="gallery-nav wrap">
+              <a href="#top" className="brand flex items-center" aria-label={profile.handle + ', back to top'}>
+                <img width={39} height={39} src="/icon.svg" alt="" />
+                {profile.handle}
+              </a>
+              <a href="#top" className="navlink inline-flex items-center gap-2">
+                Back to top <ArrowUp weight="bold" size={16} />
+              </a>
             </div>
+            <div className="wrap work">
+              <section className="project-list" aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Projects</h2>
+                <div className="projects">
+                  {projects.map((p) => (
+                    <a
+                      key={p.id}
+                      className="project"
+                      href={'#projects/' + p.id}
+                      onClick={(event) => route.open(event, p)}
+                      style={{ backgroundColor: p.color }}
+                    >
+                      <Artwork>
+                        {p.artwork ? (
+                          <Sculpture
+                            model={p.artwork}
+                            featured={route.current?.id === p.id}
+                            motion={motion && !reading && (!route.current || route.current.id === p.id)}
+                            pose={pose}
+                          />
+                        ) : (
+                          <span className="letter">{p.title[0]}</span>
+                        )}
+                      </Artwork>
+                      <span className="details flex items-center justify-between">
+                        <span>
+                          <strong>{p.title}</strong>
+                          <span className="summary">{p.summary}</span>
+                        </span>
+                        <span className="open">
+                          <ArrowUpRight weight="bold" size={27} />
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+              <WritingList open={open} />
+            </div>
+            <SiteFooter />
           </div>
-        </section>
-        <WritingList open={open} />
-        <SiteFooter />
+        </div>
       </main>
       {reading && (
         <Reader

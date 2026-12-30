@@ -48,8 +48,8 @@ export function useReadingRoute() {
 export function WritingList({ open }: { open: (event: LinkClick) => void }) {
   return (
     <section id="writing" className="writing-list" aria-labelledby="writing-heading">
-      <div className="wrap">
-        <h2 id="writing-heading">Writings</h2>
+      <h2 id="writing-heading">Writings</h2>
+      <div className="papers">
         {writings.map((item) => (
           <article key={item.slug} className="essay-layout" style={{ backgroundColor: item.color }}>
             <div className="essay-copy">
