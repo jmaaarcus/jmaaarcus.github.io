@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, DownloadSimple, Minus, Plus } from '@phosphor-icons/react'
 import { useBook } from './useBook'
-import { readingLink, type Writing } from './writings'
+import { readingLink, type Reading } from './writings'
 import './reader.css'
 
 type Props = {
-  writing: Writing
+  writing: Reading
   page: number
   changePage: (page: number) => void
   motion: boolean
@@ -37,7 +37,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
     return () => {
       history.scrollRestoration = previous
       document.title = title
-      if (link && !location.hash.startsWith('#writing/')) {
+      if (link && !location.hash.startsWith('#' + writing.section + '/')) {
         requestAnimationFrame(() => link.focus({ preventScroll: true }))
       }
     }
@@ -163,7 +163,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
       <div className="reader-stage" ref={stage} aria-busy={!problem && busy}>
         {problem ? (
           <div role="alert" className="reader-message">
-            <p>This paper didn’t load.</p>
+            <p>This PDF didn’t load.</p>
             <button type="button" onClick={reload}>
               Try again
             </button>
@@ -175,7 +175,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
           <>
             {!text && busy && (
               <p className="reader-loading" role="status">
-                Opening the paper…
+                Opening the PDF…
               </p>
             )}
             <canvas

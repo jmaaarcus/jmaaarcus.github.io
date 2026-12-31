@@ -1,22 +1,45 @@
+import catalog from '../resources/catalog.json'
 import pdf from '../../docs/essay.pdf?url'
 import front from './page-7.jpg'
 import back from './page-32.jpg'
 
-export type Writing = {
+export type Reading = {
+  section: 'writing' | 'resource'
   slug: string
   title: string
   shortTitle: string
-  date: string
   pages: number
   language: string
-  intro: string
   pdf: string
-  preview: [string, string]
   color: string
 }
 
+type Writing = Reading & {
+  date: string
+  intro: string
+  preview: [string, string]
+}
+
+const palettes: Record<string, string> = {
+  Geometry: '#badaff', Combinatorics: '#ace7ba', 'Mini tests': '#ffdf78', Probability: '#c5b1ff',
+}
+const priority = ['Geometry', 'Combinatorics', 'Probability']
+const order = (group: string) => priority.includes(group) ? priority.indexOf(group) : priority.length
+export const resources = catalog
+  .map((item) => ({
+    ...item,
+    section: 'resource' as const,
+    shortTitle: item.title,
+    language: 'vi',
+    pdf: '/resources/' + item.slug + '.pdf?v=' + item.version,
+    color: palettes[item.group] ?? '#c5b1ff',
+  }))
+  .sort((a, b) => order(a.group) - order(b.group) || a.group.localeCompare(b.group) ||
+    a.title.localeCompare(b.title, 'vi', { numeric: true }))
+
 export const writings: Writing[] = [
   {
+    section: 'writing',
     slug: 'janzen-connell',
     title:
       'Testing the Janzen–Connell Hypothesis on Barro Colorado Island, Panama, with a Linear Mixed-Effects Model',
@@ -32,13 +55,14 @@ export const writings: Writing[] = [
   },
 ]
 
-export function readingLink(writing: Writing, page = 1) {
-  return '#writing/' + writing.slug + (page > 1 ? '/' + page : '')
+export function readingLink(writing: Reading, page = 1) {
+  return '#' + writing.section + '/' + writing.slug + (page > 1 ? '/' + page : '')
 }
 
 export function readWriting(hash: string) {
-  const match = /^#writing\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(hash)
+  const match = /^#(writing|resource)\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(hash)
   if (!match) return null
-  const writing = writings.find((item) => item.slug === match[1])
-  return writing ? { writing, page: Math.max(1, Math.min(writing.pages, Number(match[2]) || 1)) } : null
+  const list: Reading[] = match[1] === 'writing' ? writings : resources
+  const writing = list.find((item) => item.slug === match[2])
+  return writing ? { writing, page: Math.max(1, Math.min(writing.pages, Number(match[3]) || 1)) } : null
 }

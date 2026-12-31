@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, GithubLogo, StarFour } from '@phospho
 import '@fontsource-variable/inter-tight'
 import { profile, projects } from './portfolio'
 import { WritingList, useReadingRoute } from './essay/Essay'
+import { Resource } from './resources/Resource'
 import { Reader } from './essay/Reader'
 import { Artwork, useProjectZoom } from './project'
 import { mountScene, type Model } from './scene'
@@ -123,7 +124,7 @@ function App() {
   useEffect(() => {
     // A cold visit can resolve the fragment before React has mounted its target.
     const hash = location.hash
-    if (!['#projects', '#writing', '#contact'].includes(hash)) return
+    if (!['#projects', '#writing', '#resource', '#contact'].includes(hash)) return
     const target = document.getElementById(hash.slice(1))
     const frame = requestAnimationFrame(() => {
       if (hash === location.hash && window.scrollY === 0) target?.scrollIntoView({ behavior: 'instant' })
@@ -145,7 +146,7 @@ function App() {
                 aria-label={profile.handle + ', back to top'}
               >
                 <img width={39} height={39} src="/icon.svg" alt="" />
-                {profile.handle}
+                <span>{profile.handle}</span>
               </a>
               <nav className="site-nav flex items-center" aria-label="Main navigation">
                 <a href="#projects" className="navlink">
@@ -153,6 +154,9 @@ function App() {
                 </a>
                 <a href="#writing" className="navlink">
                   Writings
+                </a>
+                <a href="#resource" className="navlink">
+                  Resource
                 </a>
                 <a href="#contact" className="navlink">
                   Contact
@@ -240,6 +244,7 @@ function App() {
                 </div>
               </section>
               <WritingList open={open} />
+              <Resource open={open} />
             </div>
             <SiteFooter />
           </div>

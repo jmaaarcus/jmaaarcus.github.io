@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { drawBook, layoutBook, pageRange, type Spread, type Layout } from './book'
 import type { Source } from './pdf'
-import type { Writing } from './writings'
+import type { Reading } from './writings'
 
-export function useBook(item: Writing, page: number, zoom: number, motion: boolean) {
+export function useBook(item: Reading, page: number, zoom: number, motion: boolean) {
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const shown = useRef<{ layout: Layout; spread: Spread } | null>(null)

@@ -50,3 +50,7 @@ Changes to `main` trigger GitHub Pages. Only commit material intended for public
 The [reader](https://jmaaarcus.github.io/#writing/janzen-connell) supports page turns by click, swipe, or arrow key. The page counter shows the visible spread on larger screens and a single page on phones. Copy the current URL to share that page or download the [original PDF](https://jmaaarcus.github.io/docs/essay.pdf).
 
 Put a uniquely named PDF in `docs/` and two preview images in `src/essay/`. Import them in [writings.ts](src/essay/writings.ts) and add an entry with a unique lowercase slug, publication date, language code, and page count. The card uses that count, while the reader gets the count from the PDF.
+
+## Resource
+
+The [practice sets](https://jmaaarcus.github.io/#resource) use the same PDF reader as Writings. The catalog in `src/resources/catalog.json` lists the approved PDFs in `public/resources/`. Each entry includes a content version for cache invalidation. The Mac publisher manages those two locations. Source documents and solutions stay local.

@@ -28,10 +28,11 @@ export function useReadingRoute() {
   function close() {
     if (history.state?.fromWritingList) history.back()
     else {
-      history.replaceState(null, '', '#writing')
+      const section = reading?.writing.section ?? 'writing'
+      history.replaceState(null, '', '#' + section)
       setReading(null)
       requestAnimationFrame(() => {
-        document.getElementById('writing')?.scrollIntoView({ behavior: 'instant' })
+        document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
       })
     }
   }

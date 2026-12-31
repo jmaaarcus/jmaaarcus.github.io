@@ -169,7 +169,7 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
         return
       }
       // Preserve the selected frame when a resize changes the scroll range.
-      const linked = first && ['#projects', '#writing', '#contact'].includes(location.hash)
+      const linked = first && ['#projects', '#writing', '#resource', '#contact'].includes(location.hash)
       const position = wasStep ? destination : scrollProgress()
       const next = linked || position >= 0.5 ? 1 : 0
       align(next)
