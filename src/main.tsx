@@ -6,7 +6,7 @@ import { profile, projects } from './portfolio'
 import { WritingList, useReadingRoute } from './essay/Essay'
 import { Reader } from './essay/Reader'
 import { Artwork, useProjectZoom } from './project'
-import type { Model, mountScene } from './scene'
+import { mountScene, type Model } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
 import { SiteFooter } from '../sites/lilypad/src/components/SiteFooter'
 import './style.css'
@@ -21,7 +21,7 @@ function Sculpture({
   pose: ScrollPose
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const instance = useRef<ReturnType<typeof mountScene> | null>(null)
+  const instance = useRef<Awaited<ReturnType<typeof mountScene>> | null>(null)
   const animated = useRef(motion)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -29,14 +29,13 @@ function Sculpture({
     instance.current?.play(motion)
   }, [motion])
   useEffect(() => {
+    if (failed) return
     const el = canvas.current!
     let closed = false
     let warmup = 0, idle = 0
     const mount = async () => {
       try {
-        const { mountScene } = await import('./scene')
-        if (closed) return
-        // Stagger setup after the shared chunk loads, even on a slow connection.
+        // Give the computer the first frame before preparing the tiles.
         if (model !== 'computer' && pose.stage === 'intro') {
           const index = projects.findIndex(project => project.artwork === model)
           await new Promise<void>(resolve => {
@@ -48,8 +47,14 @@ function Sculpture({
           })
         }
         if (closed) return
-        instance.current = mountScene(el, model, animated.current, pose)
-        el.classList.add('ready')
+        const scene = await mountScene(
+          el, model, animated.current, pose,
+          () => { if (!closed) el.classList.add('ready') },
+          () => { if (!closed) setFailed(true) },
+        )
+        if (closed) return scene.dispose()
+        instance.current = scene
+        scene.play(animated.current)
       } catch {
         if (!closed) setFailed(true)
       }
@@ -74,8 +79,9 @@ function Sculpture({
       instance.current?.dispose()
       instance.current = null
     }
-  }, [model, pose])
+  }, [model, pose, failed])
   const hero = model === 'computer'
+  if (failed && hero) return null
   if (failed)
     return (
       <div className={'fallback ' + model}>
@@ -182,6 +188,7 @@ function App() {
                 <div className="floor" />
                 <div className="lens">
                   <Sculpture model="computer" motion={moving} pose={pose} />
+                  <img className="first-pose" src="/computer.webp" alt="" fetchPriority="high" />
                 </div>
               </div>
             </div>

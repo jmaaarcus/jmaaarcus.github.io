@@ -22,10 +22,16 @@ export function Mascot() {
       pose.lastScroll = performance.now()
     }
 
-    import('../scene').then(({ mountScene }) => {
+    import('../scene').then(async ({ mountScene }) => {
       if (signal.aborted) return
       turn()
-      const scene = mountScene(el, 'koala-folder', !reduced.matches, pose)
+      const scene = await mountScene(
+        el, 'koala-folder', !reduced.matches, pose,
+        () => setReady(true), () => setReady(false),
+      )
+      if (signal.aborted) return scene.dispose()
+      turn()
+      scene.play(!reduced.matches)
       dispose = scene.dispose
       window.addEventListener('scroll', turn, { passive: true, signal })
       window.addEventListener('resize', turn, { signal })
@@ -33,7 +39,6 @@ export function Mascot() {
         turn()
         scene.play(!reduced.matches)
       }, { signal })
-      setReady(true)
     }).catch(() => {
       // Keep the illustrated mascot when WebGL is unavailable.
     })

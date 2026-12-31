@@ -88,7 +88,9 @@ function cord(g: Group, paint: Paint, r: number, points: number[][]) {
 }
 
 function face(g: Group) {
-  const canvas = document.createElement('canvas')
+  const canvas = typeof document === 'undefined'
+    ? new OffscreenCanvas(800, 600)
+    : document.createElement('canvas')
   canvas.width = 800
   canvas.height = 600
   const ctx = canvas.getContext('2d')!

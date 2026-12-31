@@ -90,11 +90,24 @@ h1 {
   opacity: 1;
 }
 .showcase .sculpture {
+  opacity: 1;
+  transition: none;
   cursor: grab;
   touch-action: pan-y;
   outline-offset: -4px;
   border-radius: 10%;
 }
+/* The first pose is exported directly from the same camera and model. */
+.first-pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 50ms;
+}
+.sculpture.ready + .first-pose { opacity: 0; }
 .showcase .sculpture[data-drag] {
   cursor: grabbing;
 }
@@ -375,7 +388,8 @@ html:has(.scroll-story.single-step) {
 .scroll-story[data-stage='projects'] .cover {
   visibility: hidden;
 }
-.scroll-story[data-stage='inside'] :is(.lens, .portal) {
+.scroll-story:not([data-stage='projects']) .lens,
+.scroll-story[data-stage='inside'] .portal {
   will-change: transform;
 }
 .scroll-story[data-stage='projects'] .portal {
