@@ -125,6 +125,7 @@ export function createRenderer(canvas: HTMLCanvasElement | OffscreenCanvas, mode
       lastShadow = now
     }
     renderer.render(scene, camera)
+    return !renderer.getContext().isContextLost()
   }
 
   function dispose() {

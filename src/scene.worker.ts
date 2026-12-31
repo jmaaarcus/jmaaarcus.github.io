@@ -6,6 +6,8 @@ self.postMessage(typeof OffscreenCanvas !== 'undefined' && typeof WebGL2Renderin
 self.onmessage = async ({ data }: MessageEvent<SceneSetup>) => {
   const { canvas, model, ratio, port } = data
   try {
+    // An evicted canvas can still acknowledge draws while remaining blank.
+    canvas.addEventListener('webglcontextlost', () => port.postMessage(false))
     const renderer = createRenderer(canvas, model, ratio)
     await renderer.compile().catch(() => {})
     port.onmessage = ({ data: frame }: MessageEvent<SceneFrame | null>) => {
@@ -15,8 +17,7 @@ self.onmessage = async ({ data }: MessageEvent<SceneSetup>) => {
         return
       }
       try {
-        renderer.draw(frame)
-        port.postMessage(true)
+        port.postMessage(renderer.draw(frame))
       } catch {
         port.postMessage(false)
       }

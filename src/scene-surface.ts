@@ -7,14 +7,15 @@ export type SceneSetup = {
   port: MessagePort
 }
 
-// Share a single copy of Three.js and a single render thread across the landing page.
-let shared: Promise<Worker | null> | undefined
-function startWorker(): Promise<Worker | null> {
+// Some browsers evict the oldest WebGL context when a worker creates a
+// fifth canvas. Keep the interactive computer separate from the four tiles.
+const workers: Partial<Record<'hero' | 'tiles', Promise<Worker | null>>> = {}
+function startWorker(group: 'hero' | 'tiles'): Promise<Worker | null> {
   return new Promise<Worker | null>((resolve) => {
     const worker = new Worker(new URL('./scene.worker.ts', import.meta.url), { type: 'module' })
     worker.onerror = () => {
       worker.terminate()
-      shared = Promise.resolve(null)
+      workers[group] = Promise.resolve(null)
       resolve(null)
     }
     worker.onmessage = ({ data }) => {
@@ -41,7 +42,8 @@ export async function openSurface(
 ) {
   const ratio = window.devicePixelRatio
   const transferable = model !== 'koala-folder' && typeof canvas.transferControlToOffscreen === 'function'
-  const worker = transferable ? await (shared ??= startWorker()) : null
+  const group = model === 'computer' ? 'hero' : 'tiles'
+  const worker = transferable ? await (workers[group] ??= startWorker(group)) : null
   let first = true
   function rendered() {
     if (!first) return
@@ -56,8 +58,8 @@ export async function openSurface(
     await local.compile().catch(() => {})
     return {
       draw(frame: SceneFrame) {
-        local.draw(frame)
-        rendered()
+        if (local.draw(frame)) rendered()
+        else failed()
       },
       dispose: local.dispose,
     }
