@@ -167,7 +167,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             <button type="button" onClick={reload}>
               Try again
             </button>
-            <a href={writing.pdf} download>
+            <a href={writing.pdf} download={writing.section === 'resource' ? writing.title + '.pdf' : true}>
               Download PDF
             </a>
           </div>

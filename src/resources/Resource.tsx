@@ -48,7 +48,7 @@ export function Resource({ open }: { open: (event: MouseEvent<HTMLAnchorElement>
         })}
       </div>
       <div className="resource-pages">
-        <span aria-live="polite">{items.length ? (start + 1) + '–' + Math.min(start + size, items.length) + ' of ' + items.length + ' PDFs in Vietnamese' : 'No practice sets available.'}</span>
+        <span aria-live="polite">{items.length ? (start + 1) + '–' + Math.min(start + size, items.length) + ' of ' + items.length : 'No practice sets available.'}</span>
         {total > 1 && (
           <div>
             <button aria-label="Previous sets" disabled={page === 0} onClick={() => setPage(page - 1)}><CaretLeft weight="bold" /></button>
