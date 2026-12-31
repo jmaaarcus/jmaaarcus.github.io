@@ -4,7 +4,6 @@
 }
 .essay-layout {
   position: relative;
-  min-height: var(--card-height);
   color: var(--ink);
   border-radius: var(--card-radius);
   display: grid;

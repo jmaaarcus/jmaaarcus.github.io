@@ -31,25 +31,35 @@ function Sculpture({
   useEffect(() => {
     const el = canvas.current!
     let closed = false
+    let warmup = 0
+    const mount = () => {
+      import('./scene')
+        .then(({ mountScene }) => {
+          if (closed) return
+          instance.current = mountScene(el, model, animated.current, pose)
+          el.classList.add('ready')
+        })
+        .catch(() => {
+          if (!closed) setFailed(true)
+        })
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
         observer.disconnect()
-        import('./scene')
-          .then(({ mountScene }) => {
-            if (closed) return
-            instance.current = mountScene(el, model, animated.current, pose)
-            el.classList.add('ready')
-          })
-          .catch(() => {
-            if (!closed) setFailed(true)
-          })
+        // Prepare the tiles over separate frames while the monitor is still
+        // on screen. Direct visits to the gallery should display immediately.
+        if (model !== 'computer' && pose.stage === 'intro') {
+          const index = projects.findIndex(project => project.artwork === model)
+          warmup = window.setTimeout(mount, 90 * (1 + index))
+        } else mount()
       },
-      { rootMargin: '160px' },
+      { rootMargin: model === 'computer' ? '160px' : '90% 0px' },
     )
     observer.observe(el)
     return () => {
       closed = true
+      window.clearTimeout(warmup)
       observer.disconnect()
       instance.current?.dispose()
       instance.current = null
@@ -201,14 +211,12 @@ function App() {
                           <span className="letter">{p.title[0]}</span>
                         )}
                       </Artwork>
-                      <span className="details flex items-center justify-between">
-                        <span>
-                          <strong>{p.title}</strong>
-                          <span className="summary">{p.summary}</span>
-                        </span>
-                        <span className="open">
-                          <ArrowUpRight weight="bold" size={27} />
-                        </span>
+                      <span className="details">
+                        <strong>{p.title}</strong>
+                        <span className="summary">{p.summary}</span>
+                      </span>
+                      <span className="open" aria-hidden="true">
+                        <ArrowUpRight weight="bold" size={27} />
                       </span>
                     </a>
                   ))}

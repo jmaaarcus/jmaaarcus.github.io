@@ -7,15 +7,18 @@ import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
 import './yeet.css'
 
 const releases = 'https://github.com/jmaaarcus/yeet-releases/releases'
+const currentVersion = '0.1.2'
 function Download() {
-  const [version, setVersion] = useState('0.1.1')
+  const [version, setVersion] = useState(currentVersion)
   useEffect(() => {
     const abort = new AbortController()
     fetch('https://raw.githubusercontent.com/jmaaarcus/yeet-releases/main/latest.json', {
-      signal: abort.signal, credentials: 'omit',
+      signal: abort.signal, credentials: 'omit', cache: 'no-store',
     }).then(r => r.ok ? r.json() : null).then(data => {
       const v = data?.version
+      // The Pages deployment can reach a visitor before the new feed reaches their CDN.
       if (typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v) &&
+        v.localeCompare(currentVersion, 'en', { numeric: true }) > 0 &&
         data.download === releases+'/download/v'+v+'/Yeet-'+v+'.dmg') setVersion(v)
     }).catch(() => {})
     return () => abort.abort()

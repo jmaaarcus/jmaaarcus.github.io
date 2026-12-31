@@ -12,6 +12,7 @@ export function mountScene(
 ) {
   const isHero = model === 'computer'
   const withFolder = model === 'koala-folder'
+  const tile = !isHero && !withFolder
   const isKoala = model === 'koala' || withFolder
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -22,6 +23,7 @@ export function mountScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, isHero ? 2 : 1.7))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
+  if (tile) renderer.shadowMap.autoUpdate = false
   renderer.setClearColor(0, 0)
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 50)
   camera.position.set(0, 0, 12)
@@ -48,6 +50,10 @@ export function mountScene(
   const rim = new T.DirectionalLight(0xffffff, 2.12)
   rim.position.set(2, 3, -4)
   scene.add(sky, sun, rim)
+  if (tile && pose.stage === 'intro') {
+    // Warm the shaders before the first visible frame, even for offscreen tiles.
+    void renderer.compileAsync(scene, camera).catch(() => {})
+  }
 
   let visible = false,
     disposed = false,
@@ -71,6 +77,7 @@ export function mountScene(
     dragging = false
   let holdingUntil = 0
   let inDetail = false
+  let lastShadow = -Infinity
   const cycle = Math.PI * 2
   const clamp = T.MathUtils.clamp
   const aspect = isHero ? 1.1 : withFolder ? 1 : 1.35
@@ -87,13 +94,19 @@ export function mountScene(
     invalidate()
   }
   function invalidate() {
-    if (!frame && !disposed && visible && !document.hidden) frame = requestAnimationFrame(render)
+    if (!frame && !disposed && visible && !document.hidden && onStage()) frame = requestAnimationFrame(render)
+  }
+  function onStage() {
+    // IntersectionObserver also sees elements hidden by the camera transition.
+    if (withFolder || pose.detail?.canvas === canvas) return true
+    return isHero ? pose.stage !== 'projects' : pose.stage !== 'intro'
   }
   function render(now: number) {
     frame = 0
-    if (disposed || !visible || document.hidden) return
+    if (disposed || !visible || document.hidden || !onStage()) return
     // Coasting needs fewer redraws than active pointer manipulation.
-    if (motion && !dragging && now > holdingUntil && now - lastTime < 31 && now - pose.lastScroll > 90) {
+    const active = dragging || now < holdingUntil || now - pose.lastScroll < 90
+    if (motion && now - lastTime < (active ? 15 : 31)) {
       invalidate()
       return
     }
@@ -155,6 +168,12 @@ export function mountScene(
         camera.updateProjectionMatrix()
       }
     }
+    // The small illustrations move only slightly at rest. Reuse their shadow
+    // maps between poses instead of doing a second 3D pass for every frame.
+    if (tile && (!motion || featured || now - lastShadow >= (active ? 48 : 180))) {
+      renderer.shadowMap.needsUpdate = true
+      lastShadow = now
+    }
     renderer.render(scene, camera)
     if (motion) invalidate()
   }
@@ -165,7 +184,7 @@ export function mountScene(
       lastX = event.clientX
       lastY = event.clientY
       invalidate()
-    } else if (motion && event.pointerType === 'mouse' && visible) {
+    } else if (motion && event.pointerType === 'mouse' && visible && onStage()) {
       if (!isHero && pose.detail?.canvas !== canvas && !canvas.parentElement?.matches(':hover')) {
         dx = dy = 0
         return
@@ -216,6 +235,7 @@ export function mountScene(
   canvas.addEventListener('lostpointercapture', up, { signal })
   canvas.addEventListener('keydown', keys, { signal })
   document.addEventListener('visibilitychange', invalidate, { signal })
+  pose.wake?.add(invalidate)
   canvas.addEventListener('webglcontextrestored', invalidate, { signal })
   const ro = new ResizeObserver(resize)
   ro.observe(canvas)
@@ -232,6 +252,7 @@ export function mountScene(
     },
     dispose() {
       disposed = true
+      pose.wake?.delete(invalidate)
       events.abort()
       view.disconnect()
       ro.disconnect()
