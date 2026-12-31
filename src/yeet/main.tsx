@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, GithubLogo, FileCode, FilePdf } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUpRight, FileCode, FilePdf } from '@phosphor-icons/react'
 import '@fontsource-variable/inter-tight'
 import { BackHome } from '../../sites/lilypad/src/components/BackHome'
 import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
 import './yeet.css'
 
-const source = 'https://github.com/jmaaarcus/yeet-macos'
 const releases = 'https://github.com/jmaaarcus/yeet-releases/releases'
 function Download() {
   const [version, setVersion] = useState('0.1.1')
@@ -24,7 +23,6 @@ function Download() {
   return <>
     <div className="hero-actions">
       <a href={releases+'/download/v'+version+'/Yeet-'+version+'.dmg'} className="pill">Download for Mac <ArrowDown weight="bold" size={18}/></a>
-      <a className="navlink repo-link" href={source}><GithubLogo size={19} weight="fill"/>Source code</a>
     </div>
     <p className="requirements">Free · macOS 13+ · Apple silicon and Intel</p>
   </>
