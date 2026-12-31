@@ -238,20 +238,29 @@ export function computer(g: Group) {
   panel(g, 0x80786c, 3.14, 2.41, 0.035, 0.28, 0, 0.52, 1.555, 0.044)
   panel(g, 0x222322, 3.025, 2.286, 0.046, 0.262, 0, 0.52, 1.582, 0.03)
   const animate = face(g)
+  // Share each grille's geometry and material across its identical slots.
+  const slots = (color: number, w: number, h: number, d: number, radius: number) => {
+    const geometry = new RoundedBoxGeometry(w, h, d, 3, radius)
+    const paint = material(color)
+    return (x: number, y: number, z: number) => part(g, geometry, paint, x, y, z)
+  }
+  const upperVent = slots(0x655f54, 0.038, 0.8, 0.078, 0.019)
+  const lowerVent = slots(0x4b463d, 0.03, 0.56, 0.072, 0.014)
   for (let i = 0; i < 10; i++) {
     const z = -1.08 + i * 0.158
     for (const side of [-1, 1]) {
-      box(g, 0x655f54, 0.038, 0.8, 0.078, 0.019, side * 1.78, 1.17, z)
-      box(g, 0x4b463d, 0.03, 0.56, 0.072, 0.014, side * 1.78, -1.086, z)
+      upperVent(side * 1.78, 1.17, z)
+      lowerVent(side * 1.78, -1.086, z)
     }
   }
-  for (let i = 0; i < 13; i++)
-    box(g, 0x766d5d, 0.075, 0.035, 0.64, 0.016, -1.02 + 0.17 * i, 1.881, -0.68)
+  const topVent = slots(0x766d5d, 0.075, 0.035, 0.64, 0.016)
+  for (let i = 0; i < 13; i++) topVent(-1.02 + 0.17 * i, 1.881, -0.68)
   // Small power switch, indicator, disk drive and speaker slots.
   panel(g, 0x857867, 0.43, 0.43, 0.035, 0.1, -1.36, -1.185, 1.512)
   panel(g, orange, 0.338, 0.337, 0.093, 0.074, -1.36, -1.18, 1.581, 0.025)
   box(g, 0xffdec8, 0.033, 0.11, 0.025, 0.008, -1.36, -1.116, 1.651)
-  for (let j = 0; j < 5; j++) box(g, 0x756f62, 0.052, 0.295, 0.026, 0.012, -0.955 + 0.1 * j, -1.2, 1.505)
+  const speaker = slots(0x756f62, 0.052, 0.295, 0.026, 0.012)
+  for (let j = 0; j < 5; j++) speaker(-0.955 + 0.1 * j, -1.2, 1.505)
   panel(g, 0xa09785, 1.6, 0.216, 0.021, 0.074, 0.794, -1.075, 1.507)
   panel(g, 0x302f2c, 1.51, 0.124, 0.028, 0.054, 0.79, -1.081, 1.523)
   panel(g, 0xaaa18e, 0.35, 0.11, 0.022, 0.04, 1.345, -1.353, 1.52)
@@ -259,7 +268,8 @@ export function computer(g: Group) {
   oval(g, new T.MeshBasicMaterial({ color: 0x94ff65 }), 0.075, 0.075, 0.047, 0.089, -1.353, 1.54)
   panel(g, 0x79756e, 2.62, 2.62, 0.06, 0.25, 0, 0.18, -1.52)
   panel(g, putty, 2.53, 2.53, 0.08, 0.23, 0, 0.18, -1.55)
-  for (let i = 0; i < 9; i++) box(g, 0x655f54, 1.8, 0.065, 0.026, 0.012, 0, 0.94 - i * 0.164, -1.599)
+  const rearVent = slots(0x655f54, 1.8, 0.065, 0.026, 0.012)
+  for (let i = 0; i < 9; i++) rearVent(0, 0.94 - i * 0.164, -1.599)
   keyboard(g)
   return animate
 }

@@ -125,14 +125,15 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       // A taller gallery must finish at its natural top without a last-frame jump.
       const cropTop = Math.min(centerInset, (pageHeight - frameHeight) / 2) * (1 - ease(0.72, 0.99, p))
       const cropBottom = pageHeight - frameHeight - cropTop
-      // On desktop the scroll position can reach the next frame before the camera does.
-      const y = Math.max(0, (height - frameHeight * fit) / 2) - (start + travel - scrollTop) - cropTop * fit
+      // Follow the sticky cover, including any native scroll past its edges.
+      const offset = gsap.utils.clamp(0, travel, scrollTop - start)
+      const y = Math.max(0, (height - frameHeight * fit) / 2) - (travel - offset) - cropTop * fit
       const radius = (1 - ease(0.71, 0.97, p)) * width * 0.06
       const previewScale = Math.min(1, frameHeight / Math.max(1, firstRow))
       gallery.style.transform = `scale(${previewScale + (1 - previewScale) * ease(0.72, 0.97, p)})`
       portal.style.transform = `translate3d(0,${y}px,0) scale(${fit})`
       portal.style.clipPath = `inset(${cropTop}px 0 ${cropBottom}px 0 round ${radius}px)`
-      portal.style.opacity = String(ease(0.42, 0.55, p))
+      portal.style.opacity = String(ease(0.42, 0.61, p))
       cards.forEach((card, i) =>
         card.style.setProperty('--enter', String(1 - ease(0.42 + 0.05 * (i % 2), 0.96, p))),
       )
@@ -183,21 +184,28 @@ export function useProjectTransition(page: RefObject<HTMLElement | null>, motion
       const progress = scrollProgress()
       if (!singleStep || root.inert) {
         if (progress === camera.progress && !flight?.isActive()) return
-        // Smooth wheel ticks on long pages without delaying links, overscroll or
-        // the point where the gallery rejoins the normal document flow.
-        const dt = now - lastFrame
+        // Keep large wheel steps from skipping the entire CRT crossfade.
+        // Limit camera speed, never the browser's native scroll position.
+        const elapsed = now - lastFrame
+        const dt = elapsed > 0 && elapsed < 50 ? elapsed : 1000 / 60
         lastFrame = now
         const distance = progress - camera.progress
-        if (root.inert || !progress || progress === 1 || Math.abs(distance) > 0.4) {
+        // Let direct jumps to the ends and links below the cover land immediately.
+        const atEdge = progress === 0 || progress === 1
+        const outside = Math.abs(scrollTop - start - progress * travel)
+        if (root.inert || (atEdge && (Math.abs(distance) > 0.6 || outside > height / 4))) {
           sync(progress)
           return
         }
-        const remaining = distance * Math.exp(-(dt > 0 && dt < 50 ? dt : 16) / 48)
-        const bound = Math.min(0.12, progress / 2, (1 - progress) / 2)
-        const lag = gsap.utils.clamp(-bound, bound, remaining)
-        if (Math.abs(lag) * travel < 0.5) sync(progress)
+        const delta = distance * (1 - Math.exp(-dt / 36))
+        const step = gsap.utils.clamp(-dt / 520, dt / 520, delta)
+        // At the end the gallery is already full size. Release its links
+        // immediately instead of waiting out an invisible easing tail.
+        const next = camera.progress + step
+        const settled = (progress === 1 && next >= 0.97) || (progress === 0 && next <= 0.01)
+        if (settled || Math.abs(progress - next) * travel < 0.5) sync(progress)
         else {
-          sync(progress - lag)
+          sync(next)
           queueScroll()
         }
         return

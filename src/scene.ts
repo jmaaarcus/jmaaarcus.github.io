@@ -50,10 +50,6 @@ export function mountScene(
   const rim = new T.DirectionalLight(0xffffff, 2.12)
   rim.position.set(2, 3, -4)
   scene.add(sky, sun, rim)
-  if (tile && pose.stage === 'intro') {
-    // Warm the shaders before the first visible frame, even for offscreen tiles.
-    void renderer.compileAsync(scene, camera).catch(() => {})
-  }
 
   let visible = false,
     disposed = false,
@@ -101,12 +97,12 @@ export function mountScene(
     if (withFolder || pose.detail?.canvas === canvas) return true
     return isHero ? pose.stage !== 'projects' : pose.stage !== 'intro'
   }
-  function render(now: number) {
-    frame = 0
-    if (disposed || !visible || document.hidden || !onStage()) return
+  function render(now: number, warmup = false) {
+    if (!warmup) frame = 0
+    if (disposed || document.hidden || (!warmup && (!visible || !onStage()))) return
     // Coasting needs fewer redraws than active pointer manipulation.
     const active = dragging || now < holdingUntil || now - pose.lastScroll < 90
-    if (motion && now - lastTime < (active ? 15 : 31)) {
+    if (lastTime && motion && now - lastTime < (active ? 15 : 31)) {
       invalidate()
       return
     }
@@ -147,7 +143,7 @@ export function mountScene(
       pivot.rotation.z *= free
       pivot.position.y *= free
       pivot.scale.setScalar(1 - free * Math.min(0.22, angle * 0.2 + Math.abs(pitch) * 0.24))
-      update?.(motion ? t : 0, heart, mx * free, my * free)
+      update?.(motion && free ? t : 0, heart, mx * free, my * free)
     } else {
       const detail = pose.detail?.canvas === canvas ? pose.detail : undefined
       const progress = detail?.progress ?? 0
@@ -175,7 +171,9 @@ export function mountScene(
       lastShadow = now
     }
     renderer.render(scene, camera)
-    if (motion) invalidate()
+    // Once the CRT faces the viewer, only its CSS transform is changing.
+    // setStage wakes it again when the scroll reverses.
+    if (motion && !(isHero && pose.stage === 'inside')) invalidate()
   }
   function move(event: PointerEvent) {
     if (dragging) {
@@ -243,8 +241,16 @@ export function mountScene(
     visible = entry.isIntersecting
     if (visible) invalidate()
   })
-  view.observe(canvas)
   resize()
+  if (pose.stage === 'intro') {
+    // Let the GPU compile shaders without blocking the first scroll. Warm
+    // each tile's textures and shadows once while the cover still hides it.
+    void renderer.compileAsync(scene, camera).catch(() => {}).then(() => {
+      if (disposed) return
+      view.observe(canvas)
+      if (tile && pose.stage === 'intro') render(performance.now(), true)
+    })
+  } else view.observe(canvas)
   return {
     play(value: boolean) {
       motion = value

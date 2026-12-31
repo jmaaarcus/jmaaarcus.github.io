@@ -31,36 +31,46 @@ function Sculpture({
   useEffect(() => {
     const el = canvas.current!
     let closed = false
-    let warmup = 0
-    const mount = () => {
-      import('./scene')
-        .then(({ mountScene }) => {
-          if (closed) return
-          instance.current = mountScene(el, model, animated.current, pose)
-          el.classList.add('ready')
-        })
-        .catch(() => {
-          if (!closed) setFailed(true)
-        })
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        observer.disconnect()
-        // Prepare the tiles over separate frames while the monitor is still
-        // on screen. Direct visits to the gallery should display immediately.
+    let warmup = 0, idle = 0
+    const mount = async () => {
+      try {
+        const { mountScene } = await import('./scene')
+        if (closed) return
+        // Stagger setup after the shared chunk loads, even on a slow connection.
         if (model !== 'computer' && pose.stage === 'intro') {
           const index = projects.findIndex(project => project.artwork === model)
-          warmup = window.setTimeout(mount, 90 * (1 + index))
-        } else mount()
-      },
-      { rootMargin: model === 'computer' ? '160px' : '90% 0px' },
-    )
-    observer.observe(el)
+          await new Promise<void>(resolve => {
+            warmup = window.setTimeout(() => {
+              if (window.requestIdleCallback && pose.stage === 'intro')
+                idle = window.requestIdleCallback(() => resolve(), { timeout: 60 })
+              else resolve()
+            }, 70 * (1 + index))
+          })
+        }
+        if (closed) return
+        instance.current = mountScene(el, model, animated.current, pose)
+        el.classList.add('ready')
+      } catch {
+        if (!closed) setFailed(true)
+      }
+    }
+    // Every tile comes into the CRT at once, even those below the viewport.
+    // Other visits (including reduced motion) can still lazy-load as usual.
+    let observer: IntersectionObserver | undefined
+    if (pose.stage === 'intro') void mount()
+    else {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+        observer?.disconnect()
+        void mount()
+      }, { rootMargin: model === 'computer' ? '160px' : '90% 0px' })
+      observer.observe(el)
+    }
     return () => {
       closed = true
       window.clearTimeout(warmup)
-      observer.disconnect()
+      if (idle) window.cancelIdleCallback(idle)
+      observer?.disconnect()
       instance.current?.dispose()
       instance.current = null
     }
