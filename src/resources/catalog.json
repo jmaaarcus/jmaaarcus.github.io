@@ -4,7 +4,7 @@
     "pages" : 1,
     "questions" : 8,
     "slug" : "bai-tap-day-truy-hoi",
-    "title" : "Bài tập dãy truy hồi",
+    "title" : "bài tập dãy truy hồi",
     "version" : "7ca62ac7b8b2c1ac"
   },
   {
@@ -12,7 +12,7 @@
     "pages" : 1,
     "questions" : 6,
     "slug" : "bai-tap-nguyen-li-bu-tru",
-    "title" : "Bài tập nguyên lí bù trừ",
+    "title" : "bài tập nguyên lí bù trừ",
     "version" : "21dfbaa168d35e96"
   },
   {
@@ -20,7 +20,7 @@
     "pages" : 9,
     "questions" : 50,
     "slug" : "hinh-part-1",
-    "title" : "Hình part 1",
+    "title" : "hình part 1",
     "version" : "8cbca5d379fbcf17"
   },
   {
@@ -28,7 +28,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-0",
-    "title" : "Mini test số 0",
+    "title" : "mini test số 0",
     "version" : "65f64d0162439f7e"
   },
   {
@@ -36,7 +36,7 @@
     "pages" : 1,
     "questions" : 6,
     "slug" : "mini-test-so-1",
-    "title" : "Mini test số 1",
+    "title" : "mini test số 1",
     "version" : "6697249cf983b679"
   },
   {
@@ -44,7 +44,7 @@
     "pages" : 2,
     "questions" : 5,
     "slug" : "mini-test-so-10",
-    "title" : "Mini test số 10",
+    "title" : "mini test số 10",
     "version" : "394830afbec52521"
   },
   {
@@ -52,7 +52,7 @@
     "pages" : 2,
     "questions" : 5,
     "slug" : "mini-test-so-11",
-    "title" : "Mini test số 11",
+    "title" : "mini test số 11",
     "version" : "9488e3728fa8661e"
   },
   {
@@ -60,7 +60,7 @@
     "pages" : 2,
     "questions" : 5,
     "slug" : "mini-test-so-12",
-    "title" : "Mini test số 12",
+    "title" : "mini test số 12",
     "version" : "ff91928875eb76fc"
   },
   {
@@ -68,7 +68,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-13",
-    "title" : "Mini test số 13",
+    "title" : "mini test số 13",
     "version" : "14d70d5f088c0497"
   },
   {
@@ -76,7 +76,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-14",
-    "title" : "Mini test số 14",
+    "title" : "mini test số 14",
     "version" : "df41d66bca9bcf32"
   },
   {
@@ -84,7 +84,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-15",
-    "title" : "Mini test số 15",
+    "title" : "mini test số 15",
     "version" : "e01121617b8e598b"
   },
   {
@@ -92,7 +92,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-16",
-    "title" : "Mini test số 16",
+    "title" : "mini test số 16",
     "version" : "cefbbb1af6318a56"
   },
   {
@@ -100,7 +100,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-17",
-    "title" : "Mini test số 17",
+    "title" : "mini test số 17",
     "version" : "a843f4a8d9a302ab"
   },
   {
@@ -108,7 +108,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-18",
-    "title" : "Mini test số 18",
+    "title" : "mini test số 18",
     "version" : "675892afd31487af"
   },
   {
@@ -116,7 +116,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-2",
-    "title" : "Mini test số 2",
+    "title" : "mini test số 2",
     "version" : "0d0e77064cbffe18"
   },
   {
@@ -124,7 +124,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-3",
-    "title" : "Mini test số 3",
+    "title" : "mini test số 3",
     "version" : "ef2a1a0f4b26749c"
   },
   {
@@ -132,7 +132,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-4",
-    "title" : "Mini test số 4",
+    "title" : "mini test số 4",
     "version" : "5e893352db7b5570"
   },
   {
@@ -140,7 +140,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-5",
-    "title" : "Mini test số 5",
+    "title" : "mini test số 5",
     "version" : "e0812131734db080"
   },
   {
@@ -148,7 +148,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-6",
-    "title" : "Mini test số 6",
+    "title" : "mini test số 6",
     "version" : "ce3833c1b9741d3e"
   },
   {
@@ -156,7 +156,7 @@
     "pages" : 2,
     "questions" : 5,
     "slug" : "mini-test-so-7",
-    "title" : "Mini test số 7",
+    "title" : "mini test số 7",
     "version" : "ebdd7c8f66a1d6e6"
   },
   {
@@ -164,7 +164,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-8",
-    "title" : "Mini test số 8",
+    "title" : "mini test số 8",
     "version" : "eb542de4986e5330"
   },
   {
@@ -172,7 +172,7 @@
     "pages" : 1,
     "questions" : 5,
     "slug" : "mini-test-so-9",
-    "title" : "Mini test số 9",
+    "title" : "mini test số 9",
     "version" : "7b0e70fd6d9ecd08"
   }
 ]

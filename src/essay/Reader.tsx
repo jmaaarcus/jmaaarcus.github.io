@@ -152,7 +152,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
           </button>
           <a
             href={writing.pdf}
-            download={'Anh-Quoc-' + writing.slug + '.pdf'}
+            download={writing.section === 'resource' ? writing.title + '.pdf' : 'Anh-Quoc-' + writing.slug + '.pdf'}
             aria-label="Download PDF"
             title="Download PDF"
           >
