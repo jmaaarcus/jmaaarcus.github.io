@@ -8,6 +8,7 @@ import { BASE_PATH, ROUTES } from './sites/lilypad/site.config'
 const productPages = new Set([
   '/koala',
   '/elan',
+  '/yeet',
   ...ROUTES.map(({ path }) => BASE_PATH.slice(0, -1) + (path === '/' ? '' : path)),
 ])
 const essayPath = 'docs/essay.pdf'
@@ -38,7 +39,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rolldownOptions: {
-      input: ['index.html', 'koala/index.html', 'elan/index.html'],
+      input: ['index.html', 'koala/index.html', 'elan/index.html', 'yeet/index.html'],
       output: {
         assetFileNames: ({ names }) => {
           if (names.some((name) => name.endsWith('.pdf'))) return 'docs/[name][extname]'

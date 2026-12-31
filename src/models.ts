@@ -395,3 +395,30 @@ export function elan(root: Group) {
   part(pencil, new T.CylinderGeometry(0.181, 0.055, 0.4, 8), 0xf6c491, 0, -1.33, 0)
   part(pencil, new T.CylinderGeometry(0.065, 0.012, 0.16, 8), black, 0, -1.6, 0)
 }
+
+
+// A navy document with a raised fold and inset code brackets.
+export function yeet(root: Group) {
+  const page = group(root)
+  page.rotation.z = 0.14
+  function layer(points: number[][], color: number, depth: number, z: number, bevel: number) {
+    const shape = new T.Shape(points.map(([x, y]) => new T.Vector2(x, y)))
+    const geometry = new T.ExtrudeGeometry(shape, {
+      depth, bevelSegments: 5, bevelThickness: bevel, bevelSize: bevel,
+    })
+    part(page, geometry, color, 0, 0, z)
+  }
+  layer([[-1.32,-1.65],[1.32,-1.65],[1.32,.83],[.5,1.65],[-1.32,1.65]], 0x213d6c, .28, -.22, .12)
+  layer([[.48,1.63],[.48,.86],[1.25,.86]], 0xffb43b, .12, .18, .062)
+  for (const side of [-1, 1]) {
+    for (const half of [-1, 1]) {
+      const arm = box(page, ivory, .77, .22, .18, .088, side*.72, -.12+half*.215, .235)
+      arm.rotation.z = -side * half * Math.PI/4
+    }
+  }
+  box(page, 0xffb43b, .155, 1.28, .155, .072, 0, -.12, .23).rotation.z = -.27
+  for (const x of [-.83,-.43,-.03]) {
+    oval(page, ivory, .18, .18, .13, x, 1.18, .21)
+  }
+  box(page, 0x90bbee, 1.18, .122, .11, .053, -.36, -1.17, .21)
+}
