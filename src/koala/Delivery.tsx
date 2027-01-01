@@ -17,7 +17,7 @@ export function Copies() {
         <p className="lede">
           Somehow everyone needs your notes the night before the final. Start
           with one PDF, preview the hidden marks, then pair each copy with an
-          order number. The notes look the same. The Copy IDs don’t.
+          order number. The spectra look the same. Each copy has its own ID.
         </p>
         <p className="supporting">
           For a big drop, import up to 1,000 recipient codes from a CSV.
@@ -37,7 +37,7 @@ export function Copies() {
                 <FilePdf size="1.5em" weight="duotone" />
                 <span>Order #{order}</span>
               </div>
-              <strong>Calculus II</strong>
+              <strong>¹H NMR</strong>
               <span>Final exam review</span>
               <div className="perforation" />
               <div className="ticket-id"><span>Copy ID</span><code>…{id}</code></div>
@@ -69,8 +69,8 @@ function LinkDemo() {
   return (
     <div className="link-demo" data-access={access}>
       <div className="link-paper">
-        <p className="eyebrow"><LinkSimple size={21} weight="bold" aria-hidden /> Sample link</p>
-        <h3>Calculus II</h3>
+        <p className="eyebrow"><LinkSimple size={21} weight="bold" aria-hidden /> Illustrated link</p>
+        <h3>¹H NMR</h3>
         <p>Order #{orders[1].order} · Link {version}</p>
         <div role="status" className="link-status">
           <strong>

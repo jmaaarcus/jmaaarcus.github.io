@@ -1,0 +1,21 @@
+Illustrative essay with synthetic measurements
+
+The gap at an avoided crossing
+
+Two energy levels approach each other as we tune the detuning through zero. At resonance their separation reaches a minimum. Can we use that gap to measure the coupling?
+
+A two-level Hamiltonian
+
+Take the two bare energies to be +δ/2 and −δ/2. Let g be a real, constant off-diagonal coupling. Diagonalising this matrix gives an energy splitting of √(δ² + 4g²). The smallest gap is therefore 2|g|.
+
+Reading a synthetic spectrum
+
+In our example the minimum splitting is 0.84 meV. Under the two-level model, this places the magnitude of the coupling at 0.42 meV. The sign of g cannot be inferred from these energies alone.
+
+Following the eigenstates
+
+As the detuning changes sign, the lower branch exchanges its dominant bare state. At resonance the two components have equal weight. We can follow the eigenvectors to check where the exchange occurs.
+
+Limits of the fit
+
+How would finite linewidth change our estimate of the minimum gap? Compare the two peak widths with the separation before treating them as resolved.

@@ -2,22 +2,20 @@ import { useState } from 'react'
 import { ArrowCounterClockwise, CheckCircle, Fingerprint } from '@phosphor-icons/react'
 import { orders } from './samples'
 
-// Project a small surface onto the illustrated cover of the sample study guide.
-function point(x: number, y: number) {
-  const z = 56 * Math.exp(-0.058 * (x * x + y * y)) * Math.cos(y * 0.46)
-  return [164 + (x - y) * 12, 101 + (x + y) * 5 - z]
-}
-const surface = Array.from({ length: 144 }, (_, i) => {
-  const x = i % 12 - 6
-  const y = Math.floor(i / 12) - 6
-  const corners = [point(x, y), point(x + 1, y), point(x + 1, y + 1), point(x, y + 1)]
-  return <polygon key={i} points={corners.map(p => p.join(',')).join(' ')} />
+// Synthetic AB quartet. Stick heights follow the inner-to-outer ratio 13:3.
+const spectrum = [-13, -3, 3, 13].map(hz => {
+  const x = 164 - 10 * hz
+  const top = Math.abs(hz) === 3 ? 21 : 121
+  return <g key={hz}>
+    <path d={`M${x} 151V${top}`} strokeWidth="3"/>
+    <text x={x} y={top - 7} textAnchor="middle" fontSize={15} fill="currentColor" stroke="none">{hz}</text>
+  </g>
 })
 
 const cases = [
   {
     name: 'PDF',
-    intro: 'You charge $12. This listing says $4. On page seven, you spot the same “calclulus” typo you swore you fixed. Which copy did they use?',
+    intro: 'You recognize the quartet on a listing. Compare the Copy ID in the sample file with the three orders below.',
     matches: [orders[1]],
     result: `The file matches order #${orders[1].order}. Its Copy ID ends in ${orders[1].id}.`,
   },
@@ -25,13 +23,13 @@ const cases = [
     name: 'Screenshot',
     intro: 'All you’ve got is a screenshot from the listing. Koala can look for marks in a PNG or JPEG, even when the seller only shows one exercise.',
     matches: [orders[2]],
-    result: `The mark in this screenshot matches page 7 of the copy issued for order #${orders[2].order}.`,
+    result: `The mark in this screenshot matches page 1 of the copy issued for order #${orders[2].order}.`,
   },
   {
     name: 'Mixed PDF',
     intro: 'They stitched the exercises from one copy to the answers from another. Page-level marks let you follow both sets of pages back to their sources.',
     matches: [orders[0], orders[1]],
-    result: `Pages 1–8 match order #${orders[0].order}. Pages 9–12 came from order #${orders[1].order}.`,
+    result: `Page 1 matches order #${orders[0].order}. Page 2 came from order #${orders[1].order}.`,
   },
 ]
 
@@ -43,26 +41,26 @@ function SamplePDF({ example, traced }: { example: typeof cases[number]; traced:
       {mixed && <div className="second-paper"><span>Answer key</span></div>}
       <div className={image ? 'sample-paper sample-shot' : 'sample-paper'}>
         <div className="paper-heading">
-          <span>MATH 202</span><span>{image ? 'Page 7' : 'Spring 2026'}</span>
+          <span>CHEM 407</span><span>{image ? 'Page 1' : 'AB spin pair'}</span>
         </div>
         {image ? (
           <>
-            <strong>7. Integral calclulus</strong>
-            <span>Find the family of antiderivatives.</span>
-            <div className="formula">∫ (2x + 1) dx</div>
+            <strong>1. Spin coupling</strong>
+            <span>Infer J from the four line positions.</span>
+            <div className="formula">±13 Hz · ±3 Hz</div>
           </>
         ) : (
           <>
-            <strong>Calculus II</strong>
-            <span>{mixed ? 'Practice problems' : 'Final exam review'}</span>
+            <strong>¹H NMR</strong>
+            <span>{mixed ? 'Practice problems' : 'Second-order spectra'}</span>
             <svg viewBox="0 0 328 180" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" fill="var(--lilac)">
-              {surface}
+              <path d="M5 151H323"/>{spectrum}
             </svg>
           </>
         )}
         <div className="paper-heading">
           {traced ? example.matches.map(item => <code key={item.id}>…{item.id}</code>) :
-            <><span>Lecture notes</span><span>{image ? '07' : mixed ? '01 – 08' : '01 – 12'}</span></>}
+            <><span>Problem set</span><span>{image ? '01' : mixed ? '01' : '01 – 02'}</span></>}
         </div>
         {!image && <div className="sticker">$4</div>}
       </div>
@@ -77,8 +75,8 @@ export function TraceDemo() {
   return (
     <section id="trace" aria-labelledby="trace-title" className="wrap story trace-demo" data-traced={traced}>
       <div className="story-copy">
-        <p className="eyebrow"><Fingerprint size={23} weight="bold" aria-hidden /> Sample trace</p>
-        <h2 id="trace-title">Same typo.<br />Same page.</h2>
+        <p className="eyebrow"><Fingerprint size={23} weight="bold" aria-hidden /> Illustrated example</p>
+        <h2 id="trace-title">Who received<br />this copy?</h2>
         <p className="lede">{example.intro}</p>
       </div>
       <div className="trace-visual">
@@ -116,7 +114,7 @@ export function TraceDemo() {
         </button>
         <p className="result" role="status">
           {traced ? <><strong>{example.result}</strong> A match tells you which copy surfaced. The file may have changed hands.</> :
-            'Try any of the three samples. The orders are fictional, and you don’t need to upload a file.'}
+            'Try any of the three samples. These matches are worked examples with fictional orders. No scan runs on this page.'}
         </p>
       </div>
       <aside className="report-note">

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, Check, Paperclip } from '@phosphor-icons/react'
+import { ArrowDown } from '@phosphor-icons/react'
 import '@fontsource-variable/inter-tight'
 import { BackHome } from '../../sites/lilypad/src/components/BackHome'
 import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
-import { Research, AssistantExample } from './Examples'
+import { Screenshot, Tour, type Step } from '../Tour'
 import './elan.css'
 
 const feed = 'https://raw.githubusercontent.com/jmaaarcus/elan-releases/main/latest.json'
@@ -23,64 +23,41 @@ function Download() {
     return () => abort.abort()
   }, [])
   return link ? <a className="pill" href={link}>Download for Mac <ArrowDown weight="bold" size={18}/></a> :
-    <a className="pill" href="#research">Explore Élan <ArrowDown weight="bold" size={18}/></a>
+    <a className="pill" href="#tour">Explore Élan <ArrowDown weight="bold" size={18}/></a>
 }
 
-// A chord and a strictly convex curve, with the midpoint shown on both.
-function ConvexCurve() {
-  return <svg viewBox="0 0 310 120" className="curve" role="img" aria-label="The midpoint of a chord lies above the graph of a strictly convex function.">
-    <path d="M34 30 Q155 180 276 30 Z" fill="#dce9fb"/>
-    <g fill="none" strokeWidth="2.5" strokeLinecap="round">
-      <path d="M34 30H276" stroke="#c28a1a"/>
-      <path d="M155 30V105" stroke="#77859b" strokeDasharray="3 5" strokeWidth="1.4"/>
-      <path d="M23 15.74 Q155 194.26 287 15.74" stroke="#3466bb"/>
-    </g>
-    <g fill="#24395e">
-      <circle cx="34" cy="30" r="4"/><circle cx="276" cy="30" r="4"/>
-      <circle cx="155" cy="105" r="4"/><circle cx="155" cy="30" r="4" fill="#c28a1a"/>
-    </g>
-    <g fontSize="18" fontStyle="italic" fill="#293647">
-      <text x="9" y="46">x</text><text x="293" y="46">y</text>
-      <text x="155" y="19" textAnchor="middle">chord</text>
-      <text x="233" y="98">f</text>
-    </g>
-  </svg>
-}
-
-const citations = {
-  'APA 6': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge, England: Cambridge University Press.</>],
-  'APA 7': ['(Boyd & Vandenberghe, 2004)', <>Boyd, S., &amp; Vandenberghe, L. (2004). <i>Convex optimization.</i> Cambridge University Press.</>],
-  'MLA 9': ['(Boyd and Vandenberghe 67)', <>Boyd, Stephen, and Lieven Vandenberghe. <i>Convex Optimization.</i> Cambridge UP, 2004.</>],
-  IEEE: ['[1]', <>[1] S. Boyd and L. Vandenberghe, <i>Convex Optimization</i>. Cambridge, UK: Cambridge University Press, 2004.</>],
-}
-type Style = keyof typeof citations
-function Sample() {
-  const [style, choose] = useState<Style>('APA 7')
-  const [cite, ref] = citations[style]
-  return <div className="example">
-    <div className="essay-paper">
-      <Paperclip size={47} className="clip" weight="regular" aria-hidden/>
-      <div className="folio"><span>Convex analysis</span><span>07</span></div>
-      <h2>A unique minimum?</h2>
-      <ConvexCurve/>
-      <div aria-live="polite" aria-atomic>
-        <p>For a strictly convex function, the graph lies below the chord between any two distinct points, except at the endpoints <mark>{cite}</mark>.</p>
-        <h3>{style === 'MLA 9' ? 'Works Cited' : 'References'}</h3>
-        <div className="book">{ref}</div>
-      </div>
-    </div>
-    <div className="choose-style" aria-label="Preview a citation style" role="group">
-      {(Object.keys(citations) as Style[]).map(s => <button key={s} aria-pressed={style===s} onClick={()=>choose(s)}>
-        {style===s && <Check size={14} weight="bold" aria-hidden/>}{s}</button>)}
-    </div>
-  </div>
-}
+const steps: Step[] = [
+  {
+    label: 'Outline', image: 'outline',
+    alt: 'Élan shows the headings of a physics essay alongside the written draft.',
+    body: 'The essay starts with a measured gap. The next section derives the splitting, then a worked example connects the equation to a synthetic spectrum.',
+    tip: 'Use Outline to jump straight to the assumptions or move a section. Keep the question you want to answer in the writing plan.',
+  },
+  {
+    label: 'Citations', image: 'citations',
+    alt: 'The Citations panel with two fictional sources about energy splitting and finite linewidth.',
+    body: 'Keep references beside the paragraph they support. Search your project by title or author and distinguish a note on the model from one on the measurement.',
+    tip: 'Import the example BibTeX file below to try the workflow. Its two entries are fictional and intended for practice only.',
+  },
+  {
+    label: 'Review', image: 'review',
+    alt: 'Élan Review flags two unused references in the example project.',
+    body: 'Both papers are in the project, but neither appears in the text. Review lists them separately, so you can decide whether to cite them or leave them out.',
+    tip: 'Check the original passage before citing it. A matching title alone cannot establish the assumptions behind the equation.',
+  },
+  {
+    label: 'Ask Élan', image: 'assistant',
+    alt: 'An unsent question in Ask Élan about whether a measured energy gap determines the sign of the coupling.',
+    body: 'Ask a narrow question. Can the gap tell us the sign of the coupling? The draft contains the square of g, so the same gap is compatible with either sign.',
+    tip: 'Attach the relevant section, then preview the request. You can check the context and maximum credit cost before sending.',
+  },
+]
 
 function Elan() {
   return <>
     <main>
       <div className="sky">
-        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#research">Research</a><a className="navlink" href="#assistant">Assistant</a></nav></header>
+        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#tour">Tour</a><a className="navlink" href="#research">Writing workflow</a></nav></header>
         <section className="wrap introduction">
           <div className="product-copy">
             <div className="edition">Essay writing for Mac</div>
@@ -89,11 +66,29 @@ function Elan() {
             <p className="lede">Select a sentence in your essay, look for the research behind it, and cite the paper while the thought is still fresh.</p>
             <div className="hero-actions"><Download/></div>
           </div>
-          <Sample/>
+          <Screenshot app="elan" step={steps[1]} hero/>
         </section>
       </div>
-      <Research/>
-      <AssistantExample/>
+      <Tour app="elan" title="What does the gap tell us?" subject="Quantum physics · Avoided crossings" steps={steps}
+        intro="Two energy levels approach, then separate. In a synthetic spectrum their closest spacing is 0.84 meV. Follow the argument from the model to a claim about the coupling.">
+        <span>Practice files with synthetic measurements and fictional references.</span>
+        <a href="/tours/elan/avoided-crossings.txt" download>Draft · TXT</a>
+        <a href="/tours/elan/avoided-crossings.bib" download>Sources · BibTeX</a>
+      </Tour>
+      <section id="research" className="wrap evidence">
+        <div><p className="eyebrow">From a claim to a citation</p>
+          <h2>Which paper supports this sentence?</h2>
+          <p className="lede">“The minimum gap is twice the magnitude of the coupling.” That sentence needs a model. The number you measured needs a different kind of evidence.</p>
+        </div>
+        <div className="evidence-steps">
+          <h3>Start with the equation</h3>
+          <p>Select the explanation of the two-level Hamiltonian. Look for a derivation that assumes constant coupling, then pin the passage and its page for later.</p>
+          <h3>Keep the measurement separate</h3>
+          <p>Bring the spectrum into the discussion alongside the derivation. For this example, halving the minimum gap gives |g| = 0.42 meV. Keep the caveat about overlapping peaks beside the estimate.</p>
+          <h3>Read the final version</h3>
+          <p>Insert citations where the claims appear, choose a reference style, and check the bibliography. Export a Word document for edits or use Print to save a PDF.</p>
+        </div>
+      </section>
     </main>
     <SiteFooter/>
   </>

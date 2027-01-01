@@ -3,94 +3,15 @@
 
 .sky { background: var(--sky); overflow: clip; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:flex-start; }
 .edition { margin-block-end:1.3rem; font-size:.94rem; font-weight:500; }
-.introduction { display: grid; grid-template-columns: 43% 57%; flex:1; align-items: center; padding-block: min(3dvh, 2.5rem) min(5dvh, 4.5rem); }
-.example { width: min(84%, 26.5rem); margin-inline: auto; }
-.essay-paper {
-  position: relative; isolation: isolate; padding: 7% 10% 8%;
-  font: clamp(1rem, 1.32vw, 1.18rem)/1.45 Georgia, serif;
-  color: #25281e; background: #fffef7; border-radius: 4px;
-  box-shadow: 0 12px 30px #2e46612b, 0 2px 4px #28394624;
-}
-.essay-paper::before,.essay-paper::after {
-  content:''; position:absolute; inset:0; z-index:-2; border-radius:inherit;
-  transform:rotate(-6deg); background:#ede8d9; box-shadow:0 4px 17px #2c3d5624;
-}
-.essay-paper::after { transform:none; background:#fffef7; z-index:-1; }
-.clip { position:absolute; top:-16px; right:17%; color:#3466bb; transform:rotate(-37deg); }
-.folio { display:flex; justify-content:space-between; font-size:0.72em; font-style:italic; border-bottom:1px solid #a1a494; padding-bottom:.32em; }
-.essay-paper h2 { text-align:center; font-size:1.6em; letter-spacing:-.034em; margin-top:.55em; }
-.curve { width:85%; margin:.45em auto .8em; }
-.essay-paper h3 { font-size:1em; font-weight:bold; margin-block:1em .2em; }
-.essay-paper mark { background:#ffdd5f; padding-inline:.1em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-.book { font-size:.84em; min-height:5.8em; padding-left:1em; text-indent:-1em; }
-.choose-style { display:flex; justify-content:center; gap:.25rem; margin:2.2rem auto .5rem; }
-.choose-style button { display:inline-flex; align-items:center; justify-content:center; gap:.27em; border-radius:3rem; padding:.65em .95em; font-size:.875rem; font-weight:500; }
-.choose-style button:hover { background:#fff7; }
-.choose-style button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
-.chapter { padding-block:var(--section-space); border-bottom:1px solid #19191240; scroll-margin:0; }
-.chapter { display:grid; grid-template-columns: 42fr 54fr; gap:var(--section-gap); align-items:center; }
-.reverse { grid-template-columns: 54fr 42fr; }
-.reverse .study { order:-1; }
-.small-heading { display:flex; align-items:center; gap:.55em; font-size:1.02rem; font-weight:500; margin-bottom:1.45rem; }
-.small-heading svg { width:1.32em; height:1.32em; }
-.chapter h2 { font-size:var(--section-size); letter-spacing:-.04em; font-weight:var(--headline-weight); line-height:1.07; text-wrap:balance; }
-.chapter .lede { margin-top:1.15rem; max-width:59ch; }
-.passages { margin-top:2rem; border-top:1px solid #19191240; }
-.passages button { display:flex; width:100%; align-items:center; justify-content:space-between; text-align:left; gap:1rem; padding:1em 0; border-bottom:1px solid #19191240; }
-.passages span { font:1.12em Georgia,serif; }
-.passages button[aria-pressed=true] span { background: var(--yellow); }
-.passages button svg { transition:transform .2s; }
-.passages button:hover svg { transform:translateX(4px); }
-.study { display:grid; align-content:center; justify-items:center; padding:clamp(1.4rem,4vw,4rem) 7%; grid-template-columns:minmax(0,1fr); border-radius:var(--card-radius); }
-.mint { background:var(--mint); }
-/* Both examples size one grid track. Keep the invisible example out of focus and hit testing. */
-.mint .slip { grid-area:1 / 1; display:flex; flex-direction:column; }
-.mint .slip[aria-hidden=true] { visibility:hidden; pointer-events:none; }
-.mint .source-note { flex:1; grid-template-rows:auto auto 1fr auto; }
-.mint .black-button { align-self:end; }
-.lilac { background:var(--lilac); }
-.slip { width:min(100%,24rem); background:#fffef8; padding:clamp(1.25rem,2.5vw,2rem); border-radius:1.15rem; box-shadow:0 9px 30px #2733381f; line-height:1.5; }
-.kicker { color:#5a5a56; font:500 .86rem var(--body); }
-.slip h3 { text-wrap:balance; max-inline-size:19ch; margin:.65em 0 .34em; line-height:1.1; font-size:1.55rem; font-weight:500; letter-spacing:-.03em; }
-.slip p { font-size:.97rem; }
-.source-note { border-top:1px solid #19191240; padding-top:1.1rem; margin-top:1.2rem; display:grid; justify-items:start; }
-.source-note a { text-decoration:underline; text-decoration-color:#19191256; text-underline-offset:.2em; }
-.source-note a:hover { text-decoration-color:currentColor; }
-.source-note span { font-size:.87rem; color:#58584d; }
-.slip blockquote { margin:1em 0; padding-left:.85rem; border-left:3px solid var(--yellow); font:1.02rem/1.42 Georgia,serif; }
-.black-button { border-radius:2em; background:var(--ink); color:var(--paper); padding:.7em 1.15em; display:flex; gap:.5em; align-items:center; font-size:.9rem; }
-.black-button:hover { background:#404033; }
-.sample-chat { min-height:22rem; display:flex; flex-direction:column; align-items:flex-start; }
-.prompt { margin:1.25rem 0 1rem 10%; padding:.75rem 1rem; background:#ebe5fd; border-radius:1rem 1rem .15rem 1rem; align-self:flex-end; }
-.sample-chat blockquote { margin-top:0; font-size:.95rem; }
-.sample-chat p { flex:1; margin-bottom:1.3rem; }
-.chapter:last-child { border-bottom:0; }
-/* Scale the typeset sheet with the usable window height. Keep the
-   citation controls at their regular text size. */
-@media (width > 850px) {
-  .example { width: min(84%, 26.5rem, max(18rem, 52dvh)); container-type: inline-size; }
-  .essay-paper { font-size: 4.4cqw; }
-  .clip { width: 11cqw; height: auto; top: -3.8cqw; }
-  .choose-style { margin-block: min(4.6dvh, 2.2rem) 0; }
-  .choose-style button { white-space: nowrap; }
-}
-@media(max-width:850px) {
-  .chapter {grid-template-columns:1fr;}
-  .reverse .study { order:0; }
-  .sky .site-nav {gap:.85rem; font-size:.82rem;}
-  .sky .site-header {gap:1rem;}
-  .introduction {justify-items:center;}
-}
-@media(max-width:520px) {
-  .sky .site-header {width:92%;}
-  .sky .site-nav {gap:.62rem; font-size:.75rem;}
-  .sky .site-header .back-home {font-size:.77rem;}
-  .chapter h2 {font-size:2.25rem;}
-}
-@media(max-width:850px) {
-  .introduction { grid-template-columns:1fr; gap:3.4rem; padding-block:2rem 3rem; }
-  .introduction .product-copy { max-width:28rem; }
-  .example { width:min(96%,25rem); }
-  .choose-style button { font-size:clamp(.72rem,3.4vw,.86rem); padding:.72em .65em; }
-  .essay-paper { padding-inline:8%; }
+.introduction { display: grid; grid-template-columns:38fr 57fr; gap:5%; flex:1; align-content:center; align-items:center; padding-block: min(3dvh, 2.5rem) min(5dvh, 4.5rem); }
+.product-copy .lede { min-height:0; }
+.evidence { display:grid; grid-template-columns:39fr 54fr; gap:7%; padding-block:var(--section-space); }
+.evidence h2 { font-size:var(--section-size); font-weight:var(--headline-weight); letter-spacing:-.04em; line-height:1.06; text-wrap:balance; }
+.evidence .lede { margin-top:1.4rem; }
+.evidence h3 { font-size:1.3rem; letter-spacing:-.025em; font-weight:500; }
+.evidence-steps p { margin-top:.5rem; font-size:var(--lede-size); line-height:1.53; text-wrap:pretty; }
+.evidence-steps p+h3 { padding-top:1.2rem; margin-top:1.35rem; border-top:1px solid #19191240; }
+@media(max-width:900px){
+  .introduction,.evidence { grid-template-columns:1fr; gap:2.5rem; max-width:40rem; }
+  .introduction { padding-block:2.5rem 3.25rem; }
 }
