@@ -21,15 +21,15 @@
     "questions" : 50,
     "slug" : "hinh-part-1",
     "title" : "hình part 1",
-    "version" : "8cbca5d379fbcf17"
+    "version" : "deae7529fb4e7036"
   },
   {
     "group" : "Geometry",
-    "pages" : 14,
-    "questions" : 50,
+    "pages" : 1,
+    "questions" : 1,
     "slug" : "hinh-part-2",
     "title" : "hình part 2",
-    "version" : "6d051681d16ca5b5"
+    "version" : "e3f9564139bf950b"
   },
   {
     "group" : "Mini tests",
