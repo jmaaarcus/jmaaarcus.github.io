@@ -16,6 +16,54 @@
     "version" : "21dfbaa168d35e96"
   },
   {
+    "group" : "Theory",
+    "pages" : 2,
+    "questions" : 0,
+    "slug" : "bo-de-so-hinh-binh-hanh-tren-luoi-diem",
+    "title" : "bổ đề số hình bình hành trên lưới điểm",
+    "version" : "3fc28e065895c05f"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 1,
+    "questions" : 0,
+    "slug" : "bo-de-the-tich-vat-tron-xoay",
+    "title" : "bổ đề thể tích vật tròn xoay",
+    "version" : "aaaca87790d472e3"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 1,
+    "questions" : 0,
+    "slug" : "bo-de-to-mau",
+    "title" : "bổ đề tô màu",
+    "version" : "1102eb3c01bf7930"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 2,
+    "questions" : 0,
+    "slug" : "cac-bat-dang-thuc-thuong-gap",
+    "title" : "các bất đẳng thức thường gặp",
+    "version" : "bc0f3d074f989037"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 1,
+    "questions" : 0,
+    "slug" : "chia-keo",
+    "title" : "chia kẹo",
+    "version" : "c746d839f28201cd"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 1,
+    "questions" : 0,
+    "slug" : "day-truy-hoi",
+    "title" : "dãy truy hồi",
+    "version" : "ffd24586491936f6"
+  },
+  {
     "group" : "Geometry",
     "pages" : 9,
     "questions" : 50,
@@ -182,5 +230,13 @@
     "slug" : "mini-test-so-9",
     "title" : "mini test số 9",
     "version" : "7b0e70fd6d9ecd08"
+  },
+  {
+    "group" : "Theory",
+    "pages" : 1,
+    "questions" : 0,
+    "slug" : "nguyen-li-bu-tru",
+    "title" : "nguyên lí bù trừ",
+    "version" : "bbadcf1d6c34173f"
   }
 ]
