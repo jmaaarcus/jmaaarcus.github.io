@@ -7,7 +7,7 @@ import { SiteFooter } from '../../sites/lilypad/src/components/SiteFooter'
 import './yeet.css'
 
 const releases = 'https://github.com/jmaaarcus/yeet-releases/releases'
-const currentVersion = '0.1.3'
+const currentVersion = '0.1.4'
 const mac = (v: string, suffix: '.dmg' | '-mac.zip') => releases+'/download/v'+v+'/Yeet-'+v+suffix
 const windows = (v: string) => releases+'/download/v'+v+'/Yeet-'+v+'-windows-x64-setup.exe'
 function Download() {
@@ -143,7 +143,7 @@ function Yeet() {
         <h2>From a folder to a PDF.</h2>
         <ol>
           <li><h3>Install Yeet</h3><p>On Mac, drag Yeet to Applications. On Windows, run the x64 installer. Yeet checks for updates automatically.</p></li>
-          <li><h3>Set up LaTeX</h3><p>Install <a href="https://www.tug.org/mactex/">MacTeX <ArrowUpRight/></a> on Mac or <a href="https://tug.org/texlive/windows.html">TeX Live <ArrowUpRight/></a> with latexmk on Windows. Restart Yeet after installation.</p></li>
+          <li><h3>Set up LaTeX</h3><p>Install <a href="https://www.tug.org/mactex/">MacTeX <ArrowUpRight/></a> on Mac or <a href="https://tug.org/texlive/windows.html">TeX Live <ArrowUpRight/></a> with latexmk on Windows. Open Settings in Yeet to select your distribution and see which tools are available.</p></li>
           <li><h3>Open your project</h3><p>Choose Open Folder or start from a template with New Project. Use Outline to jump to a section and press <kbd>⌘ Return</kbd> on Mac or <kbd>Ctrl Enter</kbd> on Windows to compile.</p></li>
         </ol>
       </section>
