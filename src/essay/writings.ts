@@ -21,7 +21,7 @@ type Writing = Reading & {
 }
 
 const palettes: Record<string, string> = {
-  Geometry: '#badaff', Combinatorics: '#ace7ba', 'Mini tests': '#ffdf78', Probability: '#c5b1ff',
+  Geometry: '#badaff', Combinatorics: '#ace7ba', 'Mini tests': '#ffdf78', Probability: '#c5b1ff', Theory: '#ffc8ad',
 }
 const priority = ['Geometry', 'Combinatorics', 'Probability']
 const order = (group: string) => priority.includes(group) ? priority.indexOf(group) : priority.length
