@@ -82,13 +82,8 @@ function Sculpture({
     }
   }, [model, pose, failed])
   const hero = model === 'computer'
-  if (failed && hero) return null
-  if (failed)
-    return (
-      <div className={'fallback ' + model}>
-        <img src="/icon.svg" alt="" />
-      </div>
-    )
+  // The first-pose image remains visible if WebGL is unavailable.
+  if (failed) return null
   return (
     <canvas
       ref={canvas}
@@ -223,11 +218,10 @@ function App() {
                     >
                       <Artwork>
                         {p.artwork ? (
-                          <Sculpture
-                            model={p.artwork}
-                            motion={moving}
-                            pose={pose}
-                          />
+                          <>
+                            <Sculpture model={p.artwork} motion={moving} pose={pose} />
+                            <img className="first-pose" src={`/tiles/${p.artwork}.webp`} alt="" fetchPriority="low" />
+                          </>
                         ) : (
                           <span className="letter">{p.title[0]}</span>
                         )}

@@ -86,6 +86,20 @@
   .resource-filters { gap: .15rem; }
 }
 @media (max-width: 560px) {
+  .resource-filters {
+    width: 100%;
+    justify-content: center;
+    gap: .3rem .1rem;
+  }
+  .resource-filters button {
+    flex: 0 0 calc((100% - .2rem) / 3);
+    font-size: clamp(.78rem, 3.55vw, .94rem);
+    min-height: 2.6rem;
+    padding: .85em .1em;
+  }
+  .practice-set { padding-inline: .95rem; }
+  .practice-set h3 { font-size: 1.12rem; }
+  .practice-set p { font-size: .9rem; }
   .site-header .brand span { display: none; }
   .site-header .brand img { width: 2rem; }
   .site-header .site-nav { font-size: clamp(.69rem, 3.15vw, .9rem); }

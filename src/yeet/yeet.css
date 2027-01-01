@@ -12,8 +12,13 @@
   padding-block:min(3dvh,2.5rem) min(5dvh,4.5rem);
 }
 .edition { margin-bottom:1.3rem; font-size:.94rem; font-weight:500; }
-.requirements { font-size:.84rem; margin-top:1.25rem; }
-.lede kbd { font:inherit; white-space:nowrap; font-weight:500; }
+.requirements { font-size:.84rem; margin-top:1.25rem; text-wrap:balance; }
+.product-copy .hero-actions { gap: .65rem; }
+.product-copy .hero-actions .pill { padding-inline: 1.12em; gap: .6em; min-height: 44px; }
+@media(max-width:360px) {
+  .product-copy .hero-actions .pill { padding-inline:.85em; gap:.43em; }
+}
+.setup kbd { font:inherit; white-space:nowrap; font-weight:500; }
 .workspace { container-type:inline-size; min-width:0; max-width:42rem; width:100%; margin-inline:auto; }
 .editor-window {
   background:#fbfbfc; color:#1d2837; font-size:2.14cqi; overflow:hidden; border-radius:2.9cqi;
