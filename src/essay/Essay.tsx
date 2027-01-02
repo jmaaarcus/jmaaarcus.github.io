@@ -1,50 +1,12 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import type { MouseEvent } from 'react'
 import { BookOpen, DownloadSimple, Plant } from '@phosphor-icons/react'
-import { readingLink, readWriting, writings } from './writings'
+import { readingLink } from '../../sites/lilypad/src/reader/reading'
+import { writings } from './writings'
 import './essay.css'
 
 type LinkClick = MouseEvent<HTMLAnchorElement>
 const publicationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const languageNames = new Intl.DisplayNames(['en-US'], { type: 'language' })
-const regular = (event: LinkClick) =>
-  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-
-export function useReadingRoute() {
-  const [reading, setReading] = useState(() => readWriting(location.hash))
-  useEffect(() => {
-    const sync = () => setReading(readWriting(location.hash))
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
-
-  function open(event: LinkClick) {
-    if (!regular(event)) return
-    const hash = event.currentTarget.hash
-    event.preventDefault()
-    history.pushState({ fromWritingList: true }, '', hash)
-    setReading(readWriting(hash))
-  }
-
-  function close() {
-    if (history.state?.fromWritingList) history.back()
-    else {
-      const section = reading?.writing.section ?? 'writing'
-      history.replaceState(null, '', '#' + section)
-      setReading(null)
-      requestAnimationFrame(() => {
-        document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
-      })
-    }
-  }
-
-  function changePage(page: number) {
-    if (!reading) return
-    history.replaceState(history.state, '', readingLink(reading.writing, page))
-    setReading({ ...reading, page })
-  }
-
-  return { reading, open, close, changePage }
-}
 
 export function WritingList({ open }: { open: (event: LinkClick) => void }) {
   return (

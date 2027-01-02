@@ -1,18 +1,8 @@
+import type { Reading } from '../../sites/lilypad/src/reader/reading'
 import catalog from '../resources/catalog.json'
 import pdf from '../../docs/essay.pdf?url'
 import front from './page-7.jpg'
 import back from './page-32.jpg'
-
-export type Reading = {
-  section: 'writing' | 'resource'
-  slug: string
-  title: string
-  shortTitle: string
-  pages: number
-  language: string
-  pdf: string
-  color: string
-}
 
 type Writing = Reading & {
   date: string
@@ -55,14 +45,4 @@ export const writings: Writing[] = [
   },
 ]
 
-export function readingLink(writing: Reading, page = 1) {
-  return '#' + writing.section + '/' + writing.slug + (page > 1 ? '/' + page : '')
-}
-
-export function readWriting(hash: string) {
-  const match = /^#(writing|resource)\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(hash)
-  if (!match) return null
-  const list: Reading[] = match[1] === 'writing' ? writings : resources
-  const writing = list.find((item) => item.slug === match[2])
-  return writing ? { writing, page: Math.max(1, Math.min(writing.pages, Number(match[3]) || 1)) } : null
-}
+export const library: Reading[] = [...writings, ...resources]

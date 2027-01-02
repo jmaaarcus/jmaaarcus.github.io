@@ -1,5 +1,7 @@
+import { SampleActions } from '../../sites/lilypad/src/reader/SampleLibrary'
+import { disk } from '../../sites/lilypad/src/reader/samples'
 import { useState } from 'react'
-import { ArrowsLeftRight, ArrowUpRight } from '@phosphor-icons/react'
+import { ArrowsLeftRight } from '@phosphor-icons/react'
 import { Guide } from '../../sites/lilypad/src/components/ProductGuide'
 
 // The excerpts and line numbers come from main.tex in disk-spectrum.zip.
@@ -30,7 +32,7 @@ export function SourceMap() {
     title="Which line drew that?"
     intro="Try three locations from the sample project. Pick a region on the compiled page to see the line that puts it there."
     items={regions} selected={active} onSelect={select}
-    action={<a className="navlink" href="/tours/yeet/disk-spectrum.pdf" target="_blank" rel="noreferrer">Open the full PDF <ArrowUpRight weight="bold"/></a>}>
+    action={<SampleActions item={disk} download={false}>Read the full PDF</SampleActions>}>
     <div className="guide-sheet">
       <div className="guide-byline"><span>Disk spectrum</span><span>main.pdf · Page 1</span></div>
       <div className="source-page">

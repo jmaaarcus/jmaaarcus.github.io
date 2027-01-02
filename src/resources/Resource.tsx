@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react'
 import { BookOpen, CaretLeft, CaretRight, DiceFive, DownloadSimple, Exam, Graph, Triangle } from '@phosphor-icons/react'
-import { readingLink, resources } from '../essay/writings'
+import { readingLink } from '../../sites/lilypad/src/reader/reading'
+import { resources } from '../essay/writings'
 import './resource.css'
 
 const size = 6

@@ -1,3 +1,5 @@
+import { SampleActions } from '../../sites/lilypad/src/reader/SampleLibrary'
+import { handout } from '../../sites/lilypad/src/reader/samples'
 import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
 import { ProtectionGuide } from './ProtectionGuide'
 import { useState } from 'react'
@@ -97,7 +99,7 @@ export function Koala() {
         <Tour app="koala" subject="Chemistry · ¹H NMR spectroscopy" title="Four peaks. Three copies." steps={steps}
           intro="Prepare a problem set on a strongly coupled AB spin pair. Follow the same handout from the first preview to the point where a single page turns up elsewhere.">
           <span>Vietnamese interface · Synthetic spectrum and sample account</span>
-          <a href="/tours/koala/AB-spin-system.pdf" download>Problem set and key · PDF</a>
+          <SampleActions item={handout}>Read problem set and key</SampleActions>
         </Tour>
         <ProtectionGuide selected={level} onSelect={selectLevel}/>
         <Copies />

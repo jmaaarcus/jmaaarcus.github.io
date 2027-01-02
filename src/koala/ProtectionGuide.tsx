@@ -1,3 +1,5 @@
+import { SampleActions } from '../../sites/lilypad/src/reader/SampleLibrary'
+import { handout } from '../../sites/lilypad/src/reader/samples'
 import { useState } from 'react'
 import { ArrowDown, FileMagnifyingGlass } from '@phosphor-icons/react'
 import { Guide } from '../../sites/lilypad/src/components/ProductGuide'
@@ -18,7 +20,10 @@ export function ProtectionGuide({ selected, onSelect }: { selected: number; onSe
     title="What if only one page gets out?"
     intro="Compare the three options for the same two-page handout and three orders. Switch pages to see what a trace could identify."
     items={modes} selected={selected} onSelect={onSelect}
-    action={<a href="#pricing" className="navlink">Adjust the batch estimate <ArrowDown weight="bold"/></a>}>
+    action={<>
+      <SampleActions item={handout} page={page} download={false}>Read {page === 1 ? 'problem' : 'answer key'}</SampleActions>
+      <a href="#pricing" className="navlink">Adjust the batch estimate <ArrowDown weight="bold"/></a>
+    </>}>
     <figure className="guide-sheet mark-preview">
       <div className="guide-byline"><span>Order #{orders[1].order}</span><span>Page {page} of 2</span></div>
       <div className="mark-page">

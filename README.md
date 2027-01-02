@@ -30,6 +30,8 @@ On desktop, a small scroll zooms through the monitor to Projects and Writings. S
 
 The four product pages share the interactive example layout, the essay links and the list of other apps in [ProductGuide.tsx](sites/lilypad/src/components/ProductGuide.tsx). Keep the app-specific controls beside their respective pages. Use synthetic examples and preserve the links to the original worksheets and notebook.
 
+The seven example PDFs use the same [reader](sites/lilypad/src/reader/Reader.tsx) as Janzen–Connell. Register each file and its page count in [samples.ts](sites/lilypad/src/reader/samples.ts). Use `SampleLink` or `SampleActions` for a page link such as `/koala/#sample/ab-spin-system/2`. Set `mixedSizes` for notebooks with both portrait and landscape pages.
+
 Each page links to a short essay with a title page, a linked table of contents and two chapters. Edit the XeLaTeX sources in [examples](examples). Run `./examples/build.sh` from the project root to regenerate the four PDFs, first-chapter previews and Yeet source archive. This uses TeX Live, Poppler, zip and unzip. Yeet shares its diagram with `public/tours/yeet/disk-spectrum.zip`. Commit the generated files with their sources. The Pages builds use those files directly.
 
 ## Update Koala

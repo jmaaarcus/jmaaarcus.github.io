@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowUp, ArrowUpRight, GithubLogo, StarFour } from '@phosphor-icons/react'
 import '@fontsource-variable/inter-tight'
 import { profile, projects } from './portfolio'
-import { WritingList, useReadingRoute } from './essay/Essay'
+import { WritingList } from './essay/Essay'
+import { library } from './essay/writings'
+import { useReadingRoute } from '../sites/lilypad/src/reader/reading'
 import { Resource } from './resources/Resource'
-import { Reader } from './essay/Reader'
+import { Reader } from '../sites/lilypad/src/reader/Reader'
 import { Artwork, useProjectZoom } from './project'
 import { mountScene, type Model } from './scene'
 import { useProjectTransition, type ScrollPose } from './transition'
@@ -101,7 +103,7 @@ function Sculpture({
 }
 
 function App() {
-  const { reading, open, close, changePage } = useReadingRoute()
+  const { reading, open, close, changePage } = useReadingRoute(library)
   const away = !!reading
   const [motion, setMotion] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,

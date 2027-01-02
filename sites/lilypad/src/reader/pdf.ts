@@ -5,16 +5,21 @@ import type { Sheet } from './book'
 
 GlobalWorkerOptions.workerSrc = worker
 
-export function openPdf(url: string) {
+export function openPdf(url: string, mixedSizes = false) {
   const task = getDocument({ url, useWasm: false })
   const cache = new Map<string, Promise<Sheet>>()
   const running = new Set<RenderTask>()
   let closed = false
 
   const ready = task.promise.then(async (pdf) => {
-    const first = await pdf.getPage(1)
-    const size = first.getViewport({ scale: 1 })
-    return { count: pdf.numPages, aspect: size.width / size.height }
+    // The handwritten notebook alternates landscape and portrait spreads.
+    // Leave long, uniform papers lazy so opening only needs the first page.
+    const aspects = await Promise.all(Array.from({ length: mixedSizes ? pdf.numPages : 1 }, async (_, i) => {
+      const page = await pdf.getPage(i + 1)
+      const size = page.getViewport({ scale: 1 })
+      return size.width / size.height
+    }))
+    return { count: pdf.numPages, aspects }
   })
 
   async function render(number: number, pixels: number) {

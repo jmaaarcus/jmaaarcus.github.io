@@ -1,3 +1,6 @@
+import { SampleActions } from '../../sites/lilypad/src/reader/SampleLibrary'
+import { disk } from '../../sites/lilypad/src/reader/samples'
+import { SampleLibrary } from '../../sites/lilypad/src/reader/SampleLibrary'
 import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
 import { SourceMap } from './SourceMap'
 import { useEffect, useState } from 'react'
@@ -107,7 +110,7 @@ function Yeet() {
         intro="Follow a LaTeX project from the radial Bessel equation to its plot. In the last disk, two diameters and one circle divide the eigenfunction into eight regions.">
         <span>Try the example with pdfLaTeX and TikZ.</span>
         <a href="/tours/yeet/disk-spectrum.zip" download>Source files · ZIP</a>
-        <a href="/tours/yeet/disk-spectrum.pdf" target="_blank" rel="noreferrer">Compiled PDF</a>
+        <SampleActions item={disk}>Read compiled PDF</SampleActions>
       </Tour>
       <SourceMap/>
       <BuildGuide/>
@@ -125,5 +128,5 @@ function Yeet() {
   </>
 }
 const root = createRoot(document.getElementById('root')!)
-root.render(<Yeet/>)
+root.render(<SampleLibrary app="yeet"><Yeet/></SampleLibrary>)
 if(import.meta.hot) import.meta.hot.dispose(()=>root.unmount())

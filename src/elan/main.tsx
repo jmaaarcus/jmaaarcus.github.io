@@ -1,3 +1,4 @@
+import { SampleLibrary } from '../../sites/lilypad/src/reader/SampleLibrary'
 import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
 import { Argument } from './Argument'
 import { useEffect, useState } from 'react'
@@ -98,5 +99,5 @@ function Elan() {
   </>
 }
 const root = createRoot(document.getElementById('root')!)
-root.render(<Elan/>)
+root.render(<SampleLibrary app="elan"><Elan/></SampleLibrary>)
 if (import.meta.hot) import.meta.hot.dispose(() => root.unmount())

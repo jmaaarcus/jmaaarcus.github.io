@@ -7,21 +7,26 @@ export function pageRange(page: number, count: number, columns: number) {
   return { first, last: Math.min(first + columns - 1, count) }
 }
 
+export function bookColumns(width: number, height: number, count: number, touch: boolean) {
+  // A single sheet never needs a blank facing page. Zoom preserves page grouping.
+  return count === 1 || width < 640 || (touch && height < 460 && width <= 1024) ? 1 : 2
+}
+
 export function layoutBook(
   width: number,
   height: number,
   aspect: number,
   zoom: number,
   density: number,
-  touch: boolean,
+  columns: number,
 ) {
-  // A phone in landscape has a wide but short reading area. Zoom never changes the page grouping.
-  const columns = width < 640 || (touch && height < 460 && width <= 1024) ? 1 : 2
   const margin = width < 560 ? 12 : 24
   // Fit phones to the available width and allow vertical scrolling in landscape.
   // A spread fits both axes, including the extra height of the turning sheet.
   const available = width - 2 * margin
-  const fit = columns === 1 ? available : Math.min(available / 2, (height / 1.1) * aspect)
+  const fit = columns === 1 && width < 1024
+    ? available
+    : Math.min(available / columns, (height / 1.1) * aspect)
   const paper = Math.max(1, Math.floor(fit * zoom))
   const w = columns * paper + 2 * margin
   const h = zoom === 1 ? Math.ceil((paper / aspect) * 1.1) : Math.round(paper / aspect) + 2 * margin

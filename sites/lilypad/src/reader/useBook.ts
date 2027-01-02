@@ -1,17 +1,16 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { drawBook, layoutBook, pageRange, type Spread, type Layout } from './book'
+import { drawBook, layoutBook, pageRange, bookColumns, type Spread, type Layout } from './book'
 import type { Source } from './pdf'
-import type { Reading } from './writings'
+import type { Reading } from './reading'
 
 export function useBook(item: Reading, page: number, zoom: number, motion: boolean) {
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const shown = useRef<{ layout: Layout; spread: Spread } | null>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
-  const [doc, setDoc] = useState<{ source: Source; count: number; aspect: number }>()
+  const [doc, setDoc] = useState<{ source: Source; count: number; aspects: number[] }>()
   const [problem, setProblem] = useState(false)
-  const [busy, setBusy] = useState(true)
-  const [text, setText] = useState('')
+  const [painted, setPainted] = useState<{ layout: Layout; first: number; text: string }>()
   const [retry, setRetry] = useState(0)
 
   useEffect(() => {
@@ -20,7 +19,7 @@ export function useBook(item: Reading, page: number, zoom: number, motion: boole
     import('./pdf')
       .then(async ({ openPdf }) => {
         if (!active) return
-        source = openPdf(item.pdf)
+        source = openPdf(item.pdf, item.mixedSizes)
         const info = await source.ready
         if (active) setDoc({ source, ...info })
       })
@@ -43,28 +42,24 @@ export function useBook(item: Reading, page: number, zoom: number, motion: boole
   }, [])
 
   const count = doc?.count ?? item.pages
-  const aspect = doc?.aspect ?? 1 / Math.SQRT2
-  const layout = useMemo(
-    () =>
-      layoutBook(
-        size.width,
-        size.height,
-        aspect,
-        zoom,
-        window.devicePixelRatio || 1,
-        window.matchMedia('(any-pointer: coarse)').matches,
-      ),
-    [size.width, size.height, aspect, zoom],
-  )
-  const { first, last } = pageRange(page, count, layout.columns)
+  const columns = bookColumns(size.width, size.height, count, window.matchMedia('(any-pointer: coarse)').matches)
+  const { first, last } = pageRange(page, count, columns)
+  const layouts = useMemo(() => (doc?.aspects ?? [1 / Math.SQRT2]).map(aspect =>
+    layoutBook(size.width, size.height, aspect, zoom, window.devicePixelRatio || 1, columns)
+  ), [doc, size.width, size.height, zoom, columns])
+  const layout = layouts[first - 1] ?? layouts[0]
+
+  // Do not stretch the old canvas to a new orientation while PDF.js is rendering.
+  const visible = painted?.layout ?? layout
+  const busy = painted?.layout !== layout || painted.first !== first
   useLayoutEffect(() => {
     const node = stage.current!
     // On zoom, keep the requested page in view instead of centering the spine.
-    const overflow = Math.max(0, layout.width - node.clientWidth)
+    const overflow = Math.max(0, visible.width - node.clientWidth)
     const side = first === last ? 0 : page === last ? 1 : -1
-    node.scrollLeft = Math.max(0, Math.min(overflow, (overflow + side * layout.paper) / 2))
+    node.scrollLeft = Math.max(0, Math.min(overflow, (overflow + side * visible.paper) / 2))
     node.scrollTop = 0
-  }, [layout, first, last, page])
+  }, [visible, first, last, page])
 
   useEffect(() => {
     if (!doc || !size.width || !size.height || problem) return
@@ -85,7 +80,8 @@ export function useBook(item: Reading, page: number, zoom: number, motion: boole
       if (!ctx) throw new Error('Canvas unavailable')
       const current = shown.current
       const animate =
-        current && current.layout === layout && motion && zoom === 1 && current.spread.first !== first
+        current && current.layout.aspect === layout.aspect && current.layout.width === layout.width &&
+        current.layout.height === layout.height && motion && zoom === 1 && current.spread.first !== first
       const width = Math.round(layout.width * layout.pixelRatio)
       const height = Math.round(layout.height * layout.pixelRatio)
       if (node.width !== width) node.width = width
@@ -100,18 +96,18 @@ export function useBook(item: Reading, page: number, zoom: number, motion: boole
           return
         }
         shown.current = { layout, spread: next }
-        setText([start.text, end?.text].filter(Boolean).join('\n'))
-        setBusy(false)
+        setPainted({ layout, first, text: [start.text, end?.text].filter(Boolean).join('\n') })
         if (last < count && zoom === 1 && pixels <= 1500) {
           prefetch = window.setTimeout(() => {
             const range = pageRange(last + 1, count, layout.columns)
-            for (let i = range.first; i <= range.last; i++) void source.sheet(i, pixels).catch(() => {})
+            const nextPixels = Math.max(720, (layouts[range.first - 1] ?? layouts[0]).pixels)
+            if (nextPixels > 1500) return
+            for (let i = range.first; i <= range.last; i++) void source.sheet(i, nextPixels).catch(() => {})
           }, 250)
         }
       }
       tick(startTime)
     }
-    setBusy(true)
     // Coalesce repeated size changes and fast page skips.
     const timer = window.setTimeout(
       () => {
@@ -127,16 +123,18 @@ export function useBook(item: Reading, page: number, zoom: number, motion: boole
       clearTimeout(prefetch)
       cancelAnimationFrame(frame)
     }
-  }, [doc, size.width, size.height, count, first, last, layout, motion, zoom, problem])
+  }, [doc, size.width, size.height, count, first, last, layout, layouts, motion, zoom, problem])
 
   function reload() {
     shown.current = null
-    setText('')
+    setPainted(undefined)
     setDoc(undefined)
-    setBusy(true)
     setProblem(false)
     setRetry((value) => value + 1)
   }
 
-  return { stage, canvas, count, first, last, layout, busy, text, problem, reload }
+  return {
+    stage, canvas, count, first, last, layout: visible, busy, text: painted?.text,
+    problem, reload,
+  }
 }

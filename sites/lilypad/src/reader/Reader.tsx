@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, DownloadSimple, Minus, Plus } from '@phosphor-icons/react'
 import { useBook } from './useBook'
-import { readingLink, type Reading } from './writings'
+import { downloadName, type Reading } from './reading'
 import './reader.css'
 
 type Props = {
@@ -26,9 +26,6 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
   const touch = useRef<{ x: number; y: number; left: number; top: number } | null>(null)
 
   useLayoutEffect(() => {
-    const link = document.querySelector<HTMLAnchorElement>(
-      '.writing-title[href="' + readingLink(writing) + '"]',
-    )
     const previous = history.scrollRestoration
     history.scrollRestoration = 'manual'
     root.current!.focus({ preventScroll: true })
@@ -37,9 +34,6 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
     return () => {
       history.scrollRestoration = previous
       document.title = title
-      if (link && !location.hash.startsWith('#' + writing.section + '/')) {
-        requestAnimationFrame(() => link.focus({ preventScroll: true }))
-      }
     }
   }, [writing])
 
@@ -152,7 +146,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
           </button>
           <a
             href={writing.pdf}
-            download={writing.section === 'resource' ? writing.title + '.pdf' : 'Anh-Quoc-' + writing.slug + '.pdf'}
+            download={downloadName(writing)}
             aria-label="Download PDF"
             title="Download PDF"
           >
@@ -167,13 +161,13 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
             <button type="button" onClick={reload}>
               Try again
             </button>
-            <a href={writing.pdf} download={writing.section === 'resource' ? writing.title + '.pdf' : true}>
+            <a href={writing.pdf} download={downloadName(writing)}>
               Download PDF
             </a>
           </div>
         ) : (
           <>
-            {!text && busy && (
+            {text === undefined && busy && (
               <p className="reader-loading" role="status">
                 Opening the PDF…
               </p>
@@ -190,7 +184,7 @@ export function Reader({ writing, page, changePage, motion, close }: Props) {
               }}
               aria-hidden="true"
             />
-            <div className="sr-only" lang={writing.language}>{text}</div>
+            <div className="reader-text" lang={writing.language}>{text}</div>
           </>
         )}
       </div>
