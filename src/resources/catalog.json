@@ -64,6 +64,14 @@
     "version" : "ffd24586491936f6"
   },
   {
+    "group" : "Geometry",
+    "pages" : 1,
+    "questions" : 4,
+    "slug" : "hinh-part-2",
+    "title" : "hình part 2",
+    "version" : "589e410c6160360f"
+  },
+  {
     "group" : "Mini tests",
     "pages" : 1,
     "questions" : 5,
