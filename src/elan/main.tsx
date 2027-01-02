@@ -1,3 +1,5 @@
+import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
+import { Argument } from './Argument'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown } from '@phosphor-icons/react'
@@ -55,12 +57,12 @@ const steps: Step[] = [
 
 function Elan() {
   return <>
-    <main>
+    <main id="top">
       <div className="sky">
-        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#tour">Tour</a><a className="navlink" href="#research">Writing workflow</a></nav></header>
+        <header className="site-header wrap flex items-center justify-between"><BackHome/><nav className="site-nav flex items-center" aria-label="Élan"><a className="navlink" href="#tour">Tour</a><a className="navlink" href="#essay">Essay</a><a className="navlink" href="#research">Citations</a></nav></header>
         <section className="wrap introduction">
           <div className="product-copy">
-            <div className="edition">Essay writing for Mac</div>
+            <ProductLabel app="elan"/>
             <h1>Élan.</h1>
             <p className="product-tagline">Wait, which paper said that?</p>
             <p className="lede">Select a sentence in your essay, look for the research behind it, and cite the paper while the thought is still fresh.</p>
@@ -75,20 +77,22 @@ function Elan() {
         <a href="/tours/elan/avoided-crossings.txt" download>Draft · TXT</a>
         <a href="/tours/elan/avoided-crossings.bib" download>Sources · BibTeX</a>
       </Tour>
+      <Argument/>
       <section id="research" className="wrap evidence">
         <div><p className="eyebrow">From a claim to a citation</p>
-          <h2>Which paper supports this sentence?</h2>
-          <p className="lede">“The minimum gap is twice the magnitude of the coupling.” That sentence needs a model. The number you measured needs a different kind of evidence.</p>
+          <h2>From the draft to the bibliography.</h2>
+          <p className="lede">The sample starts with two unused sources. Work through one paragraph, then run Review again to see which references still need attention.</p>
         </div>
         <div className="evidence-steps">
-          <h3>Start with the equation</h3>
-          <p>Select the explanation of the two-level Hamiltonian. Look for a derivation that assumes constant coupling, then pin the passage and its page for later.</p>
-          <h3>Keep the measurement separate</h3>
-          <p>Bring the spectrum into the discussion alongside the derivation. For this example, halving the minimum gap gives |g| = 0.42 meV. Keep the caveat about overlapping peaks beside the estimate.</p>
+          <h3>Import the library</h3>
+          <p>Import the sample BibTeX file into Citations. Look up Vale for the two-level model and Linn for the limits of the measurement. Both entries are fictional.</p>
+          <h3>Cite the right passage</h3>
+          <p>Select the sentence about the gap at resonance and cite Vale. Keep the caveat about overlapping peaks in the last section, next to the reference to Linn.</p>
           <h3>Read the final version</h3>
           <p>Insert citations where the claims appear, choose a reference style, and check the bibliography. Export a Word document for edits or use Print to save a PDF.</p>
         </div>
       </section>
+      <OtherApps current="elan"/>
     </main>
     <SiteFooter/>
   </>

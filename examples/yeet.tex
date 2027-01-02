@@ -1,0 +1,61 @@
+% !TEX program = xelatex
+\input{essay}
+\begin{document}
+\opening{MATHEMATICS}{Nodal domains of Dirichlet eigenfunctions on the unit disk}{A worked example in polar coordinates}
+\chapter{From a boundary condition to a family of modes}
+\section{The shape of a vibration}
+A circular membrane is fixed along its rim. Consider three modes that each have one interior circle of stationary points. The membrane vibrates in two, four or eight separate regions depending on the mode. The radial index alone therefore cannot count those regions. We ask how the angular dependence changes the count.
+
+For a disk of radius one, write $u$ for the spatial part of a mode. The fixed boundary and the eigenvalue equation give
+\begin{equation}\label{problem}
+  -\Delta u=\lambda u,\qquad 0\leq r<1,\qquad u(1,\theta)=0.
+\end{equation}
+We consider positive eigenvalues. At the centre, the displacement must remain bounded. A second condition comes from the angle. Increasing $\theta$ by $2\pi$ brings us to the same point.
+
+\begin{definition}
+A nodal domain is a connected component of the set of interior points at which $u$ is nonzero. Two regions of equal sign may belong to different nodal domains.
+\end{definition}
+
+\section{Separating the radial and angular factors}
+Substituting $u(r,\theta)=R(r)\Theta(\theta)$ into \eqref{problem} separates the two variables. The periodic angular solutions have integer order $m\geq 0$. Choosing the origin of the angle so that the angular factor is a cosine, we obtain
+\begin{align}
+  \Theta''+m^2\Theta&=0,\\
+  r^2R''+rR'+(\lambda r^2-m^2)R&=0.\label{radial}
+\end{align}
+Making the substitution $s=\sqrt{\lambda}\,r$ in \eqref{radial} gives Bessel's equation of order $m$. Its regular solution is proportional to $J_m(s)$. The other independent solution is singular at the centre and is excluded by boundedness.
+
+\section{Which radial frequencies are possible?}
+Let $j_{m,k}$ be the $k$th positive zero of $J_m$, in increasing order. The condition at the rim becomes $J_m(\sqrt{\lambda})=0$. Hence a separated eigenfunction and its eigenvalue are
+\begin{equation}\label{modes}
+  u_{m,k}(r,\theta)=J_m(j_{m,k}r)\cos(m\theta),
+  \qquad \lambda_{m,k}=j_{m,k}^2.
+\end{equation}
+For $k=2$ the first positive zero falls strictly inside the disk, at radius $j_{m,1}/j_{m,2}$. The second zero lies on the rim. This distinction matters when counting the interior circles.
+
+\chapter{Counting the regions}
+\section{A comparison at fixed radial index}
+Figure~\ref{disk} fixes $k=2$ and varies $m$. The radial factor has one interior circular zero in every panel. The change from one panel to the next comes from the straight nodal lines through the centre.
+
+\begin{figure}[htbp]
+  \centering
+  \input{modes}
+  \caption{Three real separated modes of radial index two. Blue and orange indicate opposite signs of the displacement. The dashed curves mark interior zeros.}
+  \label{disk}
+\end{figure}
+
+\section{The contribution of the angular factor}
+The zero set of the product in \eqref{modes} is the union of the zero sets of its two factors. An interior nodal circle separates the disk into radial zones. Each angular zero cuts every such zone.
+\begin{proposition}
+For the separated modes in \eqref{modes}, the number of nodal domains is $k$ when $m=0$ and $2mk$ when $m\geq 1$.
+\end{proposition}
+\begin{proof}
+There are $k-1$ positive zeros of $J_m$ below $j_{m,k}$. They give $k$ radial zones. When $m=0$, the angular factor is constant and each zone is connected. For $m\geq1$, the equation $\cos(m\theta)=0$ gives the $2m$ rays
+\[
+  \theta=\dfrac{(2\ell+1)\pi}{2m},\qquad \ell=0,\ldots,2m-1.
+\]
+They separate every zone into $2m$ connected sectors. The centre is a zero for $m\geq1$, so sectors cannot meet through it. Multiplication by $k$ gives the count.
+\end{proof}
+
+\section{Reading the last panel}
+The three counts in Figure~\ref{disk} are $2$, $4$ and $8$. In the final panel the two diameters divide both the inner disk and the outer annulus into four sectors. The four positive sectors are disconnected, as are the four negative sectors. Counting the two colours alone would miss six domains.
+\end{document}

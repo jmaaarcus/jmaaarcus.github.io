@@ -26,6 +26,12 @@ On desktop, a small scroll zooms through the monitor to Projects and Writings. S
 
 [Koala](https://jmaaarcus.github.io/koala/) and [Lilypad](https://jmaaarcus.github.io/lilypad-website/) open directly from the cards. **Back to homepage** returns to the project list. Previously shared project fragments and older Vietnamese links still work.
 
+## Product examples
+
+The four product pages share the interactive example layout, the essay links and the list of other apps in [ProductGuide.tsx](sites/lilypad/src/components/ProductGuide.tsx). Keep the app-specific controls beside their respective pages. Use synthetic examples and preserve the links to the original worksheets and notebook.
+
+Each page links to a short essay with a title page, a linked table of contents and two chapters. Edit the XeLaTeX sources in [examples](examples). Run `./examples/build.sh` from the project root to regenerate the four PDFs, first-chapter previews and Yeet source archive. This uses TeX Live, Poppler, zip and unzip. Yeet shares its diagram with `public/tours/yeet/disk-spectrum.zip`. Commit the generated files with their sources. The Pages builds use those files directly.
+
 ## Update Koala
 
 The Koala card opens [the product page](https://jmaaarcus.github.io/koala/) in the same tab. The portfolio build includes [koala/index.html](koala/index.html) as a second entry. Edit the [Koala components](src/koala) to change the copy, illustration, or sample orders. The demo runs entirely in the page. **Open Koala** links to the separately hosted app.

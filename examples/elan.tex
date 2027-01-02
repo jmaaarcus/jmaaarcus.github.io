@@ -1,0 +1,67 @@
+% !TEX program = xelatex
+\input{essay}
+\begin{document}
+\opening{QUANTUM PHYSICS}{What an avoided crossing reveals about a two-level system}{A study with synthetic energy levels}
+\chapter{The gap between two branches}
+\section{A question about the measurement}
+Suppose two spectral peaks approach each other as a control parameter is varied. Their separation reaches a minimum of $0.84$~meV, then increases again. Does this number determine the interaction between the two states? The answer depends on the distinction between a measurable energy difference and a parameter in a chosen representation.
+
+We use synthetic energies throughout. The zero of energy is the midpoint of the two uncoupled levels, so a common shift in energy has no effect on the observed gap.
+
+\begin{definition}
+The detuning $\delta$ is the signed difference between the two bare energies. Resonance occurs at $\delta=0$. The gap is the difference between the higher and lower eigenvalues at a fixed detuning.
+\end{definition}
+\section{A two-level Hamiltonian}
+In the basis of the bare states, let the off-diagonal coupling $g$ be real and independent of $\delta$. The Hamiltonian and its characteristic equation are
+\begin{equation}
+  H(\delta)=
+  \begin{pmatrix}
+    \delta/2 & g\\
+    g & -\delta/2
+  \end{pmatrix},
+  \qquad
+  \det(H-EI)=E^2-\dfrac{\delta^2}{4}-g^2=0.
+\end{equation}
+It follows that $E_{\pm}=\pm\sqrt{\delta^2/4+g^2}$. The energy difference is
+\begin{equation}\label{gap}
+  \Delta E(\delta)=E_+(\delta)-E_-(\delta)=\sqrt{\delta^2+4g^2}.
+\end{equation}
+
+\section{Locating the minimum}
+Squaring the observed separation gives a quadratic in the detuning. Its minimum occurs at zero, where the square of the gap equals $4g^2$. Thus the smallest separation determines $2|g|$. In the absence of coupling the two branches meet, whereas a nonzero coupling leaves a finite gap.
+
+The location of the closest sampled pair also matters. If the detuning grid misses zero, substituting the smallest observed gap for the true minimum overestimates $|g|$ in these ideal data. The sample in the next chapter includes resonance explicitly.
+
+\chapter{What can be inferred from the spectrum?}
+\section{Reading a synthetic scan}
+The data consist of 81 detunings from $-2$ to $2$~meV in steps of $0.05$~meV. We compute both energies using \eqref{gap} with $|g|=0.42$~meV. The dashed lines in Figure~\ref{levels} show the uncoupled energies.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.95cm,y=2.15cm]
+    \draw[gray!55] (-2,0)--(2,0);
+    \draw[gray!65,dashed] (-2,-1)--(2,1) (-2,1)--(2,-1);
+    \draw[->] (-2,-1.23)--(2.16,-1.23) node[right] {$\delta$ (meV)};
+    \draw[->] (-2,-1.23)--(-2,1.33) node[above] {$E$ (meV)};
+    \foreach \t in {-2,-1,0,1,2}{\draw (\t,-1.23)--(\t,-1.27) node[below] {\small $\t$};}
+    \foreach \t in {-1,0,1}{\draw (-2,\t)--(-2.04,\t) node[left] {\small $\t$};}
+    \draw[navy,very thick,domain=-2:2,samples=81] plot (\x,{sqrt(\x*\x/4+.1764)});
+    \draw[red!55!black,very thick,domain=-2:2,samples=81] plot (\x,{-sqrt(\x*\x/4+.1764)});
+    \draw[<->] (0,-.42)--(0,.42) node[midway,right,fill=white] {$0.84$ meV};
+  \end{tikzpicture}
+  \caption{Eigenvalues of the coupled system as a function of detuning. The vertical separation reaches its minimum at resonance.}
+  \label{levels}
+\end{figure}
+
+\section{A magnitude and an ambiguity}
+At resonance the two peaks lie at $-0.42$ and $0.42$~meV. Dividing their separation by two gives the magnitude of the coupling. A second scan at larger detuning cannot distinguish its two possible signs.
+\begin{proposition}
+The energy levels of this model are unchanged when $g$ is replaced by $-g$.
+\end{proposition}
+\begin{proof}
+Changing the sign of the second basis vector is represented by $U=\operatorname{diag}(1,-1)$. The similar matrix $U^{-1}HU$ has both off-diagonal entries equal to $-g$ and the same eigenvalues as $H$.
+\end{proof}
+
+\section{Limits of the estimate}
+The graph shows exact eigenvalues. In a measured spectrum, overlapping peaks can shift the apparent maxima. An estimate based on peak positions would need an account of the linewidth and instrument resolution. Under the stated assumptions, the synthetic scan establishes $|g|=0.42$~meV and leaves the sign undetermined.
+\end{document}

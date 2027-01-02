@@ -1,0 +1,74 @@
+% !TEX program = xelatex
+\input{essay}
+\begin{document}
+\opening{PLANT BIOLOGY}{Cyclic electron flow and the energy budget of carbon fixation}{A study of photosystem I using a sample notebook}
+\chapter{Following the electron}
+\section{A missing path in the diagram}
+The light reactions supply both ATP and NADPH to the Calvin cycle. A diagram of linear electron flow shows how the chloroplast produces both compounds. It also raises a question. How can a chloroplast sustain further ATP synthesis when its demand for NADPH has already been met?
+
+In the sample notebook, blue arrows follow electrons and red arrows show proton movements. The distinction matters because electrons and protons take different routes through the thylakoid membrane.
+
+\begin{definition}
+In cyclic electron flow around photosystem I, electrons from reduced ferredoxin return to the plastoquinone pool and ultimately reach photosystem I again. A completed circuit produces no net NADPH.
+\end{definition}
+
+\section{Identifying the branch point}
+Light excites photosystem I (PSI). On its acceptor side, reduced ferredoxin (Fd) can supply electrons for the reduction of NADP$^+$. The return route in Figure~\ref{cycle} instead leads back to plastoquinone (PQ). The arrows summarise the transfers and omit intermediate carriers.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+    \node (pq) at (0,0) {PQ};
+    \node (cyt) at (3,0) {Cytochrome $b_6f$};
+    \node (pc) at (5.8,0) {PC};
+    \node (psi) at (7.5,0) {PSI};
+    \node (fd) at (9.3,0) {Fd};
+    \node (nad) at (12.3,0) {NADPH};
+    \foreach \a/\b in {pq/cyt,cyt/pc,pc/psi,psi/fd,fd/nad}
+      \draw[->,navy,thick] (\a)--(\b);
+    \draw[->,forest,thick] (fd.north) to[out=90,in=90,looseness=.58]
+      node[above] {Cyclic return} (pq.north);
+    \draw[->,thick] (7.5,-.94) node[below]{Light} -- (psi.south);
+    \node[below,red!55!black] at (3,-.24) {Proton transfer towards the lumen};
+  \end{tikzpicture}
+  \caption{Simplified routes from ferredoxin. Plastocyanin (PC) carries electrons from cytochrome $b_6f$ to photosystem I. The branch towards NADPH is outside the cyclic circuit.}
+  \label{cycle}
+\end{figure}
+
+\section{Why the return matters}
+Electron transfer through the cytochrome $b_6f$ complex contributes to a proton gradient across the thylakoid membrane. As protons move back from the lumen into the stroma through ATP synthase, the enzyme can couple this movement to ATP formation.
+
+To check the circuit on page 6 of the notebook, draw a line from Fd to PQ. Continue through cytochrome $b_6f$ and PC until the route reaches PSI. A separate highlight over the lumen helps distinguish the proton gradient from the route of the returning electron.
+
+\chapter{Balancing the Calvin cycle}
+\section{Accounting for three fixed carbon atoms}
+Consider the idealised cycle on page 7 of the notebook. Fixing three molecules of carbon dioxide yields six molecules of 3-phosphoglycerate. Reduction produces six triose phosphates. Five are needed to regenerate the three molecules of ribulose bisphosphate that accept carbon dioxide in the next round. One glyceraldehyde 3-phosphate (G3P) remains as net product.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lrrl}
+    \toprule
+    Stage & ATP used & NADPH used & Carbon balance\\
+    \midrule
+    Fixation & 0 & 0 & 15 carbon atoms plus 3 entering\\
+    Reduction & 6 & 6 & 6 three-carbon molecules\\
+    Regeneration & 3 & 0 & 15 carbon atoms recycled\\
+    \midrule
+    Net requirement & 9 & 6 & 3 carbon atoms exported\\
+    \bottomrule
+  \end{tabular}
+  \caption{An idealised budget per net G3P. Costs outside the Calvin cycle are excluded.}
+  \label{budget}
+\end{table}
+
+\section{A shortfall in the ATP supply}
+Table~\ref{budget} gives an ATP demand of $6+3=9$ for every six NADPH. The required ratio is therefore $3/2$. Let $r$ be the number of ATP supplied per NADPH by linear flow in a simplified accounting model. Once six NADPH have been supplied, the remaining ATP demand per net G3P is
+\begin{equation}\label{deficit}
+  D(r)=\max\{0,9-6r\}.
+\end{equation}
+As a numerical exercise, suppose $r=1.25$. The linear route would supply $7.5$ ATP equivalents on average, leaving $1.5$ ATP equivalents per net G3P. For two net G3P this becomes a shortfall of three ATP equivalents. The assumed value of $r$ is illustrative and is not a measurement of a chloroplast.
+
+\section{Interpreting the budget}
+Cyclic flow can help meet the remaining demand by contributing to the proton gradient without adding to the NADPH supply. Equation~\eqref{deficit} gives an energy requirement. Converting it into an electron flux would require the proton yield of each route and the proton cost of ATP synthesis.
+
+The two notebook pages therefore answer complementary questions. The membrane diagram identifies a possible route for supplying additional ATP. The carbon balance explains why the chloroplast may need that route.
+\end{document}

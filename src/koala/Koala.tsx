@@ -1,4 +1,6 @@
-import { useEffect } from 'react'
+import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
+import { ProtectionGuide } from './ProtectionGuide'
+import { useState } from 'react'
 import { ArrowDown, ArrowUpRight } from '@phosphor-icons/react'
 import { Copies, Sharing } from './Delivery'
 import { TraceDemo } from './TraceDemo'
@@ -57,6 +59,7 @@ function Cover() {
       <header className="site-header wrap flex items-center justify-between">
         <BackHome />
         <nav className="site-nav flex items-center" aria-label="Main">
+          <a className="navlink" href="#essay">Essay</a>
           <a className="navlink" href="#copies">Copies</a>
           <a className="navlink" href="#trace">Tracing</a>
           <a className="navlink" href="#sharing">Links</a>
@@ -65,8 +68,9 @@ function Cover() {
       </header>
       <section className="wrap koala-hero" aria-labelledby="koala-title">
         <div className="product-copy">
+          <ProductLabel app="koala"/>
           <h1 id="koala-title">Koala.</h1>
-          <p className="product-tagline">A discount on my own damn PDF?</p>
+          <p className="product-tagline">Who shared the answer key?</p>
           <p className="lede">
             A student sends you a listing for your own answer key. Give every reader a marked copy, then use the Copy ID to see which order the page came from.
           </p>
@@ -84,27 +88,23 @@ function Cover() {
 }
 
 export function Koala() {
-  useEffect(() => {
-    // The browser can resolve the fragment before React mounts the section.
-    const hash = location.hash
-    if (!hash || window.scrollY !== 0) return
-    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
-  }, [])
-
+  const [level, selectLevel] = useState(1)
   return (
     <>
       <a className="sr-only focus:not-sr-only" href="#trace">Skip to sample trace</a>
-      <main>
+      <main id="top">
         <Cover />
         <Tour app="koala" subject="Chemistry · ¹H NMR spectroscopy" title="Four peaks. Three copies." steps={steps}
           intro="Prepare a problem set on a strongly coupled AB spin pair. Follow the same handout from the first preview to the point where a single page turns up elsewhere.">
           <span>Vietnamese interface · Synthetic spectrum and sample account</span>
           <a href="/tours/koala/AB-spin-system.pdf" download>Problem set and key · PDF</a>
         </Tour>
+        <ProtectionGuide selected={level} onSelect={selectLevel}/>
         <Copies />
         <TraceDemo />
         <Sharing />
-        <Credits><OpenKoala /></Credits>
+        <Credits selected={level} onSelect={selectLevel}><OpenKoala /></Credits>
+        <OtherApps current="koala"/>
       </main>
       <SiteFooter />
     </>

@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { Coins } from '@phosphor-icons/react'
 
 // Public web rates. Match the app's decimal MB, per-copy rounding and CSV limit.
+// The two-page worksheet is 99,334 bytes.
+export const handoutMB = '0.099334'
 export const protection = [
   { name: 'Standard', rate: 10, detail: 'One mark for the whole PDF. Use it to match a file to an order.' },
   { name: 'Per page', rate: 13, detail: 'Each page gets a distinct mark, so you can trace pages even after someone rearranges them.' },
@@ -28,15 +30,20 @@ export function estimate(size: string, quantity: string, rate: number) {
   }
 }
 
-function Calculator() {
-  const [size, setSize] = useState('2.4')
+type Selection = { selected: number; onSelect: (index: number) => void }
+
+function Calculator({ selected, onSelect }: Selection) {
+  const [size, setSize] = useState(handoutMB)
   const [quantity, setQuantity] = useState('3')
-  const [level, select] = useState(protection[1])
+  const level = protection[selected]
   const cost = estimate(size, quantity, level.rate)
 
   return (
     <div className="calculator">
       <h3>Estimate your batch</h3>
+      <button type="button" className="navlink" onClick={() => { setSize(handoutMB); setQuantity('3') }}>
+        Use the sample PDF and three orders
+      </button>
       <div className="batch-fields">
         <label>
           PDF size (MB)
@@ -55,9 +62,9 @@ function Calculator() {
       </div>
       <fieldset>
         <legend>Protection</legend>
-        {protection.map(item => (
+        {protection.map((item, index) => (
           <label key={item.name} className="level">
-            <input type="radio" name="level" checked={level === item} onChange={() => select(item)} />
+            <input type="radio" name="level" checked={level === item} onChange={() => onSelect(index)} />
             <span>{item.name}</span>
             <span>{item.rate} credits/MB</span>
           </label>
@@ -76,7 +83,7 @@ function Calculator() {
   )
 }
 
-export function Credits({ children }: { children: ReactNode }) {
+export function Credits({ children, ...selection }: Selection & { children: ReactNode }) {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="wrap story pricing">
       <div>
@@ -99,7 +106,7 @@ export function Credits({ children }: { children: ReactNode }) {
         </table>
         {children}
       </div>
-      <Calculator />
+      <Calculator {...selection}/>
     </section>
   )
 }

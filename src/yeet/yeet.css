@@ -2,7 +2,7 @@
 @import '../../sites/lilypad/src/portfolio.css';
 
 .apricot {
-  background:#ffcc91; overflow:clip;
+  background:var(--apricot); overflow:clip;
   min-height:100vh; min-height:100dvh;
   display:flex; flex-direction:column;
 }
@@ -11,7 +11,6 @@
   flex:1 0 auto; align-content:center;
   padding-block:min(3dvh,2.5rem) min(5dvh,4.5rem);
 }
-.edition { margin-bottom:1.3rem; font-size:.94rem; font-weight:500; }
 .requirements { font-size:.84rem; margin-top:1.25rem; text-wrap:balance; }
 .product-copy .hero-actions { gap: .65rem; }
 .product-copy .hero-actions .pill { padding-inline: 1.12em; gap: .6em; min-height: 44px; }
@@ -45,7 +44,6 @@
  .introduction { gap:2rem; }
  .requirements { font-size:.79rem; }
  .setup li { padding-left:2.4rem; }
- .edition { margin-bottom:.75rem; }
 }
 .build-guide { display:grid; grid-template-columns:39fr 57fr; gap:1.6rem 4%; padding-block:var(--section-space); border-bottom:1px solid #19191240; }
 .build-guide h2 { font-weight:var(--headline-weight); font-size:var(--section-size); letter-spacing:-.045em; line-height:1.06; text-wrap:balance; }
@@ -56,3 +54,21 @@
 .build-guide kbd { white-space:nowrap; border:1px solid #19191247; padding:.27rem .6rem; border-radius:.45rem; font:500 .88rem var(--body); }
 .key-note { grid-column:2; font-size:.91rem; color:#514e44; }
 @media(max-width:800px){.build-guide { grid-template-columns:1fr; }.key-note { grid-column:1; }}
+.source-page { position:relative; overflow:hidden; aspect-ratio:320/214; margin-block:1.7cqw; }
+.source-page img { position:absolute; top:-19.63%; left:-9.375%; width:118.75%; max-width:none; pointer-events:none; }
+.source-page button {
+  position:absolute; left:1%; width:98%; border-radius:1.2cqw;
+  transition:background .2s; mix-blend-mode:multiply;
+}
+.source-page button:hover { background:#fff1df; }
+.source-page button:focus-visible { outline-offset:-3px; }
+.source-page button[aria-pressed=true] { background:#fff0da; box-shadow:inset .72cqw 0 #e77b22; }
+.source-fragment {
+  margin-top:2.6cqw; background:#faf4e8; padding:2.6cqw; min-height:5.5em;
+  display:flex; align-items:center; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5;
+  font-size:clamp(.73rem, 3.06cqw, 1rem); border-radius:1.5cqw; color:#733816;
+}
+.build-platform { display:flex; align-items:center; gap:1.5rem; margin-top:1.45rem; }
+.build-platform button { padding-block:.55rem; font-size:.97rem; font-weight:500; border-bottom:2px solid transparent; }
+.build-platform button[aria-pressed=true] { border-bottom-color:currentColor; }
+.build-platform button[aria-pressed=false] { color:#5e594f; }

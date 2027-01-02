@@ -1,3 +1,5 @@
+import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
+import { SourceMap } from './SourceMap'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AppleLogo, WindowsLogo, ArrowDown, ArrowUpRight } from '@phosphor-icons/react'
@@ -60,32 +62,39 @@ const steps: Step[] = [
 ]
 
 function BuildGuide() {
-  return <section className="wrap build-guide" aria-labelledby="build-heading">
+  const [windows, setWindows] = useState(false)
+  const mod = windows ? 'Ctrl' : '⌘'
+  const enter = windows ? 'Enter' : 'Return'
+  return <section id="builds" className="wrap build-guide" aria-labelledby="build-heading">
     <div>
       <p className="eyebrow">Compilation</p>
-      <h2 id="build-heading">One chapter or the whole project?</h2>
+      <h2 id="build-heading">Build one paper or the whole folder.</h2>
       <p className="lede">Keep a paper and its supplement in the same folder. Compile either one while the other runs. Each document keeps its own PDF and stopping one leaves the other running.</p>
+      <div className="build-platform" role="group" aria-label="Keyboard shortcuts">
+        <button type="button" aria-pressed={!windows} onClick={() => setWindows(false)}>Mac</button>
+        <button type="button" aria-pressed={windows} onClick={() => setWindows(true)}>Windows</button>
+      </div>
     </div>
-    <dl>
-      <div><dt>Compile <kbd>⌘ Return</kbd></dt><dd>When you edit an included chapter, Yeet builds the parent document. Unchanged inputs can reuse the last successful PDF and SyncTeX map.</dd></div>
-      <div><dt>Compile all <kbd>⇧ ⌘ Return</kbd></dt><dd>Build independent documents in parallel, up to four at a time. Included chapters stay with their parent. Use Stop all to clear the queue.</dd></div>
-      <div><dt>Clean build <kbd>⌥ ⌘ Return</kbd></dt><dd>Skip the cache after installing fonts or packages, or to regenerate time-dependent content. If the build fails, the previous PDF stays on disk.</dd></div>
+    <dl aria-live="polite">
+      <div><dt>Compile <kbd>{mod} {enter}</kbd></dt><dd>When you edit an included chapter, Yeet builds the parent document. Unchanged inputs can reuse the last successful PDF and SyncTeX map.</dd></div>
+      <div><dt>Compile all <kbd>{windows ? 'Shift' : '⇧'} {mod} {enter}</kbd></dt><dd>Build independent documents in parallel, up to four at a time. Included chapters stay with their parent. Use Stop all to clear the queue.</dd></div>
+      <div><dt>Clean build <kbd>{windows ? 'Alt' : '⌥'} {mod} {enter}</kbd></dt><dd>Skip the cache after installing fonts or packages, or to regenerate time-dependent content. If the build fails, the previous PDF stays on disk.</dd></div>
     </dl>
-    <p className="key-note">On Windows, use Ctrl for ⌘ and Alt for ⌥. You can also Shift-click Compile for the whole project.</p>
+    <p className="key-note">Shift-click Compile to run the batch. {windows ? 'Alt' : 'Option'}-click it for a clean build. Shift-click Stop to cancel all jobs.</p>
   </section>
 }
 
 function Yeet() {
   return <>
-    <main>
+    <main id="top">
       <div className="apricot">
         <header className="site-header wrap flex items-center justify-between">
           <BackHome/>
-          <nav className="site-nav flex items-center" aria-label="Yeet"><a className="navlink" href="#tour">Tour</a><a className="navlink" href="#setup">Setup</a><a className="navlink" href={releases}>Releases</a></nav>
+          <nav className="site-nav flex items-center" aria-label="Yeet"><a className="navlink" href="#tour">Tour</a><a className="navlink" href="#builds">Builds</a><a className="navlink" href="#setup">Setup</a><a className="navlink" href="#essay">Essay</a></nav>
         </header>
         <section className="wrap introduction">
           <div className="product-copy">
-            <div className="edition">Free LaTeX editor for Mac and Windows</div>
+            <ProductLabel app="yeet"/>
             <h1>Yeet.</h1>
             <p className="product-tagline">One more equation, then I’m done.</p>
             <p className="lede">Write LaTeX on the left. Check a figure on the right. Choose Compile to see how it all fits on the page.</p>
@@ -100,15 +109,17 @@ function Yeet() {
         <a href="/tours/yeet/disk-spectrum.zip" download>Source files · ZIP</a>
         <a href="/tours/yeet/disk-spectrum.pdf" target="_blank" rel="noreferrer">Compiled PDF</a>
       </Tour>
+      <SourceMap/>
       <BuildGuide/>
       <section id="setup" className="wrap setup">
         <h2>From a folder to a PDF.</h2>
         <ol>
-          <li><h3>Install Yeet</h3><p>On Mac, drag Yeet to Applications. On Windows, run the x64 installer. Yeet checks for updates automatically.</p></li>
+          <li><h3>Install Yeet</h3><p>On Mac, drag Yeet to Applications. On Windows, run the x64 installer. Yeet checks for updates automatically. <a href={releases}>See releases <ArrowUpRight/></a></p></li>
           <li><h3>Set up LaTeX</h3><p>Install <a href="https://www.tug.org/mactex/">MacTeX <ArrowUpRight/></a> on Mac or <a href="https://tug.org/texlive/windows.html">TeX Live <ArrowUpRight/></a> with latexmk on Windows. Open Settings in Yeet to select your distribution and see which tools are available.</p></li>
           <li><h3>Open your project</h3><p>Choose Open Folder or start from a template with New Project. Use Outline to jump to a section and press <kbd>⌘ Return</kbd> on Mac or <kbd>Ctrl Enter</kbd> on Windows to compile.</p></li>
         </ol>
       </section>
+      <OtherApps current="yeet"/>
     </main>
     <SiteFooter/>
   </>

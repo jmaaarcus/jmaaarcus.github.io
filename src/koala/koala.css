@@ -429,3 +429,9 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .ticket, .sample-paper, .link-actions button, .switches button { transition: none; }
 }
+.mark-page { margin-top:4cqw; position:relative; overflow:hidden; aspect-ratio:304/204; }
+.mark-page img { position:absolute; width:125%; max-width:none; left:-12.5%; top:-15%; }
+.mark-controls { display:flex; justify-content:center; gap:1.3rem; margin-bottom:4cqw; }
+.mark-controls button { font-weight:500; font-size:clamp(.82rem, 3cqw, 1rem); padding:.72em .3em; color:#606052; border-bottom:2px solid transparent; }
+.mark-controls [aria-pressed=true] { color:#191912; border-bottom-color:#191912; }
+.mark-preview figcaption p { margin-top:.4rem; font-size:clamp(.8rem,2.85cqw,1rem); color:#615d57; }

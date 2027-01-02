@@ -1,0 +1,78 @@
+% !TEX program = xelatex
+\input{essay}
+\begin{document}
+\opening{CHEMISTRY}{Resolving a second-order AB quartet in proton NMR}{A worked analysis of a synthetic spectrum}
+\chapter{Recovering the coupling from four lines}
+\section{Reading the spectrum}
+Two chemically distinct protons interact with each other in an isolated AB spin system. The four transitions in Figure~\ref{quartet} are symmetric about the midpoint of the spectrum. The inner pair is much stronger than the outer pair. Which features of this pattern tell us the coupling constant, and which reflect the difference in chemical shifts?
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.36cm,y=.82cm]
+    \draw[->] (18,0)--(-18,0);
+    \foreach \x in {-15,-10,...,15}{\draw (\x,0)--(\x,-.12) node[below] {\small $\x$};}
+    \foreach \x/\h in {13/.9,3/3.9,-3/3.9,-13/.9}{
+      \draw[line width=1.45pt,violet!85!blue] (\x,0)--(\x,\h) node[above] {$\x$};
+    }
+    \node[below] at (0,-.85) {Frequency offset (Hz)};
+  \end{tikzpicture}
+  \caption{Synthetic stick spectrum of an AB pair. The frequency axis decreases from left to right. Heights are proportional to the ideal transition intensities.}
+  \label{quartet}
+\end{figure}
+
+\section{A model for the offsets}
+Assume positive scalar coupling $J$ and ideal resolution. Let $\Delta\nu$ denote the difference in bare resonance frequencies, measured in hertz. In the AB model, set $R=\sqrt{\Delta\nu^2+J^2}$. The two positive offsets are
+\begin{equation}\label{offsets}
+  a=\dfrac{R+J}{2},\qquad b=\dfrac{R-J}{2},\qquad a>b>0.
+\end{equation}
+The two other lines are located at $-b$ and $-a$. Their symmetry gives an independent check on the choice of the midpoint. An error in the frequency origin shifts all four offsets together.
+
+\section{Solving the inverse problem}
+Adding and subtracting \eqref{offsets} gives $R=a+b$ and $J=a-b$. With $a=13$~Hz and $b=3$~Hz we obtain $R=16$~Hz and $J=10$~Hz. Consequently,
+\begin{equation}
+  |\Delta\nu|=\sqrt{(a+b)^2-(a-b)^2}=2\sqrt{ab}
+  =2\sqrt{39}\ \mathrm{Hz}.
+\end{equation}
+The gap between the two inner lines is $2b=6$~Hz. Treating this central gap as the coupling would underestimate $J$ by $4$~Hz.
+
+\chapter{Testing the interpretation}
+\section{An independent intensity check}
+The outer lines have relative intensity $1-J/R$ and the inner lines have relative intensity $1+J/R$. These expressions give a second way to test whether the four observed positions and the intensity pattern agree with the model.
+\begin{proposition}
+For the ideal AB pair described by \eqref{offsets}, the ratio of the intensity of an inner line to that of an outer line equals the ratio of the larger positive offset to the smaller one.
+\end{proposition}
+\begin{proof}
+Dividing the two intensities and cancelling the common denominator gives
+\[
+  \dfrac{I_{\mathrm{in}}}{I_{\mathrm{out}}}
+  =\dfrac{1+J/R}{1-J/R}
+  =\dfrac{R+J}{R-J}
+  =\dfrac{a}{b}.\qedhere
+\]
+\end{proof}
+The observed offsets predict a ratio of $13/3$. This agrees with the heights of the sticks in Figure~\ref{quartet}. A real comparison would need to account for overlapping lines and any differences in their widths.
+
+\section{Doubling the spectrometer frequency}
+Keep the chemical shifts in parts per million fixed. Doubling the spectrometer frequency doubles $|\Delta\nu|$ in hertz, while $J$ in hertz stays fixed. The new parameter is
+\begin{equation}
+  R'=\sqrt{4\Delta\nu^2+J^2}=\sqrt{724}=2\sqrt{181}\ \mathrm{Hz}.
+\end{equation}
+The positive offsets are now $\sqrt{181}+5$ and $\sqrt{181}-5$ in hertz. Table~\ref{comparison} gives the corresponding change in intensity ratio.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    Frequency & $a$ (Hz) & $b$ (Hz) & $J$ (Hz) & $I_{\mathrm{in}}/I_{\mathrm{out}}$\\
+    \midrule
+    Original & 13.00 & 3.00 & 10.00 & 4.33\\
+    Doubled & 18.45 & 8.45 & 10.00 & 2.18\\
+    \bottomrule
+  \end{tabular}
+  \caption{Calculated positive offsets and line intensity ratios for the same spin pair.}
+  \label{comparison}
+\end{table}
+
+\section{Conclusion}
+The line positions change with the field, yet the difference between the two positive offsets remains $10$~Hz. The decrease in the intensity ratio follows from the smaller value of $J/R'$. Both features can be checked on the same pair of spectra.
+\end{document}

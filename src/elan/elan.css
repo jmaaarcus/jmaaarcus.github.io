@@ -2,7 +2,6 @@
 @import '../../sites/lilypad/src/portfolio.css';
 
 .sky { background: var(--sky); overflow: clip; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:flex-start; }
-.edition { margin-block-end:1.3rem; font-size:.94rem; font-weight:500; }
 .introduction { display: grid; grid-template-columns:38fr 57fr; gap:5%; flex:1; align-content:center; align-items:center; padding-block: min(3dvh, 2.5rem) min(5dvh, 4.5rem); }
 .product-copy .lede { min-height:0; }
 .evidence { display:grid; grid-template-columns:39fr 54fr; gap:7%; padding-block:var(--section-space); }
@@ -15,3 +14,10 @@
   .introduction,.evidence { grid-template-columns:1fr; gap:2.5rem; max-width:40rem; }
   .introduction { padding-block:2.5rem 3.25rem; }
 }
+.energy-figure svg { width:100%; margin-top:1.5cqw; font-size:17px; fill:#3f454d; font-variant-numeric:tabular-nums; }
+.energy-figure input { display:block; width:calc(86% + 14px); margin:-.25rem 0 -.25rem calc(8.55% - 7px); height:2.6rem; cursor:ew-resize; accent-color:#245da2; }
+.energy-value { display:flex; align-items:center; justify-content:space-between; font-size:clamp(.77rem,2.85cqw,1rem); font-variant-numeric:tabular-nums; }
+.energy-value button { text-decoration:underline; text-underline-offset:.22em; padding:.6em 0; }
+.energy-figure figcaption { border-top:1px solid #19191230; padding-top:3.5cqw; margin-top:2.2cqw; }
+.energy-figure figcaption strong { font-size:clamp(.85rem,3cqw,1rem); font-weight:500; }
+.energy-figure figcaption p { font:400 clamp(1rem,4.25cqw,1.5rem)/1.32 Georgia,serif; margin-top:.4rem; min-height:3lh; text-wrap:pretty; }
