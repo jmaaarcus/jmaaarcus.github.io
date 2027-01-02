@@ -1,6 +1,5 @@
-import { SampleActions } from '../../sites/lilypad/src/reader/SampleLibrary'
+import { SampleActions, SampleLibrary } from '../../sites/lilypad/src/reader/SampleLibrary'
 import { disk } from '../../sites/lilypad/src/reader/samples'
-import { SampleLibrary } from '../../sites/lilypad/src/reader/SampleLibrary'
 import { OtherApps, ProductLabel } from '../../sites/lilypad/src/components/ProductGuide'
 import { SourceMap } from './SourceMap'
 import { useEffect, useState } from 'react'
@@ -13,7 +12,7 @@ import './yeet.css'
 import { Screenshot, Tour, type Step } from '../Tour'
 
 const releases = 'https://github.com/jmaaarcus/yeet-releases/releases'
-const currentVersion = '0.1.5'
+const currentVersion = '0.1.6'
 const mac = (v: string, suffix: '.dmg' | '-mac.zip') => releases+'/download/v'+v+'/Yeet-'+v+suffix
 const windows = (v: string) => releases+'/download/v'+v+'/Yeet-'+v+'-windows-x64-setup.exe'
 function Download() {
