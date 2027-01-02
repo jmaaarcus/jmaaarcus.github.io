@@ -12,7 +12,7 @@ import './yeet.css'
 import { Screenshot, Tour, type Step } from '../Tour'
 
 const releases = 'https://github.com/jmaaarcus/yeet-releases/releases'
-const currentVersion = '0.1.6'
+const currentVersion = '0.1.7'
 const mac = (v: string, suffix: '.dmg' | '-mac.zip') => releases+'/download/v'+v+'/Yeet-'+v+suffix
 const windows = (v: string) => releases+'/download/v'+v+'/Yeet-'+v+'-windows-x64-setup.exe'
 function Download() {
